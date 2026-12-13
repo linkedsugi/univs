@@ -82,6 +82,11 @@ jobs:
           cp kbc1105/videos/dl01.jpg _site/kbc1105/videos/dl01.jpg
           cp kbc1105/videos/llm-api-key.mp4 _site/kbc1105/videos/llm-api-key.mp4
           cp kbc1105/videos/llm-api-key.jpg _site/kbc1105/videos/llm-api-key.jpg
+      - name: Add Nonghyup 3-day workshop site (acc1216)
+        run: |
+          node --check acc1216/app.js && node --check acc1216/data.js && node --check acc1216/pages.js
+          mkdir -p _site/acc1216
+          cp -r acc1216/. _site/acc1216/
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
