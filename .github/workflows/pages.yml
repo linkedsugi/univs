@@ -87,6 +87,11 @@ jobs:
           node --check acc1216/app.js && node --check acc1216/data.js && node --check acc1216/pages.js
           mkdir -p _site/acc1216
           cp -r acc1216/. _site/acc1216/
+      - name: Add Nonghyup 2-day workbook site (acc1214)
+        run: |
+          node --check acc1214/app.js && node --check acc1214/data.js
+          mkdir -p _site/acc1214
+          cp -r acc1214/. _site/acc1214/
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
