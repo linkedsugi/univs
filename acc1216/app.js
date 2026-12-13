@@ -94,7 +94,7 @@
       var tot = p.lec + p.lab;
       h += '<a class="tl-i" href="#p' + d.d + '-' + p.n + '"><span class="tl-t">' + esc(p.time) + '</span><b>' + p.n + '교시</b><span>' + esc(p.t) + '</span><span class="bar"><i style="width:' + Math.round(p.lec / tot * 100) + '%"></i></span><small>강의 ' + p.lec + '분 · 실습 ' + p.lab + '분</small></a>';
     });
-    h += '</div><p class="note">시간은 09:00~17:10 기준 예정이며 학교 사정에 따라 바뀔 수 있습니다. 점심 12:00~13:00.</p>';
+    h += '</div><p class="note">시간은 09:00~17:10 기준 예정이며 학교 사정에 따라 바뀔 수 있습니다. 점심 12:10~13:00. 슬라이드 아래 「워크북 N쪽」은 참가자 워크북 쪽 번호입니다.</p>';
 
     d.periods.forEach(function (p) {
       var k = d.d + '-' + p.n;
@@ -104,6 +104,7 @@
       h += '<div class="cols"><div><h4>진행 순서</h4><ol class="steps">' + p.steps.map(function (s) { return '<li>' + esc(s) + '</li>'; }).join('') + '</ol></div>';
       h += '<div><h4>남길 것</h4><p>' + esc(p.out) + '</p>';
       h += '<a class="btn primary small" href="' + boardLink(p.link) + '" target="_blank" rel="noopener">작성판에서 쓰기 ↗</a>';
+      if (p.wb) h += ' <a class="btn small" href="files/acc1216-workbook.pdf#page=' + (parseInt(p.wb, 10) + 2) + '" target="_blank" rel="noopener">워크북 ' + esc(p.wb) + '쪽</a>';
       if (p.link2) h += ' <a class="btn small" href="' + boardLink(p.link2) + '" target="_blank" rel="noopener">팀 로드맵 칸 ↗</a>';
       if (p.tip) h += '<div class="tip"><b>팁</b> ' + esc(p.tip) + '</div>';
       h += '</div></div>';

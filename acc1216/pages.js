@@ -89,10 +89,10 @@ window.PAGES = {
 /* 자료실: ok=false 이면 준비 중으로 표시 */
 window.LIB = [
   { g: '워크숍 교재', items: [
-    { t: '워크숍 교재 슬라이드', d: '3일 전체 강의 슬라이드', f: 'files/acc1216-textbook-slides.pdf', ok: false },
-    { t: '참가자 워크북', d: '교시별 작성 쪽, 슬라이드의 「워크북 N쪽」과 같은 번호', f: 'files/acc1216-workbook.pdf', ok: false },
-    { t: '실습 자료집', d: '팀별 가상 ○○농협 사례·데이터, 예시 답안', f: 'files/acc1216-practice-data.pdf', ok: false },
-    { t: '결과물 작성 양식 (Word)', d: '결과물 5종 양식 7쪽', f: 'files/acc1216-forms.docx', ok: false }
+    { t: '워크숍 교재 슬라이드', d: '3일 전체 강의 슬라이드', f: 'files/acc1216-textbook-slides.pdf', ok: true },
+    { t: '참가자 워크북', d: '교시별 작성 쪽, 슬라이드의 「워크북 N쪽」과 같은 번호', f: 'files/acc1216-workbook.pdf', ok: true },
+    { t: '실습 자료집', d: '팀별 가상 ○○농협 사례·데이터, 예시 답안', f: 'files/acc1216-practice-data.pdf', ok: true },
+    { t: '결과물 작성 양식 (Word)', d: '결과물 5종 양식 7쪽', f: 'files/acc1216-forms.docx', ok: true }
   ]},
   { g: '수업 중 참고 자료', items: [
     { t: '수업 보충자료: 강의계획서 · 가상 자료 · 도구 · 실습 안내서', d: 'AI 주차 쓰는 법, 성취 기준 네 요소(팀별 예), 가상 자료 원칙, 도구 설정, 컨설팅 점검표', f: 'files/acc1216-class-guide.pdf', ok: true },
