@@ -1,4 +1,4 @@
-import { APP_ID, VERSION, STORAGE_KEY, course, outputs, rules, sessions, submitRows, glossary, tools, toolNotes, files, links } from './data.js?v=20261214a';
+import { PLAN_EMAIL, APP_ID, VERSION, STORAGE_KEY, course, outputs, rules, sessions, submitRows, glossary, tools, toolNotes, files, links } from './data.js?v=20261214b';
 
 const $ = s => document.querySelector(s);
 const $$ = s => [...document.querySelectorAll(s)];
@@ -112,6 +112,13 @@ function blockHTML(b, sid, print = false) {
       return `<section class="summary"><h3>${sid.startsWith('d1') ? '1일차' : '2일차'} 오늘의 세 문장</h3><ol>${b.items.map(x => `<li>${esc(x)}</li>`).join('')}</ol></section>`;
     case 'submit':
       return submitTable(print);
+    case 'chain':
+      if (print) return '';
+      return `<section class="card chain"><h3><span class="badge">새 채팅창</span>기획서·기술서 만들기 · 순서대로 붙여 넣기</h3>
+        <p class="hint">Gemini 앱에서 <b>새 대화</b>를 열고 ①부터 하나씩 복사해 붙여 넣은 뒤 Enter를 누릅니다. AI의 답을 보고 다음 단계로 넘어갑니다. 내 트랙(${state.info.track ? trackName[state.info.track] : '시작하기에서 트랙을 고르세요'})에 맞는 문장이 자동으로 들어갑니다.</p>
+        <div class="rows two"><div class="row"><label>기획서 제목 <small>⑦ 이메일 제목에 들어갑니다</small></label>${input('d1p4chain.title', '기획서 제목', { ph: '예: 협동조합론 3주차 사례 퀴즈 기획서' })}</div>
+        <div class="row"><label>소속 · 이름 <small>시작하기의 내 정보에서 가져옵니다</small></label><div class="pv">${esc(state.info.org || '소속 미입력')} · ${esc(state.info.name || '이름 미입력')}</div></div></div>
+        <div data-dyn="chain"></div></section>`;
   }
   return '';
 }
@@ -195,6 +202,27 @@ const dyn = {
     const extra = t ? `<button class="btn small" data-act="putLevel" data-to="${tgt}">${state.info.track === 's' ? '기술서' : '기획서'} 3번 칸에 넣기</button>` : '';
     const warn = levelRows().filter(x => x.chosen !== null && x.chosen > x.max).map(x => `<li class="warn">‘${esc(x.task)}’: 판단 기준으로는 최대 ${x.max}단계입니다. 단계를 낮추세요.</li>`).join('');
     return copyBox('정리된 문장 · 위임 진단', t, '하는 일을 쓰고 세 가지를 체크하면, 행마다 “○○은 근거 자료가 있고 … 그래서 위임 ○단계로 정합니다. 이유: …” 문장과 전체 요약이 여기에 만들어집니다.', extra) + (warn ? `<div class="dyn"><ul>${warn}</ul></div>` : '');
+  },
+  chain() {
+    const f = state.info.track !== 's';
+    const doc = f ? '기획서' : '기술서';
+    const memo = f ? genericText('d1p1f') : genericText('d1p1s');
+    const diag = levelText();
+    const six = f ? ['교과목·차시·대상 학생', '차시 목표와 지금 문제', 'AI 활용 장면(단계별 위임 단계)', '학생 활동과 결과물', '확인 방법과 AI 사용 표시', 'AI에 넣지 않을 정보']
+      : ['업무 이름·담당 부서·주기', '업무 단계와 걸리는 시간', '단계별 위임 단계', '단계별 확인 방법', '기대 효과(시간·오류)', 'AI에 넣지 않을 정보'];
+    const subj = `${state.info.org || '[학과/부서]'} ${state.info.name || '[이름]'}, ${v('d1p4chain.title') || '[기획서 제목]'}`;
+    const steps = [
+      ['목표', f ? '수업 시간에 특정 과목에서 진행되는 수업 내용의 일부를 AI로 어떻게 활용할 것인지 살펴보려고 해.' : '행정업무에서 반복되는 일을 AI에 어떻게 위임할 것인지 살펴보려고 해.'],
+      ['내용 · 앞에서 작성한 것', `아래는 내가 앞에서 정리한 ${f ? '교과목 차시' : '반복 업무'}와 위임 진단이야.\n\n${memo || (f ? '[1교시 차시 메모: 교과목·차시, 차시 주제, 지금 수업 방식, 학생이 어려워하는 부분, 바라는 변화]' : '[1교시 반복 업무 3가지: 업무 이름, 단계, 걸리는 시간, 틀리면 안 되는 단계]')}\n\n${diag || '[4교시 위임 진단 표의 정리된 문장]'}`],
+      [`지식 입력 · ${doc} 6칸이란?`, `${f ? '교과목 AI 접목 기획서' : '업무 AI 접목 기술서'}는 다음 6칸으로 씁니다.\n${six.map((x, i) => `${i + 1}. ${x}`).join('\n')}`],
+      ['지식 입력 · 위임 단계란?', `AI에 일을 어디까지 위임하는지는 0~4단계로 나눠.\n0단계 사람만: AI를 쓰지 않고 사람이 판단 (예: 성적 부여, 결재, 발송)\n1단계 AI가 초안: AI가 초안을 쓰고 사람이 되묻기·새 대화로 확인\n2단계 근거형 AI: 올린 자료만 보고 답하고, 근거와 ‘자료에 없음’으로 확인\n3단계 내가 만든 도구: 웹앱·스킬로 반복하고, 시험 사례·사용 기록으로 확인\n4단계 에이전트에 위임: 계획을 세워 조사·정리하고, 계획 승인과 검수표로 확인\n\n판단 기준 3가지 중 하나라도 ‘아니요’이면 단계를 낮춰.\n1) 근거 자료가 있는가 → 아니요면 1단계 이하\n2) 결과를 확인할 수 있는가 → 아니요면 1단계 이하\n3) 틀렸을 때 되돌릴 수 있는가(성적·결재·발송·시스템 입력) → 아니요면 0단계`],
+      ['질문 받으며 6칸 채우기', `위에 나의 [${f ? '교과목 차시' : '반복 업무'}] 정리를 입력했어.\n워크북의 [${doc}] 6칸을 채우려고 해. 칸마다 나에게 질문을 한 번에 하나씩 해 줘.\n단계마다 위임 단계(0~4)를 제안하되, 판단 기준 3가지(근거 자료, 확인 가능성, 되돌릴 수 있는지)로 이유를 적어 줘.\n마지막에 1쪽 분량의 표로 정리해 줘. 성적·결재·발송 단계는 0단계로 둬.`],
+      ['PDF로 만들기', `잘했어. 이제 작성된 내용으로 내 ${f ? '교과목' : '업무'}의 AI 적용 ${doc}를 만들어서 PDF로 저장해 줘.${v('d1p4chain.title') ? `\n제목은 ‘${v('d1p4chain.title')}’로 해 줘.` : ''}`],
+      ['이메일로 보내기', `${doc}를 아래 이메일로 보내 줘.\n받는 사람: ${PLAN_EMAIL}\n제목: ${subj}`]
+    ];
+    const mail = `mailto:${PLAN_EMAIL}?subject=${encodeURIComponent(subj)}&body=${encodeURIComponent(`${doc} PDF를 첨부합니다.\n\n${state.info.org || ''} ${state.info.name || ''}`)}`;
+    return steps.map(([t, x], i) => { const id = `chain-${i}`; return `<div class="chain-step"><div class="dyn-head"><strong><span class="num">${'①②③④⑤⑥⑦'[i]}</span> ${esc(t)}</strong><span class="dyn-btns">${i === 6 ? `<a class="btn small" href="${esc(mail)}">메일 앱으로 쓰기</a>` : ''}<button class="btn small" data-copy-el="${id}">복사</button></span></div><pre id="${id}">${esc(x)}</pre></div>`; }).join('')
+      + `<p class="hint">⑥에서 PDF가 바로 만들어지지 않으면 결과 표를 복사해 문서에 붙여 넣고 PDF로 저장합니다. ⑦은 Gemini가 메일을 보내지 못하면 「메일 앱으로 쓰기」를 눌러 제목이 채워진 메일에 PDF를 첨부해 보냅니다.</p>`;
   },
   tbl(id) { return copyBox('정리된 글', genericText(id), ''); },
   frm(id) { return copyBox('정리된 글', genericText(id), ''); },

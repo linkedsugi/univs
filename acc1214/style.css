@@ -151,3 +151,4 @@ dialog h2{margin:0 0 8px;font-size:19px}
   .card{break-inside:avoid}
 }
 .dyn-btns{display:flex;gap:6px;flex-wrap:wrap}.print-sum{white-space:pre-wrap;font-size:13px;background:#f6f8fc;padding:8px 10px;margin-top:8px;border-radius:6px}
+.chain{border:2px solid var(--navy)}.chain-step{border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:8px 0;background:#fbfcfe}.chain-step pre{white-space:pre-wrap;font-family:inherit;margin:6px 0 0;font-size:14.5px;background:#fff;border:1px solid var(--line);border-radius:8px;padding:9px 11px}.chain .num{color:var(--navy);font-size:17px}.chain .badge{margin-right:4px}
