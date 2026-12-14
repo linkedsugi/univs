@@ -226,7 +226,8 @@ export const sessions = [
         items: ['빈칸이 없다', '범위가 개수로 정해져 있다(예: 3건, 5건)', '결과는 파일이 아니라 대화창 안의 표로 받는다'] },
       { k: 'guide', how: 'Gemini 앱(Chat)에 원문을 넣고 [ ]를 바꿉니다.', time: '25분',
         f: ['수업 사례·자료 조사 1건(예: 해외 협동조합 사례 비교)', '다섯 칸이 모두 찬 지시서, 결과물 형식에 수업 질문 열 포함'],
-        s: ['업무 사례 조사 1건(예: 다른 대학 AI 활용 지침 비교)', '다섯 칸이 모두 찬 지시서, 결과물 형식에 출처 열 포함'] }
+        s: ['업무 사례 조사 1건(예: 다른 대학 AI 활용 지침 비교)', '다섯 칸이 모두 찬 지시서, 결과물 형식에 출처 열 포함'] },
+      { k: 'note', text: '2026. 12. 14. 발표된 Gemini 에이전트(Agent 탭)의 소개와 실습은 왼쪽 목차의 「Gemini 에이전트 소개와 실습」에 있습니다.' }
     ]
   },
   {
@@ -426,7 +427,8 @@ export const files = [
     { href: 'files/acc1214-slides-day1.pdf', title: '1일차 교육 슬라이드', desc: '1~7교시 · 지시문, 근거형 AI, 위임 판단, 웹앱 1차까지', meta: 'PDF 54쪽' },
     { href: 'files/acc1214-slides-day2.pdf', title: '2일차 교육 슬라이드', desc: '1~7교시 · 에이전트 위임, 검수표, 스킬, 웹앱 2차, 전달 계획', meta: 'PDF 50쪽' },
     { href: 'files/acc1214-workbook.pdf', title: '참가자 워크북 (인쇄용)', desc: '표지·안내 + 20쪽. 종이에 쓰거나 인쇄할 때', meta: 'PDF 22쪽' },
-    { href: 'files/acc1214-workbook.docx', title: '참가자 워크북 (Word)', desc: '내 컴퓨터에서 직접 고쳐 쓰고 싶을 때', meta: 'Word' }
+    { href: 'files/acc1214-workbook.docx', title: '참가자 워크북 (Word)', desc: '내 컴퓨터에서 직접 고쳐 쓰고 싶을 때', meta: 'Word' },
+    { href: 'files/acc1214-gemini-agent.pdf', title: 'Gemini 에이전트 소개서·실습안 (추가)', desc: '2026. 12. 14. 발표된 Gemini 에이전트의 기능·이용 조건과 실습 4개 · 화면 캡처 포함', meta: 'PDF 10쪽' }
   ] },
   { group: '수업 중 곁에 두는 참고자료', items: [
     { href: 'files/acc1214-prompt-cards.pdf', title: '지시문 원문 카드 모음', desc: '14개 교시에 쓰는 지시문 원문 전체와 바꿀 곳. 복사해서 바로 씁니다.', meta: 'PDF 3쪽' },

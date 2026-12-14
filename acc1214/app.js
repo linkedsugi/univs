@@ -1,4 +1,5 @@
-import { PLAN_EMAIL, APP_ID, VERSION, STORAGE_KEY, course, outputs, rules, sessions, submitRows, glossary, tools, toolNotes, files, links } from './data.js?v=20261214b';
+import { PLAN_EMAIL, APP_ID, VERSION, STORAGE_KEY, course, outputs, rules, sessions, submitRows, glossary, tools, toolNotes, files, links } from './data.js?v=20261215a';
+import { gemini } from './gemini.js?v=20261215a';
 
 const $ = s => document.querySelector(s);
 const $$ = s => [...document.querySelectorAll(s)];
@@ -279,6 +280,7 @@ function sidebar(route) {
     <a class="nav-link home${route === 'home' ? ' active' : ''}" href="#home">시작하기 · 내 정보</a>
     <div class="nav-label">DAY 1 · 12. 14.(월) · 지시·근거·웹앱</div>${day(1)}
     <div class="nav-label">DAY 2 · 12. 15.(화) · 위임·검수·적용</div>${day(2)}
+    <a class="nav-link${route === 'gemini' ? ' active' : ''}" href="#gemini"><span class="pn">+</span><span class="nt">Gemini 에이전트 소개와 실습</span></a>
     <div class="nav-label">모아 보기</div>
     <a class="nav-link${route === 'all' ? ' active' : ''}" href="#all">내 기록 전체 · 인쇄·저장</a>
     <a class="nav-link${route === 'files' ? ' active' : ''}" href="#files">수업 자료·참고자료</a>
@@ -350,14 +352,37 @@ function toolsPage() {
   <section class="card"><h3>용어집</h3><div class="tw"><table class="ro-table"><tr><th>용어</th><th>뜻</th><th>처음 나오는 곳</th></tr>${glossary.map(g => `<tr><td><b>${esc(g[0])}</b></td><td>${esc(g[1])}</td><td>${esc(g[2])}</td></tr>`).join('')}</table></div></section>`;
 }
 
+function geminiPage() {
+  const g = gemini;
+  const trLabel = t => t === 'f' ? '<span class="tr tr-f">교원</span>' : t === 's' ? '<span class="tr tr-s">직원</span>' : '<span class="tr ga-all">공통</span>';
+  const ex = g.exercises.map(e => `<section class="card ga-ex" id="${e.id}"><h3><span class="badge">${esc(e.no)}</span>${trLabel(e.tr)}${esc(e.title)}</h3>
+    <p class="ga-meta"><span>소요 ${esc(e.time)}</span><span>연결: ${esc(e.apps)}</span></p><p>${esc(e.desc)}</p>
+    ${e.prompts.map((p, i) => blockHTML({ k: 'prompt', ...p }, `${e.id}-${i}`)).join('')}
+    ${e.examples ? `<div class="ga-box"><b>바꿔 쓰는 예시</b><ul>${e.examples.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>` : ''}
+    <div class="ga-two"><div class="ga-box"><b>완료 기준</b><p>${esc(e.done)}</p></div><div class="ga-box"><b>막힐 때</b><p>${esc(e.stuck)}</p></div></div></section>`).join('');
+  return `<header class="ph"><div class="eyebrow">2일차 추가 자료 · NEW</div><h1>${esc(g.title)}</h1><p>${esc(g.lead)}</p><p class="hint">${esc(g.basis)}</p>
+    <div class="actions"><a class="btn primary" href="${g.pdf.href}" target="_blank" rel="noopener">${esc(g.pdf.title)} 받기 (${esc(g.pdf.meta)})</a><a class="btn" href="https://gemini.google.com" target="_blank" rel="noopener">Gemini 앱 열기</a></div></header>
+  <section class="card"><h3>Gemini 에이전트란</h3><p>${esc(g.what)}</p><ul class="rules">${g.diff.map(x => `<li>${esc(x)}</li>`).join('')}</ul>
+    <figure class="ga-fig"><img src="assets/gemini/blog.jpg" alt="Google 블로그의 Gemini 에이전트 발표 화면" loading="lazy"><figcaption>Google 블로그 발표(2026. 12. 14.) · 2026. 12. 15. 캡처</figcaption></figure></section>
+  <section class="card"><h3>주요 기능</h3><div class="ga-shots">${g.shots.map(s => `<figure class="ga-fig"><img src="${s.src}" alt="${esc(s.title)} 예시 화면" loading="lazy"><figcaption><b>${esc(s.title)}</b> ${esc(s.cap)}</figcaption></figure>`).join('')}</div><p class="note">${esc(g.shotSource)}</p></section>
+  <section class="card"><h3>이용 조건</h3><div class="tw"><table class="ro-table"><tr><th>항목</th><th>내용</th></tr>${g.conditions.map(r => `<tr><td><b>${esc(r[0])}</b></td><td>${esc(r[1])}</td></tr>`).join('')}</table></div>
+    <figure class="ga-fig"><img src="assets/gemini/faq.jpg" alt="소개 페이지 FAQ의 제공 대상 안내" loading="lazy"><figcaption>소개 페이지 FAQ: 만 18세 이상 개인 Google 계정, 4개국 무료 순차 제공 · 2026. 12. 15. 캡처</figcaption></figure></section>
+  <section class="card ga-warn"><h3>에이전트 탭이 보이지 않을 때</h3><ol>${g.fallback.map(x => `<li>${esc(x)}</li>`).join('')}</ol></section>
+  <section class="steps"><h3>사전 준비 · 10분</h3><ol>${g.prep.map(x => `<li>${esc(x)}</li>`).join('')}</ol></section>
+  ${ex}
+  <section class="info"><h3>운영안</h3><div class="tw"><table class="ro-table"><tr><th>길이</th><th>진행</th></tr>${g.run.map(r => `<tr><td><b>${esc(r[0])}</b></td><td>${esc(r[1])}</td></tr>`).join('')}</table></div></section>
+  <section class="card"><h3>안전 원칙</h3><ul class="rules">${g.safety.map(x => `<li>${esc(x)}</li>`).join('')}</ul></section>
+  <section class="files"><h2>출처</h2><div class="fgrid">${g.sources.map(l => `<a class="fcard link" href="${l.href}" target="_blank" rel="noopener"><span class="fmeta">외부 링크</span><b>${esc(l.title)}</b></a>`).join('')}</div></section>`;
+}
+
 function route() { const h = location.hash.replace('#', '') || 'home'; return h; }
 function render() {
   const r = route();
   sidebar(r);
   const s = sessions.find(x => x.id === r);
-  $('#main').innerHTML = s ? sessionPage(s) : r === 'all' ? allPage() : r === 'files' ? filesPage() : r === 'tools' ? toolsPage() : home();
+  $('#main').innerHTML = s ? sessionPage(s) : r === 'all' ? allPage() : r === 'files' ? filesPage() : r === 'tools' ? toolsPage() : r === 'gemini' ? geminiPage() : home();
   $('#trackBadge').textContent = state.info.track ? trackName[state.info.track] : '트랙 미선택';
-  document.title = `${s ? `${s.day}일차 ${s.period}교시 · ` : ''}AI 기초 교육 워크북 · 농협대학교`;
+  document.title = `${s ? `${s.day}일차 ${s.period}교시 · ` : r === 'gemini' ? 'Gemini 에이전트 · ' : ''}AI 기초 교육 워크북 · 농협대학교`;
   refreshDyn();
 }
 

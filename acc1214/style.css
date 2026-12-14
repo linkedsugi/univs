@@ -152,3 +152,14 @@ dialog h2{margin:0 0 8px;font-size:19px}
 }
 .dyn-btns{display:flex;gap:6px;flex-wrap:wrap}.print-sum{white-space:pre-wrap;font-size:13px;background:#f6f8fc;padding:8px 10px;margin-top:8px;border-radius:6px}
 .chain{border:2px solid var(--navy)}.chain-step{border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:8px 0;background:#fbfcfe}.chain-step pre{white-space:pre-wrap;font-family:inherit;margin:6px 0 0;font-size:14.5px;background:#fff;border:1px solid var(--line);border-radius:8px;padding:9px 11px}.chain .num{color:var(--navy);font-size:17px}.chain .badge{margin-right:4px}
+/* 2일차 추가 · Gemini 에이전트 */
+.ga-shots{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.ga-fig{margin:10px 0 0}.ga-fig img{width:100%;border:1px solid var(--line);border-radius:8px;display:block;background:#000}
+.ga-fig figcaption{font-size:13px;color:var(--muted);margin-top:5px;line-height:1.5}
+.ga-meta{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 6px}.ga-meta span{font-size:12.5px;background:var(--sky);color:var(--navy);border-radius:6px;padding:2px 8px}
+.ga-box{background:#f6f8fc;border:1px solid var(--line);border-radius:8px;padding:10px 12px;margin-top:10px;font-size:14.5px}.ga-box p{margin:4px 0 0}.ga-box ul{margin:4px 0 0;padding-left:20px}
+.ga-two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ga-warn{border-left:4px solid var(--warn)}
+.tr.ga-all{background:var(--gray)}
+.ga-ex .prompt{margin:10px 0}
+@media (max-width:900px){.ga-shots,.ga-two{grid-template-columns:1fr}}
