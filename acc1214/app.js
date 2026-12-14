@@ -1,4 +1,4 @@
-import { APP_ID, VERSION, STORAGE_KEY, course, outputs, rules, sessions, submitRows, glossary, tools, toolNotes, files, links } from './data.js?v=20261213a';
+import { APP_ID, VERSION, STORAGE_KEY, course, outputs, rules, sessions, submitRows, glossary, tools, toolNotes, files, links } from './data.js?v=20261214a';
 
 const $ = s => document.querySelector(s);
 const $$ = s => [...document.querySelectorAll(s)];
@@ -71,7 +71,7 @@ function blockHTML(b, sid, print = false) {
       }).join('');
       const sels = (b.selects || []).map(([l, o], j) => `<div class="row"><label>${esc(l)}</label>${print ? `<div class="pv">${esc(val(`${b.id}.s${j}`) || ' ')}</div>` : input(`${b.id}.s${j}`, l, { type: 'sel', o })}</div>`).join('');
       const checks = (b.checks || []).map((c, j) => print ? `<span class="pc">${checkPrint(`${b.id}.c${j}`)} ${esc(c)}</span>` : `<label class="chk">${input(`${b.id}.c${j}`, c, { type: 'check' })} ${esc(c)}</label>`).join('');
-      return `<section class="card${b.tr ? ' tr-' + b.tr : ''}${b.compact ? ' compact' : ''}"><h3>${trTag(b)}${esc(b.title)}</h3><div class="rows">${items}${sels}</div>${checks ? `<div class="chks">${checks}</div>` : ''}${b.cards && !print ? `<div data-dyn="rgc" data-arg="${esc(b.id)}"></div>` : ''}</section>`;
+      return `<section class="card${b.tr ? ' tr-' + b.tr : ''}${b.compact ? ' compact' : ''}"><h3>${trTag(b)}${esc(b.title)}</h3><div class="rows">${items}${sels}</div>${checks ? `<div class="chks">${checks}</div>` : ''}${print ? '' : b.cards ? `<div data-dyn="rgc" data-arg="${esc(b.id)}"></div>` : NOSUM.has(b.id) ? '' : `<div data-dyn="frm" data-arg="${esc(b.id)}"></div>`}</section>`;
     }
     case 'table': {
       const head = `<tr><th scope="col">${/^\d+$/.test(b.rows[0]) ? '번호' : /주$/.test(b.rows[0]) ? '주차' : '항목'}</th>${b.cols.map(c => `<th scope="col">${esc(c.h)}</th>`).join('')}</tr>`;
@@ -82,7 +82,7 @@ function blockHTML(b, sid, print = false) {
         if (c.t === 'sel') return `<td>${print ? `<div class="pv">${esc(val(id) || ' ')}</div>` : input(id, `${plain(r)} ${c.h}`, { type: 'sel', o: c.o })}</td>`;
         return `<td>${input(id, `${plain(r)} ${c.h}`, { type: c.t === 'area' ? 'area' : 'area', rows: c.t === 'area' ? 2 : 1, print })}</td>`;
       }).join('')}</tr>`).join('');
-      return `<section class="card${b.tr ? ' tr-' + b.tr : ''}"><h3>${trTag(b)}${esc(b.title)}</h3><div class="tw"><table class="in">${head}${body}</table></div>${b.id === 'd1p4diag' && !print ? '<div data-dyn="level"></div>' : ''}</section>`;
+      return `<section class="card${b.tr ? ' tr-' + b.tr : ''}"><h3>${trTag(b)}${esc(b.title)}</h3><div class="tw"><table class="in">${head}${body}</table></div>${b.id === 'd1p4diag' ? (print ? `<div class="print-sum">${levelText().replace(/\n/g, '<br>')}</div>` : '<div data-dyn="level"></div>') : print ? '' : `<div data-dyn="tbl" data-arg="${esc(b.id)}"></div>`}</section>`;
     }
     case 'checks':
       return `<section class="card"><h3>${esc(b.title)}</h3><div class="chks col">${b.items.map((c, i) => print ? `<span class="pc">${checkPrint(`${b.id}.${i}`)} ${esc(c)}</span>` : `<label class="chk">${input(`${b.id}.${i}`, c, { type: 'check' })} ${esc(c)}</label>`).join('')}</div></section>`;
@@ -125,10 +125,62 @@ function submitTable(print = false) {
 
 // ───── 살아 있는 도우미(입력하면 바로 바뀌는 칸) ─────
 const v = id => (state.v[id] || '').trim();
-function copyBox(title, text, emptyMsg) {
+function copyBox(title, text, emptyMsg, extra = '') {
   const id = 'dyn-' + Math.random().toString(36).slice(2, 8);
-  if (!text.trim()) return `<div class="dyn empty"><strong>${esc(title)}</strong><p>${esc(emptyMsg)}</p></div>`;
-  return `<div class="dyn"><div class="dyn-head"><strong>${esc(title)}</strong><button class="btn small" data-copy-el="${id}">복사</button></div><pre id="${id}">${esc(text)}</pre></div>`;
+  if (!text.trim()) return emptyMsg ? `<div class="dyn empty"><strong>${esc(title)}</strong><p>${esc(emptyMsg)}</p></div>` : '';
+  return `<div class="dyn"><div class="dyn-head"><strong>${esc(title)}</strong><span class="dyn-btns">${extra}<button class="btn small" data-copy-el="${id}">복사</button></span></div><pre id="${id}">${esc(text)}</pre></div>`;
+}
+// 블록 찾기
+const BLOCKS = {}; for (const s of sessions) for (const b of s.blocks) if (b.id) BLOCKS[b.id] = b;
+// 따로 조립 도우미가 있는 칸(중복 방지)
+const NOSUM = new Set(['d1p6bug', 'd2p1order', 'd2p4skill', 'd2p5w', 'd2p6f']);
+const LEVEL_NAMES = ['사람만', 'AI가 초안', '근거형 AI', '내가 만든 도구', '에이전트에 위임'];
+const josa = (w, a, b) => { const c = (w || '').trim().slice(-1).charCodeAt(0); if (!(c >= 0xac00 && c <= 0xd7a3)) return a; return (c - 0xac00) % 28 ? a : b; };
+function levelRows() {
+  return [0, 1, 2, 3, 4].map(r => {
+    const task = v(`d1p4diag.${r}.0`); if (!task) return null;
+    const src = !!state.v[`d1p4diag.${r}.1`], chk = !!state.v[`d1p4diag.${r}.2`], undo = !!state.v[`d1p4diag.${r}.3`];
+    const max = !undo ? 0 : (!src || !chk) ? 1 : 4;
+    const ch = v(`d1p4diag.${r}.4`);
+    return { r, task, src, chk, undo, max, chosen: ch === '' ? null : Number(ch), reason: v(`d1p4diag.${r}.5`) };
+  }).filter(Boolean);
+}
+function levelText() {
+  const rows = levelRows(); if (!rows.length) return '';
+  const lines = rows.map((x, i) => {
+    const cond = `근거 자료가 ${x.src ? '있고' : '없고'}, 결과를 ${x.chk ? '확인할 수 있으며' : '확인하기 어렵고'}, 틀렸을 때 ${x.undo ? '되돌릴 수 있습니다' : '되돌릴 수 없습니다'}`;
+    const lv = x.chosen === null ? x.max : x.chosen;
+    let s = `${i + 1}. ‘${x.task}’${josa(x.task, '은', '는')} ${cond}. 그래서 위임 ${lv}단계(${LEVEL_NAMES[lv]})로 정합니다.`;
+    if (x.chosen === null) s = `${i + 1}. ‘${x.task}’${josa(x.task, '은', '는')} ${cond}. 판단 기준으로는 최대 ${x.max}단계(${LEVEL_NAMES[x.max]})까지 위임할 수 있습니다.`;
+    if (x.reason) s += ` 이유: ${x.reason.replace(/[.。]\s*$/, '')}.`;
+    if (x.chosen !== null && x.chosen > x.max) s += ` [확인 필요: 판단 기준으로는 최대 ${x.max}단계입니다.]`;
+    return s;
+  });
+  const by = {}; rows.forEach(x => { const lv = x.chosen === null ? x.max : x.chosen; (by[lv] ||= []).push(x.task); });
+  const sum = Object.keys(by).sort().map(k => `${k}단계(${LEVEL_NAMES[k]}): ${by[k].join(', ')}`).join(' / ');
+  const zero = by[0] ? ` ${by[0].join(', ')}${josa(by[0][by[0].length - 1], '은', '는')} 사람이 직접 처리합니다.` : '';
+  return `[위임 진단 요약] ${sum}.${zero}\n\n${lines.join('\n')}\n\n최종 판단과 책임은 사람에게 있으며, 성적·결재·발송처럼 되돌릴 수 없는 단계는 0단계로 둡니다.`;
+}
+function genericText(id) {
+  const b = BLOCKS[id]; if (!b) return '';
+  const fmt = (c, x) => c.t === 'check' ? (x ? '예' : '아니요') : x;
+  if (b.k === 'table') {
+    const out = b.rows.map((r, ri) => {
+      const cells = b.cols.map((c, ci) => [c, c.t === 'ro' ? b.ro[ri] : state.v[`${b.id}.${ri}.${ci}`]]);
+      const has = cells.some(([c, x]) => c.t !== 'ro' && c.t !== 'check' && String(x || '').trim()) || cells.some(([c, x]) => c.t === 'check' && x);
+      if (!has) return null;
+      const head = /^\d+$/.test(plain(r)) ? `${r}.` : `• ${plain(r)}`;
+      return `${head} ${cells.filter(([c, x]) => c.t === 'check' || String(x || '').trim()).map(([c, x]) => `${c.h}: ${fmt(c, String(x ?? '').trim() || x)}`).join(' · ')}`;
+    }).filter(Boolean);
+    return out.length ? `[${b.title.replace(/^(교원|직원) 트랙 · /, '').split(' · ')[0].replace(/\s*\(워크북.*\)$/, '')}]\n${out.join('\n')}` : '';
+  }
+  if (b.k === 'form') {
+    const out = b.items.map((it, i) => v(`${b.id}.${i}`) ? `${lbl(it)}: ${v(`${b.id}.${i}`)}` : null).filter(Boolean);
+    (b.selects || []).forEach(([l], j) => { if (v(`${b.id}.s${j}`)) out.push(`${l}: ${v(`${b.id}.s${j}`)}`); });
+    (b.checks || []).forEach((c, j) => { if (state.v[`${b.id}.c${j}`]) out.push(`☑ ${c}`); });
+    return out.length ? `[${b.title.replace(/^(교원|직원) 트랙 · /, '').replace(/\s*\(워크북.*\)$/, '')}]\n${out.join('\n')}` : '';
+  }
+  return '';
 }
 const dyn = {
   rgc(k) {
@@ -138,16 +190,14 @@ const dyn = {
     }).join('');
   },
   level() {
-    const rows = [0, 1, 2, 3, 4].map(r => {
-      const task = v(`d1p4diag.${r}.0`); if (!task) return null;
-      const a = !!state.v[`d1p4diag.${r}.1`], b = !!state.v[`d1p4diag.${r}.2`], c = !!state.v[`d1p4diag.${r}.3`];
-      const max = !c ? 0 : (!a || !b) ? 1 : 4;
-      const chosen = v(`d1p4diag.${r}.4`);
-      const over = chosen !== '' && Number(chosen) > max;
-      return `<li class="${over ? 'warn' : ''}"><b>${esc(task)}</b> · 판단 기준으로 본 최대 ${max}단계${chosen !== '' ? ` · 고른 단계 ${esc(chosen)}${over ? ' → 단계를 낮추세요' : ' ✓'}` : ''}</li>`;
-    }).filter(Boolean);
-    return rows.length ? `<div class="dyn"><strong>판단 기준 자동 점검</strong><ul>${rows.join('')}</ul><p class="hint">되돌릴 수 없으면 0단계, 근거 자료나 확인 방법이 없으면 1단계 이하입니다.</p></div>` : '';
+    const t = levelText();
+    const tgt = state.info.track === 's' ? 'd1p4s' : 'd1p4f';
+    const extra = t ? `<button class="btn small" data-act="putLevel" data-to="${tgt}">${state.info.track === 's' ? '기술서' : '기획서'} 3번 칸에 넣기</button>` : '';
+    const warn = levelRows().filter(x => x.chosen !== null && x.chosen > x.max).map(x => `<li class="warn">‘${esc(x.task)}’: 판단 기준으로는 최대 ${x.max}단계입니다. 단계를 낮추세요.</li>`).join('');
+    return copyBox('정리된 문장 · 위임 진단', t, '하는 일을 쓰고 세 가지를 체크하면, 행마다 “○○은 근거 자료가 있고 … 그래서 위임 ○단계로 정합니다. 이유: …” 문장과 전체 요약이 여기에 만들어집니다.', extra) + (warn ? `<div class="dyn"><ul>${warn}</ul></div>` : '');
   },
+  tbl(id) { return copyBox('정리된 글', genericText(id), ''); },
+  frm(id) { return copyBox('정리된 글', genericText(id), ''); },
   bug() {
     const t = [v('d1p6bug.0') && `${v('d1p6bug.0')}했더니`, v('d1p6bug.1') && `${v('d1p6bug.1')}.`, v('d1p6bug.2') && `원래는 ${v('d1p6bug.2')}를 기대했습니다.`, v('d1p6bug.3') && `오류 문구: ${v('d1p6bug.3')}`].filter(Boolean).join(' ');
     return copyBox('AI에게 보낼 증상 문장', t, '세 칸을 채우면 AI Studio에 붙여 넣을 증상 문장이 만들어집니다.');
@@ -307,6 +357,7 @@ document.addEventListener('click', e => {
   const a = b.dataset.act;
   if (a === 'menu') { document.body.classList.toggle('menu-open'); return; }
   if (a === 'done') { state.done[b.dataset.sid] = !state.done[b.dataset.sid]; save(true); render(); return; }
+  if (a === 'putLevel') { const id = `${b.dataset.to}.2`; const t = levelText(); const put = () => { state.v[id] = t; save(true); render(); toast('기획서·기술서 3번 칸에 넣었습니다.'); }; if (v(id) && v(id) !== t) { if (confirm('3번 칸에 이미 쓴 내용이 있습니다. 정리된 문장으로 바꿀까요?')) put(); } else put(); return; }
   if (a === 'print') { window.print(); return; }
   if (a === 'word') { exportWord(); return; }
   if (a === 'tools') { toolsDialog(); return; }

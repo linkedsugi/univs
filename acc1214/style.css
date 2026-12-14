@@ -150,3 +150,4 @@ dialog h2{margin:0 0 8px;font-size:19px}
   .print-session{break-before:page}
   .card{break-inside:avoid}
 }
+.dyn-btns{display:flex;gap:6px;flex-wrap:wrap}.print-sum{white-space:pre-wrap;font-size:13px;background:#f6f8fc;padding:8px 10px;margin-top:8px;border-radius:6px}
