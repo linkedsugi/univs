@@ -1,5 +1,5 @@
-import { PLAN_EMAIL, APP_ID, VERSION, STORAGE_KEY, course, outputs, rules, sessions, submitRows, glossary, tools, toolNotes, files, links } from './data.js?v=20261215a';
-import { gemini } from './gemini.js?v=20261215a';
+import { PLAN_EMAIL, APP_ID, VERSION, STORAGE_KEY, course, outputs, rules, sessions, submitRows, glossary, tools, toolNotes, files, links } from './data.js?v=20261215b';
+import { gemini } from './gemini.js?v=20261215b';
 
 const $ = s => document.querySelector(s);
 const $$ = s => [...document.querySelectorAll(s)];
@@ -97,6 +97,9 @@ function blockHTML(b, sid, print = false) {
       if (print) return '';
       return `<section class="guide"><h3>실습 안내 <span>${esc(b.time)}</span></h3><p>${esc(b.how)}</p><div class="tw"><table class="ro-table"><tr><th>트랙</th><th>택1 · 고를 소재</th><th>완료 기준</th></tr>
         ${['f', 's'].filter(t => visible({ tr: t })).map(t => `<tr class="tr-${t}"><th>${t === 'f' ? '교원' : '직원'}</th><td>${esc(b[t][0])}</td><td>${esc(b[t][1])}</td></tr>`).join('')}</table></div></section>`;
+    case 'refs':
+      if (print) return '';
+      return `<section class="refs"><h3>${esc(b.title)}</h3><div class="fgrid">${b.items.map(f => `<a class="fcard" href="${f.href}" target="_blank" rel="noopener"><span class="fmeta">${esc(f.meta)}</span><b>${esc(f.title)}</b><span>${esc(f.desc)}</span></a>`).join('')}</div></section>`;
     case 'note':
       if (print) return '';
       return `<p class="note${b.tone ? ' ' + b.tone : ''}">${esc(b.text)}</p>`;

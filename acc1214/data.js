@@ -286,6 +286,7 @@ export const sessions = [
       { k: 'form', id: 'd2p4cost', title: '학생에게 공개하기 전 사용량 계산(가정)',
         items: ['학생 수', '1인 사용 횟수', '한 번에 넣는 자료 양', '모델 등급', '확인할 요금표·한도'], compact: true },
       { k: 'note', text: '오늘 실습은 무료 범위에서 하며 API 키 발급과 결제는 하지 않습니다. 요금과 한도는 공개 직전에 공식 요금표로 확인합니다.' },
+      { k: 'refs', title: '더 알아보기 · API와 웹앱 공개 (선택 참고자료)', items: [{ href: 'files/acc1214-api-guide.pdf', title: 'API와 API Key 이해하기', desc: '채팅과 API의 차이, 키 발급·보관 규칙, 세 회사 모델·요금표(12/15 확인), 월 비용 계산, AI 기능을 붙이는 요청문', meta: 'PDF 4쪽 · 선택' }, { href: 'files/acc1214-webapp-deploy-guide.pdf', title: '웹앱 공개와 데이터 연결 안내', desc: 'Claude Code로 만들고 GitHub에 저장, Vercel로 내 주소 공개, Supabase로 데이터·로그인·접근 규칙(RLS) 붙이기. 요청문 6개', meta: 'PDF 6쪽 · 선택' }] },
       { k: 'steps', title: '스킬 만들기 · Gemini 스킬', items: ['Create 메뉴에서 스킬을 만듭니다.', '이름: 무엇을 하는 스킬인지 알 수 있는 짧은 이름', '설명: 언제 쓰는지 한두 문장', '지시문: 검수를 통과한 지시서나 지시문 카드', '새 대화 입력창에서 @를 입력하고 스킬 이름을 골라 부릅니다.'] },
       { k: 'form', id: 'd2p4skill', title: '스킬 세 칸',
         items: ['이름', '설명(언제 쓰나)', '지시문 · 순서', '지시문 · 꼭 지킬 것', '지시문 · 결과 형식(표의 열)'] },
@@ -320,7 +321,8 @@ export const sessions = [
         checks: ['넣지 않을 정보', 'AI 사용 표시', '이용 규칙 3줄'] },
       { k: 'guide', how: '4W를 쓰고 어제 웹앱에서 Plan 모드로 원문을 넣습니다.', time: '35분',
         f: ['학생이 웹앱을 쓰는 장면을 기준으로 4W', '4칸이 찬 4W 기획서, 기능 1개 이상 추가한 웹앱 2차 공유 주소'],
-        s: ['문의자와 담당자가 쓰는 장면을 기준으로 4W', '4칸이 찬 4W 기획서, 기능 1개 이상 추가한 업무 도구 2차 공유 주소'] }
+        s: ['문의자와 담당자가 쓰는 장면을 기준으로 4W', '4칸이 찬 4W 기획서, 기능 1개 이상 추가한 업무 도구 2차 공유 주소'] },
+      { k: 'refs', title: '수업 뒤 더 나아가기 · 내 주소로 공개하고 데이터 붙이기 (선택)', items: [{ href: 'files/acc1214-webapp-deploy-guide.pdf', title: '웹앱 공개와 데이터 연결 안내', desc: 'Claude Code로 만들고 GitHub에 저장, Vercel로 내 주소 공개, Supabase로 데이터·로그인·접근 규칙(RLS) 붙이기. 요청문 6개', meta: 'PDF 6쪽 · 선택' }, { href: 'files/acc1214-api-guide.pdf', title: 'API와 API Key 이해하기', desc: '채팅과 API의 차이, 키 발급·보관 규칙, 세 회사 모델·요금표(12/15 확인), 월 비용 계산, AI 기능을 붙이는 요청문', meta: 'PDF 4쪽 · 선택' }] }
     ]
   },
   {
@@ -435,11 +437,17 @@ export const files = [
     { href: 'files/acc1214-tool-guide.pdf', title: '도구별 시작 순서', desc: 'Gemini 앱, 노트북, AI Studio 빌드(Plan 모드), 태스크, 스킬을 여는 순서와 막힐 때 할 일', meta: 'PDF 3쪽' },
     { href: 'files/acc1214-checklists.pdf', title: '점검표 모음', desc: '위임 판단 기준, 공유 전 점검, 검수표 판정, 6대 가치 점검, 지시문 정리 기준을 한 장씩', meta: 'PDF 3쪽' },
     { href: 'files/acc1214-rule-examples.pdf', title: 'AI 사용 표시·규칙 문장 예시', desc: '학생 AI 사용 규칙(허용·공개·검증), 웹앱 이용 규칙 3줄, 부서 운영 규칙 예시 문장', meta: 'PDF 2쪽' }
+  ] },
+  { group: '수업 뒤 더 나아가기 · 웹앱 공개·데이터 연결·API (선택)', items: [
+    { href: 'files/acc1214-webapp-deploy-guide.pdf', title: '웹앱 공개와 데이터 연결 안내', desc: 'Claude Code로 만들고 GitHub에 저장, Vercel로 내 주소 공개, Supabase로 데이터·로그인·접근 규칙(RLS) 붙이기. 요청문 6개', meta: 'PDF 6쪽 · 선택' },
+    { href: 'files/acc1214-api-guide.pdf', title: 'API와 API Key 이해하기', desc: '채팅과 API의 차이, 키 발급·보관 규칙, 세 회사 모델·요금표(12/15 확인), 월 비용 계산, AI 기능을 붙이는 요청문', meta: 'PDF 4쪽 · 선택' }
   ] }
 ];
 
 export const links = [
   { href: 'https://www.korea.kr/news/contributePolicyView.do?newsId=148975176', title: '공공부문 AI 윤리기준 해설(정책브리핑 기고)', desc: '6대 가치(공공성·형평성·투명성·책임성·안전성·프라이버시 보호) 설명 · 2일차 6교시' },
   { href: 'https://gemini.google.com', title: 'Gemini 앱', desc: 'Chat, Task, 스킬 · 개인 Google 계정으로 로그인' },
-  { href: 'https://aistudio.google.com', title: 'Google AI Studio', desc: 'Build › Plan 모드로 웹앱 만들기 · 1일차 5·6교시, 2일차 5교시' }
+  { href: 'https://aistudio.google.com', title: 'Google AI Studio', desc: 'Build › Plan 모드로 웹앱 만들기 · 1일차 5·6교시, 2일차 5교시' },
+  { href: 'https://vercel.com', title: 'Vercel', desc: 'GitHub 저장소를 내 공개 주소로 배포 · 선택 참고자료 「웹앱 공개와 데이터 연결 안내」' },
+  { href: 'https://supabase.com', title: 'Supabase', desc: '데이터베이스·로그인·접근 규칙(RLS) · 선택 참고자료 「웹앱 공개와 데이터 연결 안내」' }
 ];

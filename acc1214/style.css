@@ -163,3 +163,4 @@ dialog h2{margin:0 0 8px;font-size:19px}
 .tr.ga-all{background:var(--gray)}
 .ga-ex .prompt{margin:10px 0}
 @media (max-width:900px){.ga-shots,.ga-two{grid-template-columns:1fr}}
+.refs{margin:14px 0}.refs h3{font-size:15px;color:var(--navy);margin:0 0 8px}
