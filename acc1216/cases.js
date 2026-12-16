@@ -224,6 +224,7 @@
   });
   C += '<div class="callout"><b>강의계획서에 옮길 때</b> 작성판 1일차 4교시(강의계획서 초안)의 AI 주차 칸에 위 「AI 주차 · 수업 활동」을, 3일차 1·2교시(과제 안내문·평가 기준표)에 「학생 과제 · 확인 질문」을 옮겨 적습니다.</div>';
   h += C;
+  h += '<p class="note">이 페이지의 PDF판: <a href="files/acc1216-practice-map.pdf" target="_blank" rel="noopener">현업 분석 → 수업 실습 지도 (PDF)</a></p>';
 
   var PR = '<div class="cs-prbox" id="cs-prompts"><div class="cs-prh"><b>📋 프롬프트 모음</b><small>복사 버튼을 누르고 AI 입력창에 붙여 넣은 뒤 [ ] 칸만 바꿉니다.</small></div><div class="cs-prchips">' +
     PL.map(function (x, i) { return '<a href="#pr-' + e(x[2] || ('g' + i)) + '">' + e(x[0].replace(/^프롬프트 · /, '')) + '</a>'; }).join('') + '</div><div class="cs-prgrid">';
