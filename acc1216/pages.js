@@ -98,6 +98,7 @@ window.LIB = [
     { t: '수업 보충자료: 강의계획서 · 가상 자료 · 도구 · 실습 안내서', d: 'AI 주차 쓰는 법, 성취 기준 네 요소(팀별 예), 가상 자료 원칙, 도구 설정, 컨설팅 점검표', f: 'files/acc1216-class-guide.pdf', ok: true },
     { t: '과제·평가 설계 자료', d: 'AI 사용 범위 3단계, 제출물 세 부분, 기준표 40·40·20, 확인 질문, 채점 연습', f: 'files/acc1216-assessment-guide.pdf', ok: true },
     { t: 'AI 입력 문장 카드 모음', d: '교시별·팀별로 바로 복사해 쓰는 입력 문장', f: 'files/acc1216-prompt-cards.pdf', ok: true },
+    { t: '1일차 참고 노트 (보완판)', d: 'AI 이해, 교과목 고르기, 바이브 코딩·배포·비용, 콘텐츠·슬라이드 프롬프트, 노트북 활용', f: 'files/acc1216-day1-notes.pdf', ok: true },
     { t: '3일차 발표 준비 안내', d: '받아 둘 파일, 발표 순서, 발표 후 할 일', f: 'files/acc1216-presentation-guide.pdf', ok: true }
   ]},
   { g: '함께 읽는 참고자료', items: [

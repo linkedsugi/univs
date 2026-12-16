@@ -25,6 +25,7 @@
     { id: 'day3', t: '3일차 · 평가 설계와 완성', i: '3' },
     { grp: '함께 보기' },
     { id: 'cases', t: '현업 분석 → 실습 지도', i: '◆' },
+    { id: 'notes', t: '1일차 참고 노트', i: '✎' },
     { id: 'teams', t: '팀별 출발 자료', i: '◎' },
     { id: 'assess', t: '과제·평가 설계', i: '✓' },
     { id: 'tools', t: '도구 안내', i: '⚙' },
@@ -169,8 +170,8 @@
     var main = document.getElementById('main'), cur = v, html;
     var m = /^p(\d)-(\d)$/.exec(v);
     if (m) { cur = 'day' + m[1]; }
-    var anc = /^(cs-|plan-|pr-)/.test(v) ? v : '';
-    if (anc) cur = 'cases';
+    var anc = /^(cs-|plan-|pr-|nt-)/.test(v) ? v : '';
+    if (anc) cur = /^nt-/.test(v) ? 'notes' : 'cases';
     if (/^day[123]$/.test(cur)) html = day(+cur.slice(3));
     else if (cur === 'teams' || cur.indexOf('team-') === 0) html = teams(cur.slice(5));
     else if (P[cur]) html = page(cur);
