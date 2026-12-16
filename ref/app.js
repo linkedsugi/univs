@@ -20,7 +20,7 @@
   const fmtSize = b => b > 1e6 ? (b / 1048576).toFixed(1) + ' MB' : Math.round(b / 1024) + ' KB';
   const norm = s => s.toLowerCase().replace(/[\s·・,.()「」"“”\-_]/g, '');
 
-  const state = { topic: 0, type: 'all', course: 'all', sort: 'topic', q: '' };
+  const state = { topic: 0, type: 'all', sort: 'topic', q: '' };
 
   /* ---------- hero ---------- */
   const pdfs = items.filter(i => i.type === 'pdf');
@@ -71,12 +71,7 @@
     render();
   }
 
-  /* ---------- course + type + sort ---------- */
-  const courses = [];
-  items.forEach(i => { if (!courses.find(c => c[0] === i.course)) courses.push([i.course, i.courseName]); });
-  courses.sort((a, b) => a[1].localeCompare(b[1], 'ko'));
-  $('#course').innerHTML = `<option value="all">모든 과정</option>` + courses.map(c => `<option value="${c[0]}">${esc(c[1])}</option>`).join('');
-  $('#course').addEventListener('change', e => { state.course = e.target.value; render(); });
+  /* ---------- type + sort ---------- */
   $('#sort').addEventListener('change', e => { state.sort = e.target.value; render(); });
   $('#typeSeg').addEventListener('click', e => {
     const b = e.target.closest('button'); if (!b) return;
@@ -105,7 +100,7 @@
   $('#reel').innerHTML = vids.map(v => `
     <button class="vcard" data-id="${v.id}">
       <div class="vthumb"><img src="${v.thumb}" alt="" loading="lazy"><div class="play"><span></span></div><span class="dur">${fmtDur(v.duration)}</span></div>
-      <h4>${esc(v.title)}</h4><p>${esc(v.courseName)}</p>
+      <h4>${esc(v.title)}</h4><p>${esc(v.desc)}</p>
     </button>`).join('');
   $('#reel').addEventListener('click', e => { const b = e.target.closest('.vcard'); if (b) open(b.dataset.id); });
 
@@ -119,9 +114,8 @@
   function match(i) {
     if (state.topic && i.topic !== state.topic) return false;
     if (state.type !== 'all' && i.type !== state.type) return false;
-    if (state.course !== 'all' && i.course !== state.course) return false;
     if (state.q) {
-      const hay = norm([i.title, i.desc, i.courseName, TNAME[i.topic - 1], i.dl, i.type === 'video' ? '영상 동영상 애니메이션' : 'pdf 문서'].join(' '));
+      const hay = norm([i.title, i.desc, TNAME[i.topic - 1], i.type === 'video' ? '영상 동영상 애니메이션' : 'pdf 문서'].join(' '));
       return norm(state.q).split(/\s+/).every(w => hay.includes(w)) || state.q.split(/\s+/).every(w => hay.includes(norm(w)));
     }
     return true;
@@ -137,7 +131,7 @@
       <div class="cbody">
         <h4>${hl(i.title, state.q)}</h4>
         <p>${hl(i.desc, state.q)}</p>
-        <div class="cmeta"><span class="course">${esc(i.courseName)}</span><span class="date">${fmtDate(i.date)}</span></div>
+        <div class="cmeta"><span class="course">${v ? fmtDur(i.duration) + ' 영상' : i.pages + '쪽 PDF'}</span><span class="date">${fmtDate(i.date)}</span></div>
       </div>
     </button>`;
   }
@@ -188,7 +182,7 @@
     $('#vTitle').textContent = i.title;
     $('#vDesc').textContent = i.desc;
     $('#vMeta').innerHTML = [
-      ['과정', i.courseName], ['만든 날', fmtDate(i.date)],
+      ['만든 날', fmtDate(i.date)],
       v ? ['길이', fmtDur(i.duration) + (i.vtt ? ' · 자막' : '')] : ['분량', i.pages + '쪽'],
       ['크기', fmtSize(i.size)]
     ].map(([a, b]) => `<dt>${a}</dt><dd>${esc(b)}</dd>`).join('');
