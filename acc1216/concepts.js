@@ -265,7 +265,11 @@
   var sec = function (i, claim) { return '<h2 class="sec cg-h" id="' + SEC[i][0] + '"><span class="cg-no">' + (i + 1) + '</span>' + e(SEC[i][1]) + '</h2><p class="cg-claim">' + claim + '</p>'; };
   var exact = function (items) { return '<div class="cg-exact"><b>정확히 말하면</b><ul>' + items.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul></div>'; };
   var next = function (q, to) { return '<p class="cg-next"><span>여기서 생기는 질문</span>' + q + ' <a href="#' + SEC[to][0] + '">그림 ' + (to + 1) + '</a></p>'; };
-  var vid = function (k) { var v = (window.CG_VIDEO || {})[k]; return v ? '<figure class="cg-fig cg-vid"><video controls preload="metadata" playsinline src="' + e(v.src) + '"' + (v.poster ? ' poster="' + e(v.poster) + '"' : '') + '></video><figcaption>' + e(v.cap) + '</figcaption></figure>' : ''; };
+  var VIDEO = {
+    chat: { src: 'files/acc1216-anim-chat-context.mp4', poster: 'assets/concepts/anim-chat-context.jpg', cap: '움직이는 그림 (1분 29초, 소리 없음) 대화가 쌓이는 방식: 앱이 매번 처음부터 전부 다시 보내고, 책상이 차면 오래된 대화부터 밀려납니다.' },
+    rag: { src: 'files/acc1216-anim-rag.mp4', poster: 'assets/concepts/anim-rag.jpg', cap: '움직이는 그림 (1분 33초, 소리 없음) RAG: 문서를 조각으로 잘라 숫자로 바꿔 두고, 질문과 가까운 조각만 꺼내 책상에 올립니다. 화면의 숫자와 규정 이름은 예시입니다.' }
+  };
+  var vid = function (k) { var v = VIDEO[k]; return v ? '<figure class="cg-fig cg-vid"><video controls preload="metadata" playsinline src="' + e(v.src) + '"' + (v.poster ? ' poster="' + e(v.poster) + '"' : '') + '></video><figcaption>' + e(v.cap) + '</figcaption></figure>' : ''; };
 
   var h = '';
   h += '<p class="callout" style="margin-top:0">1일차 수업에서 강사가 그려 가며 설명한 그림 8장을 다시 그리고, 표현을 공식 문서로 확인해 다듬었습니다(2026. 12. 16. 확인). 순서대로 읽으면 앞 그림에서 생긴 질문이 다음 그림으로 이어집니다. 예시는 모두 가상 「○○농협」 자료입니다.</p>';
