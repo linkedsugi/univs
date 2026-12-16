@@ -165,9 +165,12 @@
 
   function render() {
     var v = (location.hash || '#home').slice(1) || 'home';
+    try { v = decodeURIComponent(v); } catch (e) {}
     var main = document.getElementById('main'), cur = v, html;
     var m = /^p(\d)-(\d)$/.exec(v);
     if (m) { cur = 'day' + m[1]; }
+    var anc = /^(cs-|plan-|pr-)/.test(v) ? v : '';
+    if (anc) cur = 'cases';
     if (/^day[123]$/.test(cur)) html = day(+cur.slice(3));
     else if (cur === 'teams' || cur.indexOf('team-') === 0) html = teams(cur.slice(5));
     else if (P[cur]) html = page(cur);
@@ -180,7 +183,11 @@
     }
     document.getElementById('sidebar').innerHTML = nav(cur);
     document.body.classList.remove('nav-open');
-    if (m) { var el = document.getElementById(v); if (el) el.scrollIntoView({ block: 'start' }); }
+    if (anc) {
+      var tg = document.getElementById(anc);
+      if (tg) { if (tg.tagName === 'DETAILS') tg.open = true; var dd = tg.parentElement && tg.parentElement.closest('details'); while (dd) { dd.open = true; dd = dd.parentElement && dd.parentElement.closest('details'); } tg.scrollIntoView({ block: 'start' }); }
+    }
+    else if (m) { var el = document.getElementById(v); if (el) el.scrollIntoView({ block: 'start' }); }
     else window.scrollTo(0, 0);
   }
 

@@ -34,8 +34,8 @@
   var stars = function (n) { return '<span class="cs-star" aria-label="난이도 ' + n + '/4">' + '★★★★'.slice(0, n) + '<i>' + '★★★★'.slice(n) + '</i></span>'; };
 
   var h = '';
-  h += '<div class="cs-parts"><a href="#cs-part1" class="cs-part1"><span>PART 1</span><b>이번 교육에서 해 볼 내용</b><small>분류 지도 · 업무별 실습 · 진행 방안과 프롬프트</small></a><a href="#cs-course" class="cs-part2"><span>PART 2</span><b>교수님 교과목에 활용하는 내용</b><small>팀별 교과목 적용 예시 (가상) · AI 주차 · 과제 · 평가</small></a></div>';
-  h += '<h2 class="cs-ph cs-part1" id="cs-part1"><span>PART 1</span>이번 교육에서 해 볼 내용</h2>';
+  h += '<div class="cs-parts"><a href="#cs-part1" class="cs-part1"><span>PART 1</span><b>이번 교육에서 해 볼 내용</b><small>분류 지도 · 업무별 실습 · 진행 방안과 프롬프트</small></a><a href="#cs-prompts" class="cs-part3"><span>바로 쓰기</span><b>📋 프롬프트 모음</b><small>17개 · 복사 버튼</small></a><a href="#cs-course" class="cs-part2"><span>PART 2</span><b>교수님 교과목에 활용하는 내용</b><small>팀별 교과목 적용 예시 (가상) · AI 주차 · 과제 · 평가</small></a></div>';
+  h += '<h2 class="cs-ph cs-part1" id="cs-part1"><span>PART 1</span>이번 교육에서 해 볼 내용</h2>%%PR%%';
   h += '<div class="callout"><b>모든 실습은 시뮬레이션입니다.</b> 수업에서는 가상 「○○농협」 자료로 만들어 봅니다. 실제 조합에서는 담당자가 자기 농협의 실데이터를 끌어와 같은 방식으로 씁니다. 실제 조합원·고객 정보는 AI에 넣지 않습니다.</div>';
 
   /* 흐름 */
@@ -61,7 +61,7 @@
   h += '<h3>업무별 실습안</h3><div class="cs-wrap"><table class="t cs-t"><tr><th>업무</th><th>도구</th><th>수업에서 할 일 (가상 자료)</th><th>결과물</th><th>사람이 확인할 것</th><th>난이도</th></tr>';
   ROWS.forEach(function (r) {
     var c = catOf(r[1]);
-    h += '<tr id="cs-' + e(r[0]) + '"><td><span class="cs-tag cs-' + r[1] + '">' + c.n + ' ' + e(c.t) + '</span><b>' + e(r[0]) + '</b><small class="cs-team">' + e(r[7]) + '</small><a class="cs-go" href="#plan-' + e(r[0]) + '">진행 방안 ↓</a></td><td>' + e(r[2]) + '</td><td>' + e(r[3]) + '</td><td>' + e(r[4]) + '</td><td>' + e(r[5]) + '</td><td>' + stars(r[6]) + '</td></tr>';
+    h += '<tr id="cs-' + e(r[0]) + '"><td><span class="cs-tag cs-' + r[1] + '">' + c.n + ' ' + e(c.t) + '</span><b>' + e(r[0]) + '</b><small class="cs-team">' + e(r[7]) + '</small><a class="cs-go" href="#plan-' + e(r[0]) + '">진행 방안 ↓</a> <a class="cs-go cs-gop" href="#pr-' + e(r[0]) + '">📋 프롬프트</a></td><td>' + e(r[2]) + '</td><td>' + e(r[3]) + '</td><td>' + e(r[4]) + '</td><td>' + e(r[5]) + '</td><td>' + stars(r[6]) + '</td></tr>';
   });
   h += '</table></div><p class="note">「맞는 팀」은 업무 이름 아래 작은 글씨로 적었습니다. 다른 팀이 골라도 됩니다.</p>';
 
@@ -79,14 +79,14 @@
 
   /* ===== 진행 방안 ===== */
   var cp = 0;
-  var pbox = function (t, p) { cp++; var id = 'csp' + cp; return '<div class="pcard"><div class="pcard-h"><b>' + e(t) + '</b><button class="btn tiny copy" data-copy="' + id + '">복사</button></div><pre id="' + id + '">' + e(p) + '</pre></div>'; };
+  var PL = []; var pbox = function (t, p, grp) { PL.push([t, p, grp || '']); cp++; var id = 'csp' + cp; return '<div class="pcard"><div class="pcard-h"><b>' + e(t) + '</b><button class="btn tiny copy" data-copy="' + id + '">복사</button></div><pre id="' + id + '">' + e(p) + '</pre></div>'; };
   var DATA_P = '다음 조건으로 수업 실습용 가상 자료를 만들어 주세요.\n- 기관: 가상 「○○농협」 (실제 농협·조합원·고객 이름은 쓰지 않음)\n- 자료: [예: 2026년 사업별 실적과 2027년 예산 / 하나로마트 4주 매출·재고 / 고객 문의 30건]\n- 형식: 표(CSV로도 줄 것), [행 수]행\n- 수치는 실제 농협 규모에 가까운 범위로, 학생이 찾아야 할 이상값·빠진 값을 2~3개 일부러 넣고 따로 알려 주세요.\n- 표 아래에 자료 설명(열 이름, 단위, 기간)을 적어 주세요.';
 
   /* 공통 안내 3가지 */
   var G = '';
   G += '<h2 class="sec" id="cs-guide">진행 방안 · 먼저 공통 안내</h2>';
   G += '<p>업무별 진행 방안은 모두 <b>2시간 교시(실습 약 100분)</b> 기준입니다. 처음 10분은 가상 자료 만들기로 시작합니다. 자료가 이미 있으면(작성판 「자료와 기준」) 바로 2단계로 갑니다.</p>';
-  G += pbox('0. 가상 자료 만들기 (모든 업무 공통)', DATA_P);
+  G += pbox('0. 가상 자료 만들기 (모든 업무 공통)', DATA_P, '공통');
 
   G += '<div class="cs-guides">';
   G += '<details class="cs-g cs-doc" open><summary><b>A. 노트북 활용 순서</b><small>NotebookLM · Gemini 노트북 · 문서 작성형과 규정 챗봇</small></summary>' +
@@ -180,9 +180,9 @@
     var r = ROWS.filter(function (q) { return q[0] === x.j; })[0], c = catOf(r[1]);
     var tot = x.steps.reduce(function (a, s) { return a + (+s[0]); }, 0);
     P += '<details class="cs-plan cs-' + r[1] + '" id="plan-' + e(x.j) + '"><summary><span class="cs-tag cs-' + r[1] + '">' + c.n + ' ' + e(c.t) + '</span><b>' + e(x.j) + '</b>' + stars(r[6]) + '<small>공통 안내 ' + x.g + ' · 약 ' + tot + '분</small></summary>';
-    P += '<div class="cs-pgrid"><div><h4>준비물 (가상 자료)</h4><p>' + e(x.prep) + '</p><h4>도구</h4><p>' + e(x.tool) + '</p></div><div><h4>산출물</h4><p>' + e(x.out) + '</p><h4>점검 포인트</h4><p>' + e(x.chk) + '</p></div></div>';
+    P += '<p class="cs-pjump"><a href="#pr-' + e(x.j) + '">📋 이 업무 프롬프트 바로 보기 (모음)</a></p><div class="cs-pgrid"><div><h4>준비물 (가상 자료)</h4><p>' + e(x.prep) + '</p><h4>도구</h4><p>' + e(x.tool) + '</p></div><div><h4>산출물</h4><p>' + e(x.out) + '</p><h4>점검 포인트</h4><p>' + e(x.chk) + '</p></div></div>';
     P += '<h4>진행 순서</h4><div class="cs-time">' + x.steps.map(function (s, i) { return '<div style="flex:' + s[0] + '"><span>' + (i + 1) + ' · ' + s[0] + '분</span>' + e(s[1]) + '</div>'; }).join('') + '</div>';
-    P += pbox('프롬프트 · ' + x.j, x.p) + '</details>';
+    P += pbox('프롬프트 · ' + x.j, x.p, x.j) + '</details>';
   });
   P += '</div>';
   h += G + P;
@@ -224,6 +224,17 @@
   });
   C += '<div class="callout"><b>강의계획서에 옮길 때</b> 작성판 1일차 4교시(강의계획서 초안)의 AI 주차 칸에 위 「AI 주차 · 수업 활동」을, 3일차 1·2교시(과제 안내문·평가 기준표)에 「학생 과제 · 확인 질문」을 옮겨 적습니다.</div>';
   h += C;
+
+  var PR = '<div class="cs-prbox" id="cs-prompts"><div class="cs-prh"><b>📋 프롬프트 모음</b><small>복사 버튼을 누르고 AI 입력창에 붙여 넣은 뒤 [ ] 칸만 바꿉니다.</small></div><div class="cs-prchips">' +
+    PL.map(function (x, i) { return '<a href="#pr-' + e(x[2] || ('g' + i)) + '">' + e(x[0].replace(/^프롬프트 · /, '')) + '</a>'; }).join('') + '</div><div class="cs-prgrid">';
+  var seen = {};
+  PL.forEach(function (x, i) {
+    var id = 'pr-' + (x[2] || ('g' + i)); if (seen[id]) id = id + '-' + i; seen[id] = 1;
+    cp++; var pid = 'csp' + cp;
+    PR += '<div class="pcard cs-pr" id="' + e(id) + '"><div class="pcard-h"><b>' + e(x[0].replace(/^프롬프트 · /, '')) + '</b><button class="btn tiny copy" data-copy="' + pid + '">복사</button></div><pre id="' + pid + '">' + e(x[1]) + '</pre></div>';
+  });
+  PR += '</div></div>';
+  h = h.replace('%%PR%%', PR);
   window.PAGES = window.PAGES || {};
   window.PAGES.cases = {
     title: '현업 분석 → 수업 실습 지도',

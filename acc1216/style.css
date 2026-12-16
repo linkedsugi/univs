@@ -222,3 +222,16 @@ a.cs-part1{background:var(--navy)}a.cs-part2{background:var(--accent)}
 h2.cs-part1{background:var(--navy);color:#fff}h2.cs-part2{background:var(--accent);color:#fff}
 @media (max-width:620px){.cs-parts{grid-template-columns:1fr}}
 .cs-ladder{margin-bottom:34px}.cs-t{min-width:880px}
+/* 프롬프트 모음 */
+.cs-parts{grid-template-columns:1fr 1fr 1fr}a.cs-part3{background:var(--gold)!important;color:var(--navy)!important}
+.cs-prbox{background:#fbf5e8;border:2px solid var(--gold);border-radius:14px;padding:16px 18px;margin:16px 0 8px}
+.cs-prh b{font-size:20px;color:var(--navy)}.cs-prh small{display:block;color:#6b5a35;font-size:14px;margin-top:2px}
+.cs-prchips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 14px}
+.cs-prchips a{background:#fff;border:1px solid var(--gold);color:var(--navy);border-radius:20px;padding:3px 11px;font-size:13.5px;font-weight:600;text-decoration:none}
+.cs-prchips a:hover{background:var(--gold)}
+.cs-prgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.cs-pr{scroll-margin-top:84px;margin:0!important;border:1px solid #e3cf9f!important}
+.cs-pr pre{max-height:220px;overflow:auto}
+.cs-pr:target{box-shadow:0 0 0 3px var(--gold)}
+.cs-pjump{margin:0 0 6px}.cs-pjump a,a.cs-gop{font-weight:700;color:#8a6420}
+@media (max-width:760px){.cs-prgrid,.cs-parts{grid-template-columns:1fr}}
