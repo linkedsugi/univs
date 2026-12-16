@@ -92,6 +92,11 @@ jobs:
           node --check acc1214/app.js && node --check acc1214/data.js
           mkdir -p _site/acc1214
           cp -r acc1214/. _site/acc1214/
+      - name: Add university reference library (ref)
+        run: |
+          node --check ref/app.js && node --check ref/data.js
+          mkdir -p _site/ref
+          cp -r ref/. _site/ref/
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
