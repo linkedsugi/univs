@@ -99,5 +99,8 @@ window.LIB = [
     { t: '과제·평가 설계 자료', d: 'AI 사용 범위 3단계, 제출물 세 부분, 기준표 40·40·20, 확인 질문, 채점 연습', f: 'files/acc1216-assessment-guide.pdf', ok: true },
     { t: 'AI 입력 문장 카드 모음', d: '교시별·팀별로 바로 복사해 쓰는 입력 문장', f: 'files/acc1216-prompt-cards.pdf', ok: true },
     { t: '3일차 발표 준비 안내', d: '받아 둘 파일, 발표 순서, 발표 후 할 일', f: 'files/acc1216-presentation-guide.pdf', ok: true }
+  ]},
+  { g: '함께 읽는 참고자료', items: [
+    { t: 'MS 브래드 스미스 사장 「60일 이내 AI 사고 가능성」 경고 정리', d: '2026. 12. 발언 원문·보도 화면, 배경(MS 5단계 제안), 대학·교수 시사점, 지금 준비할 사항, 토의 질문', f: 'files/acc1216-ms-ai-safety-60days.pdf', ok: true }
   ]}
 ];
