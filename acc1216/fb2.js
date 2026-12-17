@@ -27,7 +27,7 @@
       ipo: [['설문 목적, 대상, 알고 싶은 내용'], ['설문 문항 생성', '응답 받기: 앱 안 / Google 설문지 / 메일 중 선택', '응답 분석', '마케팅 등에 쓸 분석 리포트 생성'], ['설문 문항', '분석 리포트']],
       chk: ['응답 받기는 처음에는 <b>Google 설문지</b>가 가장 쉽습니다(응답이 시트로 모임). 앱 안에서 받으려면 저장소(로그인 단계)가 필요합니다.', '실습 분석은 가상 응답 100건으로 먼저 해 봅니다.', '리포트의 수치는 응답 자료에서 다시 계산해 대조합니다.'],
       pr: [['설문조사 앱', '설문조사를 처음부터 끝까지 돕는 웹앱을 만들어 주세요.\n① 설문 목적·대상·알고 싶은 내용을 넣으면 문항을 만들어 줍니다.\n② 문항을 Google 설문지에 옮기기 쉬운 형식으로 내보냅니다.\n③ 응답 파일(CSV)을 올리면 분석하고, 마케팅에 쓸 수 있는 분석 리포트를 만듭니다.\n시험용 가상 응답 100건도 만들어 주세요. 먼저 구성을 짧게 제안하고 만들어 주세요.']] },
-    { id: 'fb-f', who: '이상렬 교수', t: '매뉴얼 기반 응대 앱 · RAG 챗봇', type: '자료 기반 챗봇',
+    { id: 'fb-f', who: '이상열 교수', t: '매뉴얼 기반 응대 앱 · RAG 챗봇', type: '자료 기반 챗봇',
       ipo: [['단말기 입력 매뉴얼 (가상)', '가상 단말기 화면, 예금거래신청서'], ['매뉴얼 근거로 답하는 질의응답 챗봇 (AI 사용 1단계, 사용 기록 제출)', '과제: 확인 사항 체크표와 신규 입력 항목 점검표를 AI 초안으로 만들기 (AI 사용 2단계, 사용 기록 제출)', '(선택) 음성 응대 앱'], ['확인 사항 체크표', '신규 입력 항목 점검표', '고친 곳마다 근거 쪽수']],
       chk: ['<b>검증 기준</b>: 체크표의 확인 사항 전부(건수)를 단말기 입력 매뉴얼·교재 쪽과 대조하고, 고친 곳마다 근거 쪽수를 적습니다. 법령·기준은 교재 기준으로 확인합니다.', '챗봇 만드는 곳은 Gemini 노트북·젬·Claude 프로젝트가 가장 쉽습니다. 기획서 양식은 <a href="#cs-guide">현업 분석 → RAG 챗봇 기획서</a>를 봅니다.'],
       pr: [['매뉴얼 챗봇 지시문', '너는 ○○농협 창구 실습용 도우미다. 올린 단말기 입력 매뉴얼에 있는 내용으로만 답한다.\n- 답마다 근거가 된 매뉴얼 쪽·항목을 적는다.\n- 매뉴얼에 없으면 「매뉴얼에 없음, 담당자 확인」이라고 답한다.\n- 금리·한도를 확정해 안내하지 않고, 고객 개인정보를 묻지 않는다.'], ['과제 초안: 체크표·점검표', '첨부한 예금거래신청서(가상)와 단말기 입력 매뉴얼로 두 표의 초안을 만들어 주세요.\n1. 신청서 확인 사항 체크표: 확인 항목 | 확인 방법 | 매뉴얼 근거 쪽\n2. 신규 입력 항목 점검표: 입력 항목 | 입력 값 | 틀리기 쉬운 점 | 매뉴얼 근거 쪽\n근거 쪽을 찾지 못한 항목은 [근거 없음]으로 표시해 주세요.']] },
@@ -41,15 +41,37 @@
       pr: [['창업계획 수립 웹페이지 (학생 배포용)', '학생이 단계별로 창업계획을 세우는 웹페이지를 만들어 주세요.\n단계마다 쓸 칸, 짧은 예시, 스스로 점검할 질문을 두고, 다 채우면 창업계획서 한 문서로 모아 인쇄·PDF로 받게 합니다. 학생 브라우저에만 저장합니다.\n먼저 단계 구성을 짧게 제안하고 만들어 주세요.'], ['구술시험 평가 앱에 더할 것', '(박성준 교수님 구술시험 평가 앱 프롬프트에 덧붙임)\n입력에 발표 자료(PDF)와 질의응답 음성 파일을 더해 주세요. 평가 기준표 항목마다 발표·질의응답 중 어디에서 근거를 찾았는지 표시해 주세요.']] }
   ];
 
+
+  /* 12/17 교수님 제출물 (메일 제출: AI융합 강의계획서 + 웹앱 주소). syl은 강의계획서 링크(공개 방식 결정 뒤 채움) */
+  var SUB = {
+    '박성준 교수': { c: '소매경영', app: 'https://tolledo.ai.studio', syl: '' },
+    '박상섭 교수': { c: '보험론', app: 'https://farm1insurance.ai.studio', syl: '' },
+    '남기포 교수': { c: '농촌개발실무', app: 'https://rural-village-lab.swiftmixer4.chatgpt.site', syl: '' },
+    '이재형 교수': { c: '인적자원관리', app: 'https://bruce-lee-hrm.ai.studio', syl: '' },
+    '박경미 교수': { c: 'AI마케팅전략', app: 'https://apple-marketing-lab.stonybream12.chatgpt.site', syl: '' },
+    '이상열 교수': { c: '전자금융수신', app: 'https://el-2026.ai.studio', syl: '' },
+    '김진수 교수': null,
+    '박선우 교수': null
+  };
+  var host = function (u) { return u.replace(/^https?:\/\//, ''); };
+  var subBar = function (who) {
+    var x = SUB[who];
+    if (!x) return '<div class="fb-sub off"><b>제출물</b> 아직 제출 전</div>';
+    return '<div class="fb-sub"><b>제출물 · ' + e(x.c) + '</b>' +
+      (x.syl ? '<a class="btn tiny" href="' + e(x.syl) + '" target="_blank" rel="noopener">📄 AI융합 강의계획서</a>' : '<span class="fb-wait">📄 강의계획서 링크 준비 중</span>') +
+      '<a class="btn tiny" href="' + e(x.app) + '" target="_blank" rel="noopener">▶ 웹앱 열기 (' + e(host(x.app)) + ')</a></div>';
+  };
+
   var h = '';
   h += '<div class="callout"><b>이 자료는</b> 2일차(12/17) 1:1 컨설팅에서 교수님들과 나눈, 강의계획서에 넣을 AI 기능을 정리한 것입니다. 기능마다 <b>입력 → 처리 → 결과물</b>과 만들 때 확인할 점, 바로 쓸 짧은 프롬프트를 붙였습니다.</div>';
-  h += '<h2 class="sec" id="fb-map">한눈에 보기</h2>';
-  h += '<div class="t"><table><thead><tr><th></th><th>AI 기능</th><th>유형</th><th>바로 가기</th></tr></thead><tbody>' + P.map(function (x) { return '<tr><td><b>' + e(x.who) + '</b></td><td>' + e(x.t) + '</td><td>' + e(x.type) + '</td><td><a href="#' + x.id + '">보기 ↓</a></td></tr>'; }).join('') + '</tbody></table></div>';
+  h += '<h2 class="sec" id="fb-map">한눈에 보기 · 교수님별 제출물</h2><p class="note">12/17 메일로 제출하신 AI융합 강의계획서와 교과목 웹앱입니다. 웹앱은 교수님이 만든 그대로 연결되며, 들어가는 방법은 앱마다 다를 수 있습니다.</p>';
+  h += '<div class="t"><table><thead><tr><th></th><th>교과목</th><th>AI 기능</th><th>웹앱</th><th>강의계획서</th><th></th></tr></thead><tbody>' + P.map(function (x) { var u = SUB[x.who]; return '<tr><td><b>' + e(x.who) + '</b></td><td>' + (u ? e(u.c) : '–') + '</td><td>' + e(x.t) + '</td><td>' + (u ? '<a href="' + e(u.app) + '" target="_blank" rel="noopener">열기 ↗</a>' : '제출 전') + '</td><td>' + (u ? (u.syl ? '<a href="' + e(u.syl) + '" target="_blank" rel="noopener">PDF ↗</a>' : '준비 중') : '제출 전') + '</td><td><a href="#' + x.id + '">자세히 ↓</a></td></tr>'; }).join('') + '</tbody></table></div>';
   h += '<div class="nt-cards"><div class="cs-doc"><b>평가 보조</b><p>구술시험 등. AI는 <b>초안</b>, 확정은 교수 승인. 학생 음성·이름은 개인정보</p></div><div class="cs-con"><b>시뮬레이터</b><p>페르소나 인터뷰, 평가면담. 페르소나를 교수가 고칠 수 있게</p></div><div class="cs-rag"><b>자료 기반 챗봇</b><p>매뉴얼·정관. 답마다 근거 쪽·조항, 없으면 「확인 필요」</p></div></div>';
   h += '<p class="note">만드는 순서와 공통 프롬프트는 <a href="#ca-build">강의계획서로 수업용 웹앱 만들기</a>, 챗봇 기획서는 <a href="#cs-guide">현업 분석 → RAG 챗봇</a>을 봅니다.</p>';
 
   P.forEach(function (x) {
     h += '<h2 class="sec" id="' + x.id + '">' + e(x.who) + ' · ' + e(x.t) + ' <small class="fb-type">' + e(x.type) + '</small></h2>';
+    h += subBar(x.who);
     h += ipo(x.ipo[0], x.ipo[1], x.ipo[2]);
     h += '<div class="fb-chk"><b>만들 때 확인</b>' + ul(x.chk) + '</div>';
     x.pr.forEach(function (p) { h += pc(p[0], p[1]); });

@@ -278,3 +278,5 @@ h2.cs-part1{background:var(--navy);color:#fff}h2.cs-part2{background:var(--accen
 @media print{.pj-steps li{break-inside:avoid}}
 
 .fb-type{font-size:14px;font-weight:600;color:var(--muted);margin-left:6px}.fb-ipo ul{margin:6px 0 0;padding-left:18px;font-size:14.5px;line-height:1.55}.fb-chk{background:#fff;border:1px solid var(--line);border-left:5px solid var(--gold);border-radius:10px;padding:10px 14px;margin:10px 0}.fb-chk ul{margin:4px 0 0;padding-left:18px;font-size:15px}
+
+.fb-sub{display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:#eef5f8;border:1px solid #c1dae1;border-radius:10px;padding:8px 12px;margin:6px 0 10px;font-size:15px}.fb-sub b{margin-right:6px;color:var(--navy)}.fb-sub .btn{text-decoration:none}.fb-sub.off{background:#f4f2ee;border-color:var(--line);color:var(--muted)}.fb-wait{font-size:14px;color:var(--muted)}
