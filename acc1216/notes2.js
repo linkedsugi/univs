@@ -14,6 +14,7 @@
   /* 1 */
   h += '<h2 class="sec" id="n2-flow">1. 2일차 한눈에 보기</h2>';
   h += '<p>오늘은 두 가지를 끝냅니다. <b>오전</b>에는 AI 주차가 들어간 강의계획서를 학교 양식 그대로 완성하고, <b>오후</b>에는 그 주차의 수업을 실제로 할 수 있게 자료·슬라이드·도구·실습 안내서를 만듭니다. 하루가 끝날 때 강의계획서를 LMS에 직접 올려 봅니다.</p>';
+  h += '<figure class="d2ov"><a href="files/acc1216-day2-overview.pdf" target="_blank" rel="noopener"><img src="files/acc1216-day2-overview.jpg" alt="2일차 한눈에: AI 적용 주차, 강의계획서 합치기, 리뷰, 수업·실습 콘텐츠, 실습 안내서, LMS 올리기와 1:1 컨설팅" loading="lazy"></a><figcaption>2일차 한눈에 (1쪽 슬라이드) · 누르면 PDF로 열립니다</figcaption></figure>';
   h += flow([['AI 적용 주차', '고른 주차와 주차별 AI 활용 방식'], ['강의계획서 합치기', '원본 + 작성판 PDF → 학교 양식 그대로'], ['수업·실습 콘텐츠', '가상 데이터, 슬라이드, 콘텐츠, 앱'], ['실습 안내서', '학생이 한 장만 보고 따라 하기'], ['LMS 올리기·리뷰', '오후 말미, 동료와 서로 점검']]);
   h += '<table class="t"><tr><th>순서</th><th>할 일</th><th>쓰는 곳</th><th>남는 것</th></tr>' +
     '<tr><td>①</td><td>AI 적용 주차와 활용 방식 정하기</td><td>' + bl('d2s1', '작성판 · 강의계획서') + '</td><td>AI 주차 표</td></tr>' +

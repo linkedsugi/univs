@@ -268,3 +268,5 @@ h2.cs-part1{background:var(--navy);color:#fff}h2.cs-part2{background:var(--accen
 
 .sg-cards{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}.sg-cards>div{background:var(--bg);border-top:5px solid var(--c);border-radius:12px;padding:12px 14px}.sg-cards b{color:var(--c);font-size:16px}.sg-cards p{margin:6px 0;font-size:14.5px;line-height:1.55}.sg-cards small{font-size:13px;color:#4a5565;line-height:1.5;display:block}
 @media(max-width:760px){.sg-cards{grid-template-columns:1fr}}
+
+.d2ov{margin:18px 0 22px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px}.d2ov img{display:block;width:100%;height:auto;border-radius:8px}.d2ov figcaption{font-size:14px;color:var(--muted);margin-top:6px;text-align:center}

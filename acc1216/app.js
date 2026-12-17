@@ -94,6 +94,7 @@
     var d = W.days[n - 1];
     var h = '<p class="eyebrow">' + d.d + '일차 · ' + esc(d.date) + (TODAY === d.d ? ' · 오늘' : '') + '</p><h1>' + esc(d.theme) + '</h1><p class="lead">' + esc(d.goal) + '</p>';
     h += '<div class="dayresult"><b>이날의 결과물</b> ' + esc(d.result) + '</div>';
+    if (n === 2) h += '<figure class="d2ov"><a href="files/acc1216-day2-overview.pdf" target="_blank" rel="noopener"><img src="files/acc1216-day2-overview.jpg" alt="2일차 한눈에: AI 적용 주차, 강의계획서 합치기, 리뷰, 수업·실습 콘텐츠, 실습 안내서, LMS 올리기와 1:1 컨설팅" loading="lazy"></a><figcaption>2일차 한눈에 (1쪽 슬라이드) · 누르면 PDF로 열립니다</figcaption></figure>';
     h += '<div class="tl">';
     d.periods.forEach(function (p) {
       var tot = p.lec + p.lab;

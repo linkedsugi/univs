@@ -101,6 +101,7 @@ window.LIB = [
     { t: '현업 분석 → 수업 실습 지도', d: '업무 11개 4분류, 진행 방안, 프롬프트 모음, 교과목 적용 예시(가상)', f: 'files/acc1216-practice-map.pdf', ok: true },
     { t: '1일차 참고 노트 (보완판)', d: 'AI 이해, 교과목 고르기, 바이브 코딩·배포·비용, 콘텐츠·슬라이드 프롬프트, 노트북 활용', f: 'files/acc1216-day1-notes.pdf', ok: true },
     { t: '2일차 참고 노트', d: 'AI 적용 주차 정하기, 원본과 작성판 강의계획서 합치기(merge) 프롬프트, LMS 올리기, 리뷰, 가상 데이터·슬라이드·콘텐츠·앱, 실습 안내서', f: 'files/acc1216-day2-notes.pdf', ok: true },
+    { t: '2일차 한눈에 (1쪽 슬라이드)', d: '2일차 전체 흐름: AI 적용 주차 → 강의계획서 합치기 → 리뷰 → 수업·실습 콘텐츠 → 실습 안내서, LMS 올리기·1:1 컨설팅', f: 'files/acc1216-day2-overview.pdf', ok: true },
     { t: '강의계획서 기반 슬라이드 제작 가이드', d: '기존 슬라이드와 새 강의계획서로 주차별 슬라이드 만들기 6단계, Claude·Gemini·ChatGPT 슬라이드 기능 비교(2026. 12.), 상황별 경로, 복사용 프롬프트, 점검표', f: 'files/acc1216-slide-guide.pdf', ok: true },
     { t: '그림으로 보는 AI 개념 8가지', d: '학습·추론, 대화가 쌓이는 방식, 파일 첨부, RAG, 앱과 API, 에이전트와 MCP, GitHub 저장소를 그림과 설명으로', f: 'files/acc1216-ai-concepts.pdf', ok: true },
     { t: '움직이는 그림: 대화가 쌓이는 방식 (영상 1분 29초)', d: '모델은 기억하지 않고 앱이 매번 전부 다시 보낸다는 것을 채팅 예시로. 소리 없음', f: 'files/acc1216-anim-chat-context.mp4', ok: true },
