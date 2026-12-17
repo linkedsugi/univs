@@ -44,12 +44,12 @@
 
   /* 12/17 교수님 제출물 (메일 제출: AI융합 강의계획서 + 웹앱 주소). syl은 강의계획서 링크(공개 방식 결정 뒤 채움) */
   var SUB = {
-    '박성준 교수': { c: '소매경영', app: 'https://tolledo.ai.studio', syl: '' },
-    '박상섭 교수': { c: '보험론', app: 'https://farm1insurance.ai.studio', syl: '' },
-    '남기포 교수': { c: '농촌개발실무', app: 'https://rural-village-lab.swiftmixer4.chatgpt.site', syl: '' },
-    '이재형 교수': { c: '인적자원관리', app: 'https://bruce-lee-hrm.ai.studio', syl: '' },
-    '박경미 교수': { c: 'AI마케팅전략', app: 'https://apple-marketing-lab.stonybream12.chatgpt.site', syl: '' },
-    '이상열 교수': { c: '전자금융수신', app: 'https://el-2026.ai.studio', syl: '' },
+    '박성준 교수': { c: '소매경영', app: 'https://tolledo.ai.studio', syl: 'https://drive.google.com/file/d/1PkMkPRrdlwSG5xALqAVdLu27vqE3C2l0/view' },
+    '박상섭 교수': { c: '보험론', app: 'https://farm1insurance.ai.studio', syl: 'https://drive.google.com/file/d/1VNSlQmA8cR5a3byCEhu9eaFcSEz14MSz/view' },
+    '남기포 교수': { c: '농촌개발실무', app: 'https://rural-village-lab.swiftmixer4.chatgpt.site', syl: 'https://drive.google.com/file/d/1JmP0-GM4K3F_XWCA0brSx4O_WvYqsRsL/view' },
+    '이재형 교수': { c: '인적자원관리', app: 'https://bruce-lee-hrm.ai.studio', syl: 'https://drive.google.com/file/d/195MgzZiUlfOEbUNB8cXaVniAPeRuODZ7/view' },
+    '박경미 교수': { c: 'AI마케팅전략', app: 'https://apple-marketing-lab.stonybream12.chatgpt.site', syl: 'https://drive.google.com/file/d/18lG8C2HjHo6HXQv5RfBIbJkgHoMCXYV3/view' },
+    '이상열 교수': { c: '전자금융수신', app: 'https://el-2026.ai.studio', syl: 'https://drive.google.com/file/d/15IiW6uoKwh3fZMOerDzGV7dtzWKPgHZy/view' },
     '김진수 교수': null,
     '박선우 교수': null
   };
