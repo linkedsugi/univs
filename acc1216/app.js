@@ -30,6 +30,7 @@
     { id: 'sylweb', t: '강의계획서 합치기·과목 웹페이지 프롬프트', i: '✦' },
     { id: 'courseapp', t: '강의계획서로 수업용 웹앱 만들기', i: '▣' },
     { id: 'slides', t: '슬라이드 제작 가이드', i: '▤' },
+    { id: 'projects', t: 'AI 프로젝트 기능 비교·사용법', i: '▦' },
     { id: 'concepts', t: '그림으로 보는 AI 개념', i: '◇' },
     { id: 'teams', t: '팀별 출발 자료', i: '◎' },
     { id: 'assess', t: '과제·평가 설계', i: '✓' },
@@ -176,8 +177,8 @@
     var main = document.getElementById('main'), cur = v, html;
     var m = /^p(\d)-(\d)$/.exec(v);
     if (m) { cur = 'day' + m[1]; }
-    var anc = /^(cs-|plan-|pr-|nt-|cg-|n2-|sg-|sw-|ca-)/.test(v) ? v : '';
-    if (anc) cur = /^nt-/.test(v) ? 'notes' : /^ca-/.test(v) ? 'courseapp' : /^sw-/.test(v) ? 'sylweb' : /^n2-/.test(v) ? 'notes2' : /^sg-/.test(v) ? 'slides' : /^cg-/.test(v) ? 'concepts' : 'cases';
+    var anc = /^(cs-|plan-|pr-|nt-|cg-|n2-|sg-|sw-|ca-|pj-)/.test(v) ? v : '';
+    if (anc) cur = /^nt-/.test(v) ? 'notes' : /^pj-/.test(v) ? 'projects' : /^ca-/.test(v) ? 'courseapp' : /^sw-/.test(v) ? 'sylweb' : /^n2-/.test(v) ? 'notes2' : /^sg-/.test(v) ? 'slides' : /^cg-/.test(v) ? 'concepts' : 'cases';
     if (/^day[123]$/.test(cur)) html = day(+cur.slice(3));
     else if (cur === 'teams' || cur.indexOf('team-') === 0) html = teams(cur.slice(5));
     else if (P[cur]) html = page(cur);

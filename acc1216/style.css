@@ -272,3 +272,7 @@ h2.cs-part1{background:var(--navy);color:#fff}h2.cs-part2{background:var(--accen
 .d2ov{margin:18px 0 22px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px}.d2ov img{display:block;width:100%;height:auto;border-radius:8px}.d2ov figcaption{font-size:14px;color:var(--muted);margin-top:6px;text-align:center}
 
 .sw-more{margin:6px 0 16px;border:1px dashed var(--line);border-radius:12px;padding:8px 14px;background:#fff}.sw-more>summary{cursor:pointer;font-weight:700;color:var(--navy2);font-size:15px}.sw-more[open]>summary{margin-bottom:8px}
+
+/* AI 프로젝트 가이드 (#projects) */
+.pj-steps{margin:10px 0 14px;padding-left:0;list-style:none;counter-reset:pj}.pj-steps li{counter-increment:pj;position:relative;padding:7px 0 7px 36px;border-bottom:1px dashed var(--line);font-size:15.5px;line-height:1.6}.pj-steps li::before{content:counter(pj);position:absolute;left:0;top:8px;width:24px;height:24px;border-radius:50%;background:var(--navy);color:#fff;font-size:13px;font-weight:700;display:grid;place-items:center}
+@media print{.pj-steps li{break-inside:avoid}}

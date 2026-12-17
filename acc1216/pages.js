@@ -104,6 +104,7 @@ window.LIB = [
     { t: '2일차 한눈에 (1쪽 슬라이드)', d: '2일차 전체 흐름: AI 적용 주차 → 강의계획서 합치기 → 리뷰 → 수업·실습 콘텐츠 → 실습 안내서, LMS 올리기·1:1 컨설팅', f: 'files/acc1216-day2-overview.pdf', ok: true },
     { t: '강의계획서로 수업용 웹앱 만들기', d: '시뮬레이션·판단 실습·즉시 피드백 웹앱을 짧은 프롬프트로, 다음 단계 Google 로그인(학생별 저장·교수용 보기)', f: 'files/acc1216-course-webapp.pdf', ok: true },
     { t: '강의계획서 기반 슬라이드 제작 가이드', d: '기존 슬라이드와 새 강의계획서로 주차별 슬라이드 만들기 6단계, Claude·Gemini·ChatGPT 슬라이드 기능 비교(2026. 12.), 상황별 경로, 복사용 프롬프트, 점검표, 시각적인 슬라이드·개념 애니메이션용 도구별 스킬과 프롬프트', f: 'files/acc1216-slide-guide.pdf', ok: true },
+    { t: 'AI 프로젝트 기능 비교·사용법 (Claude · Gemini · ChatGPT)', d: '교과목 하나를 프로젝트로 관리하기: Claude 프로젝트(클래식·코디네이터와 스레드), Gemini 노트북·스킬(옛 Gem), ChatGPT 프로젝트·공유를 2026. 12. 17. 공식 도움말 기준으로 비교, 단계별 사용법, 지침 예시', f: 'files/acc1216-ai-projects-guide.pdf', ok: true },
     { t: '그림으로 보는 AI 개념 8가지', d: '학습·추론, 대화가 쌓이는 방식, 파일 첨부, RAG, 앱과 API, 에이전트와 MCP, GitHub 저장소를 그림과 설명으로', f: 'files/acc1216-ai-concepts.pdf', ok: true },
     { t: '움직이는 그림: 대화가 쌓이는 방식 (영상 1분 29초)', d: '모델은 기억하지 않고 앱이 매번 전부 다시 보낸다는 것을 채팅 예시로. 소리 없음', f: 'files/acc1216-anim-chat-context.mp4', ok: true },
     { t: '움직이는 그림: RAG, 찾아서 붙이기 (영상 1분 33초)', d: '자르기, 임베딩, 벡터 DB, 가까운 조각 찾기, 출처 표시까지. 소리 없음', f: 'files/acc1216-anim-rag.mp4', ok: true },
