@@ -6,7 +6,7 @@
   var fig = function (src, cap) { return '<figure class="nt-fig"><img src="assets/slides/' + src + '" alt="' + e(cap) + '" loading="lazy"><figcaption>' + e(cap) + '</figcaption></figure>'; };
   var h = '';
 
-  h += '<div class="nt-toc">' + [['sg-flow', '1. 작업 흐름'], ['sg-prep', '2. 준비할 자료'], ['sg-tools', '3. 도구별 기능'], ['sg-pick', '4. 상황별 추천 경로'], ['sg-s1', '5. 단계별 프롬프트'], ['sg-make', '6. 도구별 만들기 프롬프트'], ['sg-skill', '7. 반복 규칙 저장'], ['sg-check', '8. 점검표'], ['sg-src', '확인한 출처']].map(function (x) { return '<a href="#' + x[0] + '">' + e(x[1]) + '</a>'; }).join('') + '</div>';
+  h += '<div class="nt-toc">' + [['sg-flow', '1. 작업 흐름'], ['sg-prep', '2. 준비할 자료'], ['sg-tools', '3. 도구별 기능'], ['sg-pick', '4. 상황별 추천 경로'], ['sg-s1', '5. 단계별 프롬프트'], ['sg-make', '6. 도구별 만들기 프롬프트'], ['sg-skill', '7. 반복 규칙 저장'], ['sg-check', '8. 점검표'], ['sg-visual', '9. 시각적인 슬라이드·스킬'], ['sg-anim', '10. 개념 애니메이션'], ['sg-src', '확인한 출처']].map(function (x) { return '<a href="#' + x[0] + '">' + e(x[1]) + '</a>'; }).join('') + '</div>';
   h += '<div class="callout"><b>이 자료는</b> 교수님이 <b>기존 강의 슬라이드</b>와 이번 워크숍에서 고친 <b>강의계획서</b>를 바탕으로 주차별 수업 슬라이드를 다시 만들 때 쓰는 안내입니다. Claude·Gemini·ChatGPT의 슬라이드 기능은 각 회사 공식 안내와 실제 화면으로 확인했습니다(2026. 12. 17. 기준). 기능과 제공 요금제는 자주 바뀌므로 쓰기 전에 다시 확인하세요.</div>';
 
   /* 1 */
@@ -110,6 +110,77 @@
   h += pc('강의계획서 대조 점검', '완성한 [N]주차 슬라이드를 첨부한 강의계획서와 대조해 점검해 주세요.\n표 열: 쪽 | 문제 유형(강의계획서와 다름 / 근거 없는 수치 / 글이 많음 / 저작권 의심 / 개인정보) | 내용 | 고칠 방법\n문제가 없는 쪽은 적지 마세요. 마지막에 강의계획서의 목표 중 슬라이드에 빠진 것이 있으면 따로 적어 주세요.');
   h += '<p class="note">파일 이름은 「[교과목명]_[N]주차_[주제]_v1.pptx」처럼 주차 번호를 앞에 두면 강의계획서와 맞춰 관리하기 쉽습니다.</p>';
 
+  /* 9 */
+  h += '<h2 class="sec" id="sg-visual">9. 시각적인 슬라이드 만들기: 도구별 스킬과 프롬프트</h2>';
+  h += '<p>글이 많은 슬라이드를 「보이는」 슬라이드로 바꾸는 핵심은 <b>도구에게 시각 원칙을 먼저 알려 주는 것</b>입니다. 각 도구에는 이 원칙을 저장해 두고 반복해 쓰는 <b>스킬</b>(또는 같은 역할의 기능)이 있습니다. 아래 공통 원칙을 어느 도구에서나 프롬프트 앞에 붙이세요.</p>';
+  h += pc('공통 · 시각 설계 원칙 (모든 프롬프트 앞에 붙임)', '[시각 설계 원칙]\n1. 한 쪽에 메시지 하나. 제목은 그 메시지를 한 문장으로.\n2. 글보다 그림: 과정은 흐름도, 비교는 2단·표, 구조는 계층도, 수치는 큰 숫자 하나 또는 차트.\n3. 글은 쪽당 30자 안팎 3줄 이내. 설명은 발표자 노트로.\n4. 색은 3가지만: 바탕(흰색 또는 아주 연한 색), 기본색(진한 남색), 강조색 1개.\n5. 여백을 넉넉히. 요소는 격자에 맞춰 정렬.\n6. 아이콘·사진은 뜻이 있을 때만. 장식용 그림, 그라데이션 남용, 3D 효과 금지.\n7. 한글 글꼴은 고딕 계열 하나(예: Pretendard, 본고딕). 제목 32pt 이상, 본문 18pt 이상.\n8. 쪽 유형을 돌려 가며 씀: 큰 질문 / 핵심 숫자 / 흐름도 / 비교 / 사례 사진 / 정리.');
+
+  h += '<h3>Claude</h3>';
+  h += '<table class="t nt-vt"><tr><th style="width:22%">스킬·기능</th><th>무엇을 해 주나</th><th style="width:28%">쓰는 법</th></tr>' +
+    '<tr><td><b>PowerPoint 스킬</b> (기본 제공)</td><td>.pptx 파일을 만들고 고칩니다. 「PowerPoint로 만들어 줘」라고 하면 자동으로 씁니다.</td><td>설정 → 기능 → 「파일 만들기·편집」 켜기. 무료 요금제부터</td></tr>' +
+    '<tr><td><b>디자인 시스템 + 슬라이드</b></td><td>색·글꼴·쪽 유형을 저장해 두고 슬라이드마다 같은 디자인을 적용합니다. 결과를 기준과 대조해 고친 뒤 보여 줍니다.</td><td>Design → 디자인 시스템. 슬라이드 시작 화면의 「디자인 시스템 선택」</td></tr>' +
+    '<tr><td><b>Theme Factory</b> (Anthropic 공개 스킬)</td><td>미리 만든 테마 10가지(색 코드·글꼴 짝)를 보여 주고 고른 테마를 덱 전체에 적용합니다. 맞는 테마가 없으면 새로 만듭니다.</td><td>스킬 디렉터리에서 설치하거나 github.com/anthropics/skills에서 받아 업로드</td></tr>' +
+    '<tr><td><b>Canvas Design</b> (Anthropic 공개 스킬)</td><td>포스터·도식 같은 정지 이미지를 PNG·PDF로 만듭니다. 핵심 개념 한 장 그림에 씁니다.</td><td>위와 같음</td></tr>' +
+    '<tr><td><b>내 스킬</b></td><td>7장의 「작성 규칙」과 위 시각 원칙을 SKILL.md로 저장해 두면 매번 붙여 넣지 않아도 됩니다.</td><td>플러그인(또는 사용자 지정 → 스킬) → 업로드</td></tr></table>';
+  h += pc('Claude 슬라이드 · 시각형으로 만들기', '[시각 설계 원칙 붙여 넣기]\n\n첨부한 [N]주차 쪽별 설계표로 시각 중심 슬라이드를 만들어 주세요. 선택한 디자인 시스템을 따릅니다.\n- 쪽마다 먼저 「시각 유형」(흐름도 / 비교 / 계층도 / 큰 숫자 / 사진+한 줄 / 질문)을 정하고, 같은 유형이 3쪽 넘게 이어지지 않게 해 주세요.\n- 도식은 편집 가능한 도형으로 그리고, 화살표·번호로 읽는 순서를 보여 주세요.\n- 글머리표 목록만 있는 쪽은 만들지 마세요.\n- 다 만든 뒤 글이 3줄을 넘는 쪽, 대비가 낮은 쪽을 스스로 찾아 고쳐 주세요.');
+  h += pc('Claude · Theme Factory + PowerPoint 스킬', 'Theme Factory 스킬로 테마 후보를 보여 주세요. 조건: 대학 강의용, 차분하고 신뢰감 있는 색, 한글 가독성.\n제가 테마를 고르면, 그 테마로 첨부한 설계표의 [N]주차 슬라이드를 PowerPoint(.pptx)로 만들어 주세요.\n- 도식·차트는 PowerPoint에서 고칠 수 있는 도형·차트로\n- 쪽마다 발표자 노트 포함\n- 완성 후 쪽별 미리보기 그림으로 겹침·넘침이 없는지 확인해 주세요.');
+  h += pc('Claude · Canvas Design으로 핵심 개념 한 장', 'Canvas Design 스킬로 [개념 이름]을 설명하는 16:9 도식 한 장을 PNG로 만들어 주세요.\n- 내용: [구성 요소 3~5개와 관계를 적기]\n- 왼쪽에서 오른쪽으로 읽히는 흐름, 요소마다 한글 이름표(굵게, 크게)\n- 색은 남색·회색·강조색 1개, 흰 바탕\n- 글자는 이름표 외에 넣지 말 것\n슬라이드 한 쪽에 그대로 넣을 그림입니다.');
+
+  h += '<h3>Gemini</h3>';
+  h += '<table class="t nt-vt"><tr><th style="width:22%">스킬·기능</th><th>무엇을 해 주나</th><th style="width:28%">쓰는 법</th></tr>' +
+    '<tr><td><b>Gemini 스킬</b> (Gem을 대신함)</td><td>SKILL.md 형식의 지시 묶음을 저장하고 대화에서 불러 씁니다. 여러 스킬을 함께 쓸 수 있습니다. 2026. 10.부터 Gemini 앱에, 11.부터 Slides 등 Workspace 앱에 들어왔습니다.</td><td>사용자 지정에서 만들고, 대화창에 / 또는 @ 다음 스킬 이름</td></tr>' +
+    '<tr><td><b>Canvas 프레젠테이션</b></td><td>테마와 이미지가 들어간 발표 자료를 만들고 Google Slides로 내보냅니다.</td><td>+ → 도구 더보기 → Canvas</td></tr>' +
+    '<tr><td><b>Nano Banana 3</b> (이미지, 2026. 12. 8.)</td><td>참고 그림이나 색·글꼴을 「스타일」로 저장해 @스타일이름으로 적용, 템플릿, 투명 배경, 그림 속 한 요소만 고치기. 슬라이드용 도식·아이콘·표지 그림에 씁니다.</td><td>gemini.google.com/images. 만 18세 이상</td></tr>' +
+    '<tr><td><b>노트북 슬라이드·인포그래픽</b></td><td>올린 자료만 근거로 시각 슬라이드를 만들고 쪽마다 고칠 점을 받아 다시 만듭니다.</td><td>노트북 → 스튜디오</td></tr></table>';
+  h += pc('Gemini · 「시각 슬라이드」 스킬 만들기 (사용자 지정 → 스킬에 붙여 넣기)', '이름: 수업 시각 슬라이드\n설명: 강의계획서·설계표로 대학 수업용 시각 중심 슬라이드를 만들 때 사용\n\n지시\n[시각 설계 원칙 붙여 넣기]\n- 바로 만들지 말고 쪽별 시각 유형표(쪽 | 제목 | 시각 유형 | 그림 설명)를 먼저 보여 주고 승인을 받는다.\n- 강의계획서에 없는 수치·사례는 넣지 않는다.\n- 한국어로 쓴다.');
+  h += pc('Gemini Canvas · 스킬을 불러 만들기', '@수업 시각 슬라이드 첨부한 강의계획서와 설계표로 [교과목명] [N]주차 프레젠테이션을 만들어 주세요.\n- 쪽마다 그림이 주인공이 되게: 흐름도, 비교 2단, 큰 숫자, 사진+한 줄을 섞어서\n- 이미지는 실제 사진처럼 보이는 것보다 단순한 일러스트·도식으로\n- 완성되면 Slides로 내보낼 수 있게 해 주세요.');
+  h += pc('Nano Banana 3 · 슬라이드 도식 그림', '16:9 가로 슬라이드에 넣을 도식 그림을 만들어 주세요. @[저장한 스타일 이름]\n주제: [개념 이름]\n구성: [요소 A] → [요소 B] → [요소 C], 아래에 [요소 D]가 모두를 받침\n- 흰 바탕, 납작한 일러스트, 남색과 주황 강조색\n- 한글 이름표는 굵고 크게, 맞춤법 그대로: 「[이름표1]」「[이름표2]」「[이름표3]」\n- 그 밖의 글자는 넣지 마세요.\n※ 한글이 틀리게 나오면 이름표 없이 만들게 하고, 글자는 슬라이드에서 직접 넣으세요.');
+
+  h += '<h3>ChatGPT</h3>';
+  h += '<table class="t nt-vt"><tr><th style="width:22%">스킬·기능</th><th>무엇을 해 주나</th><th style="width:28%">쓰는 법</th></tr>' +
+    '<tr><td><b>Presentations 플러그인</b> (Presentation 스킬 포함)</td><td>PPTX 작성, 발표자 노트, Google Slides 넘기기 안내, 쪽을 그림으로 그려 보고 <b>깨진 배치를 고치는 기능</b>(visual deck repair)이 들어 있습니다.</td><td>플러그인에서 설치 → ChatGPT Work 또는 Codex 새 대화에서 「플러그인을 써서」라고 요청. 요금제·관리자 설정에 따라 다름</td></tr>' +
+    '<tr><td><b>슬라이드</b> (스페이스)</td><td>템플릿이나 예시 덱으로 시작하고, 요소를 골라 수정을 요청합니다.</td><td>스페이스 → 생성 → 슬라이드</td></tr>' +
+    '<tr><td><b>ChatGPT Images 2.0 / 2.6</b></td><td>한국어를 포함한 여러 언어 글자를 그림 안에 정확히 넣고, 인포그래픽·도식을 만듭니다(2.0, 2026. 4.). 2.6(2026. 11.)은 더 빠르고 GIF를 만듭니다.</td><td>대화에서 「이미지 만들어 줘」. 기본 모델은 무료 요금제부터</td></tr>' +
+    '<tr><td><b>프로젝트 지침</b></td><td>시각 원칙과 작성 규칙을 넣어 두면 그 프로젝트의 모든 대화에 적용됩니다.</td><td>프로젝트 → 지침</td></tr></table>';
+  h += pc('ChatGPT · Presentations 플러그인으로 만들기', '플러그인을 써서 첨부한 설계표로 [N]주차 슬라이드를 PowerPoint로 만들어 주세요.\n[시각 설계 원칙 붙여 넣기]\n- 쪽마다 시각 유형을 정하고 편집 가능한 도형·차트로 그려 주세요.\n- 발표자 노트를 넣어 주세요.\n- 완성 후 모든 쪽을 그림으로 그려 보고, 글자 넘침·겹침·정렬 어긋남을 찾아 고친 다음 고친 목록을 알려 주세요.');
+  h += pc('ChatGPT Images · 인포그래픽 한 쪽', '16:9 슬라이드 한 장 크기의 인포그래픽을 만들어 주세요.\n제목: 「[한 문장 메시지]」\n내용: [단계 또는 항목 3~5개, 각 10자 이내]\n- 한글은 위에 적은 글자 그대로, 맞춤법 틀리지 않게\n- 흰 바탕, 남색 기본색, 강조색 1개, 납작한 아이콘\n- 위에서 아래로 읽히게 번호를 붙여 주세요.\n다 만든 뒤 그림 속 글자를 제 원문과 한 자씩 대조해 다른 곳이 있으면 다시 만들어 주세요.');
+
+  /* 10 */
+  h += '<h2 class="sec" id="sg-anim">10. 주요 개념을 설명하는 짧은 애니메이션 만들기</h2>';
+  h += '<p>정지 슬라이드로 설명하기 어려운 개념(과정, 변화, 순환, 비교)은 1~2분짜리 움직이는 그림이 효과적입니다. <b>먼저 장면 대본을 만들고</b>, 그 대본을 도구에 넣어 만듭니다. 결과물은 세 가지 형태입니다.</p>';
+  h += '<div class="nt-cards">' +
+    '<div class="cs-doc"><b>HTML 애니메이션</b><p>웹 페이지 안에서 장면이 움직이고 「다음」 버튼으로 넘깁니다.</p><small>세 도구 모두 가능. 수업 중 화면에 바로 띄우기 좋고 고치기 쉽습니다.</small></div>' +
+    '<div class="cs-con"><b>MP4 영상</b><p>HTML·코드로 만든 장면을 영상 파일로 렌더링합니다.</p><small>Claude Code + HyperFrames·Remotion 스킬. LMS에 올리기 좋습니다.</small></div>' +
+    '<div class="cs-rag"><b>생성 영상·GIF</b><p>문장으로 짧은 영상(Gemini)이나 반복 GIF(ChatGPT)를 만듭니다.</p><small>도입용 3~10초 장면에 알맞고, 정확한 도식 설명에는 맞지 않습니다.</small></div>' +
+    '</div>';
+  h += pc('공통 · 장면 대본 만들기 (먼저 이것부터)', '[교과목명] [N]주차의 핵심 개념 「[개념 이름]」을 설명하는 60~90초 애니메이션의 장면 대본을 만들어 주세요.\n- 대상: [학과] [학년] 학생, 처음 배우는 수준\n- 장면 5~6개. 표 열: 장면 | 길이(초) | 화면에 보이는 것(요소·움직임) | 화면 글자(15자 이내) | 내레이션(선택)\n- 흐름: 질문으로 시작 → 구성 요소 하나씩 등장 → 요소 사이 관계가 움직임으로 드러남 → 흔한 오해 1개 바로잡기 → 한 문장 정리\n- 근거는 첨부한 강의계획서·교재 요약만. 없는 수치는 쓰지 마세요.\n- 아직 만들지 마세요. 대본을 제가 고친 뒤 요청하겠습니다.');
+
+  h += '<h3>Claude</h3>';
+  h += '<table class="t nt-vt"><tr><th style="width:22%">스킬·기능</th><th>무엇을 해 주나</th><th style="width:28%">쓰는 법</th></tr>' +
+    '<tr><td><b>HTML 애니메이션 (채팅)</b></td><td>대화 옆 화면에서 바로 재생되는 애니메이션을 만들고, 「3장면을 더 천천히」처럼 말로 고칩니다.</td><td>일반 대화에서 요청. 링크로 공유하거나 HTML로 내려받기</td></tr>' +
+    '<tr><td><b>HyperFrames 플러그인</b> (HeyGen 공개)</td><td>HTML로 장면을 만들어 영상으로 렌더링합니다. GSAP 움직임, 자막, 내레이션을 지원합니다.</td><td>Claude Code에서 설치(claude.com/plugins/hyperframes)</td></tr>' +
+    '<tr><td><b>Remotion 스킬</b> (Remotion 공식)</td><td>React 코드로 영상을 만들고 렌더링합니다. 자막·지도 등 세부 스킬이 나뉘어 있습니다.</td><td>Claude Code에서 npx skills add remotion-dev/skills</td></tr></table>';
+  h += pc('Claude · HTML 개념 애니메이션', '확정한 장면 대본으로 [개념 이름] 설명 애니메이션을 HTML 하나로 만들어 주세요.\n- 16:9 화면, 흰 바탕, 남색 기본색·주황 강조색, 고딕 계열 한글 글꼴\n- 장면마다 요소가 차례로 나타나고, 관계는 화살표·선이 그려지는 움직임으로 보여 주세요.\n- 아래에 「이전 / 재생·멈춤 / 다음」 버튼과 장면 번호를 두고, 자동 재생도 되게 해 주세요.\n- 화면 글자는 대본의 「화면 글자」만 쓰고 크게(28px 이상).\n- 외부 이미지 없이 도형·SVG로만 그려 주세요.');
+  h += pc('Claude Code · HyperFrames(또는 Remotion)로 MP4', 'HyperFrames 플러그인을 써서 아래 장면 대본을 1920×1080 MP4 영상으로 만들어 주세요.\n[장면 대본 붙여 넣기]\n- 장면 길이는 대본대로, 전환은 0.5초 페이드\n- 화면 글자는 한글 고딕 굵게, 하단 자막 영역은 비워 두기\n- 렌더링 전에 장면마다 정지 화면 1장씩 보여 주고 제 확인을 받아 주세요.\n- 완성 후 MP4와 자막 파일(SRT)을 함께 주세요.\n(Remotion을 쓸 때는 첫 줄을 「Remotion 스킬을 써서」로 바꿉니다.)');
+
+  h += '<h3>Gemini</h3>';
+  h += '<table class="t nt-vt"><tr><th style="width:22%">스킬·기능</th><th>무엇을 해 주나</th><th style="width:28%">쓰는 법</th></tr>' +
+    '<tr><td><b>Canvas (HTML)</b></td><td>웹 앱처럼 움직이는 설명 화면을 만들고 미리 보며 고칩니다.</td><td>+ → 도구 더보기 → Canvas</td></tr>' +
+    '<tr><td><b>동영상 만들기</b> (Gemini Omni 1.2 Flash)</td><td>문장·그림으로 3~10초 영상을 만들고 소리도 넣습니다(Ultra는 15초).</td><td>사이드바 → 동영상 만들기. Google AI 요금제, 만 18세 이상</td></tr>' +
+    '<tr><td><b>노트북 동영상 개요</b></td><td>올린 자료로 내레이션이 있는 설명 영상을 만듭니다. 시각 스타일을 고를 수 있습니다.</td><td>노트북 → 스튜디오 → 동영상 개요</td></tr></table>';
+  h += pc('Gemini Canvas · HTML 개념 애니메이션', '@수업 시각 슬라이드 확정한 장면 대본으로 [개념 이름]을 설명하는 애니메이션 웹 페이지를 만들어 주세요.\n- 16:9, 장면마다 요소가 하나씩 등장하고 관계가 선·화살표로 그려지는 움직임\n- 「이전 / 재생 / 다음」 버튼, 장면 번호 표시\n- 화면 글자는 대본의 글자만, 크고 굵게\n- 사진 없이 도형으로만, 흰 바탕과 남색·주황\n[장면 대본 붙여 넣기]');
+  h += pc('Gemini 동영상 · 도입 장면 8초', '대학 수업 도입용 8초 영상을 만들어 주세요.\n장면: [개념이 드러나는 현장 모습, 예: 농협 물류센터에서 상자가 컨베이어를 따라 분류되는 모습]\n- 위에서 내려다보는 구도, 천천히 앞으로 이동\n- 차분한 배경음, 대사 없음, 화면에 글자 없음\n- 실제 기관 로고나 실존 인물은 넣지 마세요.');
+  h += pc('노트북 · 동영상 개요 맞춤 설정', '[개념 이름]만 다루는 3분 이내 설명 영상을 만들어 주세요.\n- 근거: 「강의계획서」「[N]주차 교재 요약」 소스만\n- 순서: 왜 중요한가 → 구성 요소 → 실제 예 → 흔한 오해 → 정리 질문 1개\n- 처음 배우는 [학년] 학생 수준의 쉬운 말로');
+
+  h += '<h3>ChatGPT</h3>';
+  h += '<table class="t nt-vt"><tr><th style="width:22%">스킬·기능</th><th>무엇을 해 주나</th><th style="width:28%">쓰는 법</th></tr>' +
+    '<tr><td><b>HTML 애니메이션 파일</b></td><td>대화에서 HTML 파일로 만들어 내려받아 브라우저로 엽니다.</td><td>일반 대화에서 요청</td></tr>' +
+    '<tr><td><b>Images 2.6 GIF</b></td><td>움직일 부분을 말로 정해 반복 GIF를 만들거나 올린 그림을 움직이게 합니다. 소리는 없습니다.</td><td>대화에서 요청(2026. 11.부터 순차 제공)</td></tr>' +
+    '<tr><td><b>동영상 플러그인</b></td><td>Sora는 2026. 4. 서비스를 마쳐, 영상은 플러그인 디렉터리의 영상 플러그인(예: HeyGen)을 @로 불러 만듭니다.</td><td>플러그인 → 설치 → 대화에서 @이름</td></tr></table>';
+  h += pc('ChatGPT · HTML 개념 애니메이션 파일', '확정한 장면 대본으로 [개념 이름] 설명 애니메이션을 HTML 파일 하나로 만들어 내려받게 해 주세요.\n- 16:9, 흰 바탕, 남색·주황, 고딕 계열 한글 글꼴\n- 요소가 차례로 나타나고 관계가 화살표 그리기로 드러나는 움직임\n- 「이전 / 재생·멈춤 / 다음」 버튼, 키보드 → ← 로도 넘김\n- 인터넷 연결 없이 열리도록 외부 라이브러리·그림 없이\n[장면 대본 붙여 넣기]');
+  h += pc('ChatGPT Images · 순환 개념 GIF', '[개념 이름]의 순환을 보여 주는 반복 GIF를 만들어 주세요.\n- 원형으로 놓인 4단계: 「[단계1]」「[단계2]」「[단계3]」「[단계4]」\n- 강조 표시가 1단계부터 4단계까지 차례로 돌며 화살표가 이어지게 움직임\n- 흰 바탕, 남색 도형, 주황 강조, 한글 글자는 적은 그대로\n- 한 바퀴 4초, 계속 반복');
+  h += '<div class="callout"><b>애니메이션 점검</b> · 움직임이 내용 순서와 같은가 · 화면 글자가 대본과 한 자도 다르지 않은가 · 생성 영상에 실존 기관 로고·인물이 없는가 · LMS에 올릴 파일은 MP4, 수업 중 시연은 HTML이 편합니다.</div>';
+
   /* 출처 */
   h += '<h2 class="sec" id="sg-src">확인한 출처 (2026. 12. 17.)</h2><ul class="nt-src">' + [
     ['Claude for PowerPoint 사용 안내 (claude.com)', 'https://claude.com/docs/office-agents/powerpoint'],
@@ -121,14 +192,26 @@
     ['Google Slides의 Gemini로 발표 전체 편집 (2026. 10.)', 'https://workspaceupdates.googleblog.com/2026/10/edit-entire-presentations-with-gemini-in-Google-Slides.html'],
     ['NotebookLM 슬라이드 수정·PPTX 내보내기 (2026. 3.)', 'https://workspaceupdates.googleblog.com/2026/03/new-ways-to-customize-and-interact-with-your-content-in-NotebookLM.html'],
     ['ChatGPT 슬라이드 만들기와 공동 작업 (help.openai.com)', 'https://help.openai.com/ko-kr/articles/20001605-creating-and-collaborating-on-slides-in-chatgpt'],
-    ['ChatGPT for PowerPoint (help.openai.com)', 'https://help.openai.com/en/articles/20001242-chatgpt-for-powerpoint']
+    ['ChatGPT for PowerPoint (help.openai.com)', 'https://help.openai.com/en/articles/20001242-chatgpt-for-powerpoint'],
+    ['Claude 스킬 사용 안내 (support.claude.com)', 'https://support.claude.com/en/articles/12512180-use-skills-in-claude'],
+    ['Anthropic 공개 스킬 저장소 (Theme Factory·Canvas Design)', 'https://github.com/anthropics/skills'],
+    ['HyperFrames 플러그인 (claude.com)', 'https://claude.com/plugins/hyperframes'],
+    ['Remotion 에이전트 스킬 (remotion.dev)', 'https://www.remotion.dev/docs/ai/skills'],
+    ['Gem에서 스킬로 전환 (Google Workspace 도움말)', 'https://knowledge.workspace.google.com/admin/generative-ai/gemini-app/about-the-transition-to-skills'],
+    ['Nano Banana 3 (Google 블로그, 2026. 12. 8.)', 'https://blog.google/innovation-and-ai/products/gemini-app/nano-banana-3-gemini-app/'],
+    ['Gemini 동영상 만들기 (support.google.com)', 'https://support.google.com/gemini/answer/16126339'],
+    ['노트북 동영상 개요 (support.google.com)', 'https://support.google.com/notebooklm/answer/16454555'],
+    ['ChatGPT Presentations 플러그인 (openai.com)', 'https://openai.com/business/plugins/presentations/'],
+    ['ChatGPT Images 2.0 보도 (VentureBeat, 2026. 4.)', 'https://venturebeat.com/technology/openais-chatgpt-images-2-0-is-here-and-it-does-multilingual-text-full-infographics-slides-maps-even-manga-seemingly-flawlessly'],
+    ['ChatGPT Images 2.6 GIF 보도 (TechRepublic, 2026. 11.)', 'https://www.techrepublic.com/article/news-chatgpt-images-2-6-gif-creation/'],
+    ['Sora 종료와 ChatGPT 영상 대안 (Scrimba, 2026. 12. 갱신)', 'https://scrimba.com/articles/can-chatgpt-make-videos-2026/']
   ].map(function (x) { return '<li><a href="' + x[1] + '" target="_blank" rel="noopener">' + e(x[0]) + '</a></li>'; }).join('') + '</ul>';
   h += '<p class="note">이 페이지의 PDF판: <a href="files/acc1216-slide-guide.pdf" target="_blank" rel="noopener">강의계획서 기반 슬라이드 제작 가이드 (PDF)</a></p>';
 
   window.PAGES = window.PAGES || {};
   window.PAGES.slides = {
     title: '강의계획서 기반 수업 슬라이드 제작 가이드',
-    lead: '기존 강의 슬라이드와 새 강의계획서를 바탕으로 주차별 슬라이드를 만드는 6단계, Claude·Gemini·ChatGPT 슬라이드 기능 비교(2026. 12. 확인), 상황별 경로와 복사해 쓰는 프롬프트를 정리했습니다.',
+    lead: '기존 강의 슬라이드와 새 강의계획서를 바탕으로 주차별 슬라이드를 만드는 6단계, Claude·Gemini·ChatGPT 슬라이드 기능 비교(2026. 12. 확인), 상황별 경로와 복사해 쓰는 프롬프트, 시각적인 슬라이드와 개념 애니메이션을 만드는 도구별 스킬·프롬프트를 정리했습니다.',
     html: h
   };
 })();
