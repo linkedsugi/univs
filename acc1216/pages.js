@@ -39,20 +39,20 @@ window.PAGES = {
   },
   tools: {
     title: '도구 안내',
-    lead: 'Gemini와 Claude를 함께 씁니다. 메뉴 이름과 무료 한도는 자주 바뀝니다. 아래는 2026. 12. 10.에 공식 자료로 확인한 내용이며, 수업 전에 학생 계정으로 다시 확인합니다.',
+    lead: 'Gemini와 Claude를 함께 씁니다. 메뉴 이름과 무료 한도는 자주 바뀝니다. 아래는 2026. 12. 17.에 공식 자료로 다시 확인한 내용이며, 수업 전에 학생 계정으로 다시 확인합니다.',
     html: `
 <h3>무엇을 어디서 할까</h3>
 <table class="t"><tr><th>할 일</th><th>권하는 도구</th><th>메모</th></tr>
 <tr><td>교과 자료 모아 놓고 묻기</td><td>Gemini Notebook (옛 NotebookLM)</td><td>2026년 7월 이름이 바뀐 같은 서비스. 답의 출처 번호를 눌러 원문 확인</td></tr>
 <tr><td>지시문을 저장한 맞춤 AI</td><td>Gemini 젬 · Claude 프로젝트</td><td>수업용 도우미. 학생에게 링크로 공유</td></tr>
 <tr><td>간단한 웹 도구 만들기</td><td>Google AI Studio 앱 (aistudio.google.com)</td><td>학생 무료 계정에서 실행되는지 확인</td></tr>
-<tr><td>문서·표·슬라이드, Word·Excel·PPT 파일</td><td>Claude</td><td>대화 안에서 차트·도식도 바로 그림</td></tr>
+<tr><td>문서·표·슬라이드, Word·Excel·PPT 파일</td><td>Claude · Gemini</td><td>Claude는 대화 안에서 차트·도식도 바로 그림. Gemini도 대화에서 Word·PDF·Excel·Google Docs 파일을 바로 만듦</td></tr>
 <tr><td>작성 순서·기준을 다시 쓰기</td><td>Claude 스킬</td><td>3일차 3교시에 저장</td></tr>
-<tr><td>이미지·짧은 영상</td><td>Gemini (이미지) · Google Flow (영상)</td><td>Flow는 만 18세 이상, 무료는 하루 크레딧 한도, 한국 사용자 결과물에 워터마크</td></tr></table>
+<tr><td>이미지·짧은 영상</td><td>Gemini (이미지) · Google Flow (영상)</td><td>Flow는 만 18세 이상(나이 인증), 무료는 하루 50크레딧, 한국 사용자 결과물에는 보이는 워터마크(최상위 요금제 제외)</td></tr></table>
 
 <h3>시작 전에: 대화 내용을 모델 학습에 쓰지 않게 끄기</h3>
 <table class="t"><tr><th>도구</th><th>메뉴</th><th>끄는 항목</th></tr>
-<tr><td>Claude</td><td>설정 → 개인정보 보호 (claude.ai/settings/data-privacy-controls)</td><td>AI 모델 개선에 도움</td></tr>
+<tr><td>Claude</td><td>설정 → 개인정보 보호 (claude.ai/settings/privacy)</td><td>AI 모델 개선에 도움 (Help improve our AI models)</td></tr>
 <tr><td>Gemini</td><td>Gemini 기록 (myactivity.google.com/product/gemini)</td><td>생성형 AI 모델 학습에 사용 (채팅·오디오 체크 해제)</td></tr>
 <tr><td>ChatGPT</td><td>프로필 → 설정 → 데이터 제어</td><td>모두를 위한 모델 개선</td></tr></table>
 <p class="note">끄더라도 개인정보를 넣지 않는 원칙은 그대로입니다. 학교 계정(Workspace)은 관리자 정책을 따릅니다.</p>

@@ -54,7 +54,7 @@
   h += '<div class="cs-wrap"><table class="t nt-vt"><tr><th></th><th>Google AI Studio (빌드)</th><th>Codex (ChatGPT)</th><th>Claude Code</th></tr>' +
     '<tr><td><b>개발</b></td><td>aistudio.google.com → Build에 한글로 설명. Plan 모드로 계획 먼저 확인</td><td>Codex에 요청 (ChatGPT 「Sites」로 웹사이트·앱 생성)</td><td>내 컴퓨터 폴더에서 요청. 코드가 내 파일로 남음</td></tr>' +
     '<tr><td><b>배포</b></td><td>오른쪽 위 <b>Publish</b> 한 번 → Cloud Run 주소. 개인 계정은 Starter 등급으로 결제 등록 없이 앱 2개까지 (Workspace 학교·회사 계정은 Cloud 결제 프로젝트 필요)</td><td><b>Sites</b>로 바로 게시·공유 (이용 가능 여부와 한도는 요금제·워크스페이스에 따라 다름)</td><td>GitHub에 올리고 <b>Vercel</b>에 연결해 배포를 요청. Vercel Hobby(개인·비상업)는 무료, 프로젝트마다 vercel.app 주소</td></tr>' +
-    '<tr><td><b>백엔드</b></td><td>「Firebase 써 줘」 → <b>Enable Firebase</b> 버튼 → Firestore 저장 + Google 로그인 자동 설정. 결제 없이 공유 무료 한도(하루 읽기 5만·쓰기 4만, 1GiB)</td><td>Sites에 저장소(데이터베이스·파일)와 방문자 로그인 기능 포함</td><td><b>Supabase</b> 연결 요청. 무료 플랜: 활성 프로젝트 2개, DB 500MB, 1주 동안 안 쓰면 일시정지</td></tr></table></div>';
+    '<tr><td><b>백엔드</b></td><td>「Firebase 써 줘」 → <b>Enable Firebase</b> 버튼 → Firestore 저장 + Google 로그인 자동 설정. 결제 없이 공유 무료 한도(하루 읽기 5만·쓰기 2만·삭제 2만, 저장 1GiB)</td><td>Sites에 저장소(데이터베이스·파일)와 방문자 로그인 기능 포함</td><td><b>Supabase</b> 연결 요청. 무료 플랜: 활성 프로젝트 2개, DB 500MB, 1주 동안 안 쓰면 일시정지</td></tr></table></div>';
   h += '<p class="note">노트의 「Vercel 공짜 URL 2개」는 Supabase 무료 프로젝트 2개와 섞인 표현이라 위처럼 고쳤습니다. 자세한 따라하기는 12/14 교육 자료 <a href="../acc1214/files/acc1214-webapp-deploy-guide.pdf" target="_blank" rel="noopener">웹앱 공개와 데이터 연결 안내(PDF)</a>에 있습니다.</p>';
   h += fig('tool-p40.jpg', 'AI Studio 빌드: Plan 모드로 계획을 먼저 받습니다 (12/14 교육 슬라이드)');
 
