@@ -1,0 +1,134 @@
+/* 강의계획서 기반 수업 슬라이드 제작 가이드 · 참고자료 페이지 (2026-12-17) */
+(function () {
+  var e = function (s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
+  var n = 0;
+  var pc = function (t, p) { n++; var id = 'sgp' + n; return '<div class="pcard nt-pc"><div class="pcard-h"><b>📋 ' + e(t) + '</b><button class="btn tiny copy" data-copy="' + id + '">복사</button></div><pre id="' + id + '">' + e(p) + '</pre></div>'; };
+  var fig = function (src, cap) { return '<figure class="nt-fig"><img src="assets/slides/' + src + '" alt="' + e(cap) + '" loading="lazy"><figcaption>' + e(cap) + '</figcaption></figure>'; };
+  var h = '';
+
+  h += '<div class="nt-toc">' + [['sg-flow', '1. 작업 흐름'], ['sg-prep', '2. 준비할 자료'], ['sg-tools', '3. 도구별 기능'], ['sg-pick', '4. 상황별 추천 경로'], ['sg-s1', '5. 단계별 프롬프트'], ['sg-make', '6. 도구별 만들기 프롬프트'], ['sg-skill', '7. 반복 규칙 저장'], ['sg-check', '8. 점검표'], ['sg-src', '확인한 출처']].map(function (x) { return '<a href="#' + x[0] + '">' + e(x[1]) + '</a>'; }).join('') + '</div>';
+  h += '<div class="callout"><b>이 자료는</b> 교수님이 <b>기존 강의 슬라이드</b>와 이번 워크숍에서 고친 <b>강의계획서</b>를 바탕으로 주차별 수업 슬라이드를 다시 만들 때 쓰는 안내입니다. Claude·Gemini·ChatGPT의 슬라이드 기능은 각 회사 공식 안내와 실제 화면으로 확인했습니다(2026. 12. 17. 기준). 기능과 제공 요금제는 자주 바뀌므로 쓰기 전에 다시 확인하세요.</div>';
+
+  /* 1 */
+  h += '<h2 class="sec" id="sg-flow">1. 작업 흐름: 한 번에 만들지 않고 6단계로</h2>';
+  h += '<p>AI에게 「슬라이드 만들어 줘」라고 바로 요청하면 강의계획서와 맞지 않는 일반적인 내용이 나옵니다. <b>무엇을 바꿀지 먼저 정하고, 디자인 기준을 정한 뒤, 쪽별 설계표를 고친 다음에</b> 만들게 하면 고칠 일이 크게 줄어듭니다.</p>';
+  h += '<div class="nt-flow3">' +
+    '<div><span>1</span><b>자료 준비</b><small>새 강의계획서, 기존 슬라이드(PPTX), 학교 템플릿</small></div><i>→</i>' +
+    '<div><span>2</span><b>비교표</b><small>주차별로 유지·수정·새로 만들기·빼기</small></div><i>→</i>' +
+    '<div><span>3</span><b>디자인 기준</b><small>색·글꼴·쪽 유형을 한 번 정해 둠</small></div></div>' +
+    '<div class="nt-flow3">' +
+    '<div><span>4</span><b>쪽별 설계표</b><small>주차 하나씩, 사람이 먼저 고침</small></div><i>→</i>' +
+    '<div><span>5</span><b>도구로 만들기</b><small>Claude·Gemini·ChatGPT 중 상황에 맞게</small></div><i>→</i>' +
+    '<div><span>6</span><b>점검·내보내기</b><small>강의계획서 대조, 저작권, PPTX 보관</small></div></div>';
+  h += '<p class="note">한 번에 15주를 만들지 말고 <b>한 주차(10~20쪽)씩</b> 만드세요. 한 주차가 마음에 들면 그 주차를 「견본」으로 삼아 다음 주차를 요청합니다.</p>';
+
+  /* 2 */
+  h += '<h2 class="sec" id="sg-prep">2. 준비할 자료</h2>';
+  h += '<table class="t nt-vt"><tr><th>자료</th><th>형식</th><th>쓰는 곳</th></tr>' +
+    '<tr><td><b>새 강의계획서</b></td><td>Word·PDF·한글을 PDF로 저장</td><td>주차별 목표, AI 주차, PBL 과제, 평가 방법을 슬라이드에 반영하는 기준</td></tr>' +
+    '<tr><td><b>기존 강의 슬라이드</b></td><td>가능하면 <b>PPTX 원본</b> (PDF도 가능)</td><td>살릴 내용·그림, 교수님의 설명 순서, 디자인(색·글꼴·배치)</td></tr>' +
+    '<tr><td><b>학교·학과 템플릿</b> (있으면)</td><td>PPTX·POTX</td><td>PowerPoint 추가 기능에서 슬라이드 마스터를 그대로 쓰게 함</td></tr>' +
+    '<tr><td><b>보충 자료</b></td><td>교재 해당 쪽 요약, 최신 통계·법령 링크, 직접 만든 그림</td><td>새로 넣는 내용의 근거</td></tr></table>';
+  h += '<div class="callout"><b>올리기 전에 확인할 것</b><br>· 학생 이름·학번·성적·상담 내용이 들어간 쪽은 지우고 올립니다.<br>· 출판사 교재를 통째로 스캔해 올리지 말고, 필요한 쪽의 요약이나 교수님이 쓴 정리만 올립니다.<br>· 학교가 정한 생성형 AI 사용 지침(기관 계정, 업로드 금지 자료)이 있으면 그 지침이 먼저입니다.</div>';
+
+  /* 3 */
+  h += '<h2 class="sec" id="sg-tools">3. 도구별 슬라이드 기능 (2026. 12. 확인)</h2>';
+  h += '<p>세 회사 모두 「채팅 옆 화면에서 슬라이드를 만들고 바로 고치는 기능」과 「PowerPoint 안에서 쓰는 추가 기능」을 갖추었습니다. 차이는 <b>기존 디자인을 얼마나 그대로 살리는지</b>와 <b>어떤 형식으로 내보내는지</b>에 있습니다.</p>';
+  h += '<div style="overflow-x:auto"><table class="t nt-vt"><tr><th style="width:14%">도구</th><th style="width:27%">무엇을 하나</th><th style="width:27%">기존 슬라이드·디자인 활용</th><th style="width:14%">내보내기</th><th style="width:18%">요금제 (공식 안내)</th></tr>' +
+    '<tr><td><b>Claude 슬라이드</b><br><small>채팅에서 요청 또는 내 라이브러리 → 슬라이드</small></td><td>채팅 옆에 슬라이드를 만들고, 화면에서 직접 고치거나 댓글·채팅으로 수정을 요청합니다. 바로 발표할 수 있습니다.</td><td>「파일로 시작하기」로 메모·문서·PDF·스프레드시트를 넣고, 「디자인 시스템 선택」으로 저장해 둔 디자인을 적용합니다.</td><td>PDF, PowerPoint, PNG, Google Slides로 보내기</td><td>유료 요금제부터 베타로 제공(2026. 9. 발표)</td></tr>' +
+    '<tr><td><b>Claude 디자인 시스템</b><br><small>Design → 디자인 시스템</small></td><td>색·글꼴·로고·쪽 구성을 한 번 정의해 두고 슬라이드·디자인을 만들 때마다 같은 기준을 적용합니다. 만든 결과를 기준과 대조해 고친 뒤 보여 줍니다.</td><td>브랜드 파일(로고·글꼴·가이드라인) 업로드, 연결된 도구(커넥터), GitHub 저장소로 만듭니다. 기존 슬라이드를 넣고 기준을 뽑아 달라고 해도 됩니다.</td><td>슬라이드에서 골라 씀</td><td>Pro·Max·Team 기본 켜짐, Enterprise는 관리자가 켬</td></tr>' +
+    '<tr><td><b>Claude for PowerPoint</b><br><small>PowerPoint 추가 기능</small></td><td>열려 있는 PPTX 안에서 쪽을 추가·수정하고, 글머리표를 도식이나 편집 가능한 차트로 바꿉니다. 바꾸기 전에 확인을 받습니다.</td><td><b>슬라이드 마스터·레이아웃·글꼴·색을 읽어 그대로 씁니다.</b> 학교 템플릿을 살릴 때 가장 확실합니다.</td><td>PPTX 그 자체</td><td>Pro·Max·Team·Enterprise. PowerPoint 웹, Windows(Microsoft 365), Mac 16.46 이상. 2016·2019 영구판 불가</td></tr>' +
+    '<tr><td><b>Gemini Canvas</b><br><small>+ → 도구 더보기 → Canvas</small></td><td>주제나 첨부 파일로 테마와 이미지가 들어간 발표 자료를 만듭니다.</td><td>파일을 첨부해 내용으로 씁니다. 기존 디자인을 그대로 옮기는 기능은 안내되어 있지 않습니다.</td><td>Google Slides로 내보내기, PDF</td><td>Google AI Pro·Ultra, Workspace 대부분 요금제</td></tr>' +
+    '<tr><td><b>Google Slides의 Gemini</b><br><small>Slides 오른쪽 Gemini 패널</small></td><td>여러 쪽 발표를 편집 가능한 슬라이드로 만들고(2026. 6.), 발표 전체를 한 번에 고칩니다(2026. 10.). 개요를 먼저 보여 주고 승인 후 만듭니다.</td><td>Drive 파일을 참고 자료로 넣고, <b>기존 발표를 스타일 참고로</b> 지정해 같은 모양으로 만듭니다.</td><td>Google Slides (PPTX 내려받기 가능)</td><td>Business Standard 이상, Google AI Pro·Ultra. <b>출시 때 영어만 지원</b>이므로 한국어 결과는 직접 확인</td></tr>' +
+    '<tr><td><b>Gemini 노트북 (NotebookLM)</b><br><small>스튜디오 → 슬라이드</small></td><td>올린 자료만 근거로 슬라이드를 만들고, 쪽마다 고칠 점을 적어 다시 만들게 합니다.</td><td>강의계획서·교재 요약을 소스로 넣어 근거가 분명한 요약 슬라이드를 만듭니다.</td><td>PDF, PPTX</td><td>개인 Google 계정·Workspace (쪽별 수정은 만 18세 이상)</td></tr>' +
+    '<tr><td><b>ChatGPT 슬라이드</b><br><small>스페이스 → 생성 → 슬라이드</small></td><td>대화에서 요청하거나 스페이스에서 만듭니다. 요소를 골라 「수정 요청」하고, 여러 사람이 동시에 고치고 댓글을 답니다.</td><td>템플릿에서 시작하거나 <b>예시 덱을 주어 스타일·배치를 따르게</b> 합니다.</td><td>웹에서 PPTX, PDF, Google Slides</td><td>Pro·Business·Enterprise (순차 제공)</td></tr>' +
+    '<tr><td><b>ChatGPT for PowerPoint</b><br><small>PowerPoint 추가 기능, 베타</small></td><td>자료로 초안을 만들고 기존 덱에 쪽을 추가·수정하며, 발표 흐름에 대해 답합니다.</td><td>기존 템플릿 안에서 작업하도록 설계되었지만 스타일이 다를 수 있다고 안내합니다.</td><td>PPTX 그 자체</td><td>Free·Go·Plus·Pro·Business·Enterprise·Edu (무료는 사용량 제한)</td></tr>' +
+    '</table></div>';
+  h += '<div class="nt-figs">' + fig('claude-slides-start.jpg', 'Claude 슬라이드 시작 화면: 「파일로 시작하기」와 「디자인 시스템 선택」') + fig('claude-slides-export.jpg', 'Claude 슬라이드 내보내기: PDF·PowerPoint·PNG, Google Slides로 보내기') + '</div>';
+  h += '<div class="nt-figs">' + fig('claude-design-system.jpg', 'Claude 디자인 시스템 만들기: GitHub, 커넥터, 브랜드 파일 업로드') + fig('claude-slides-ds.jpg', '저장해 둔 디자인 시스템을 슬라이드에 적용 (예: 강사가 만든 목록)') + '</div>';
+  h += '<div class="nt-figs">' + fig('gemini-canvas.jpg', 'Gemini: + → 도구 더보기 → Canvas를 고른 뒤 「프레젠테이션 만들어 줘」') + fig('chatgpt-space.jpg', 'ChatGPT: 스페이스 → 생성 → 슬라이드 (템플릿으로 시작도 가능)') + '</div>';
+  h += '<p class="note">화면은 2026. 12. 17. 강사 계정(Claude Ultra, ChatGPT Pro, Google AI Pro)에서 찍었습니다. 요금제나 학교 계정에 따라 메뉴 이름과 위치가 다를 수 있습니다.</p>';
+
+  /* 4 */
+  h += '<h2 class="sec" id="sg-pick">4. 상황별 추천 경로</h2>';
+  h += '<div class="sg-cards">' +
+    '<div class="cs-doc"><b>A. 학교 템플릿과 기존 PPTX를 그대로 살리며 고친다</b><p>기존 PPTX를 PowerPoint에서 열고 <b>Claude for PowerPoint</b>(또는 ChatGPT for PowerPoint)로 주차별 쪽을 고치고 추가합니다.</p><small>디자인이 깨지지 않고 결과가 바로 PPTX입니다. 한 학기 강의가 이미 있고 내용만 바꿀 때 가장 빠릅니다.</small></div>' +
+    '<div class="cs-app"><b>B. 디자인을 새로 정리해 한 학기 분량을 통일한다</b><p>기존 슬라이드로 <b>Claude 디자인 시스템</b>을 만든 뒤, 주차마다 <b>Claude 슬라이드</b>에서 그 디자인 시스템을 골라 만듭니다.</p><small>PowerPoint·Google Slides로 내보내 학교 PC에서 고칩니다. ChatGPT 슬라이드에 예시 덱을 주는 방법도 같은 목적입니다.</small></div>' +
+    '<div class="cs-con"><b>C. 학교 Google 계정으로 수업한다</b><p><b>Gemini Canvas</b>로 초안을 만들어 Google Slides로 내보내거나, Slides 안 Gemini에 기존 발표를 스타일 참고로 지정합니다.</p><small>Slides 안 Gemini는 출시 때 영어만 지원했습니다. 한국어 결과가 어색하면 Canvas 경로를 쓰세요.</small></div>' +
+    '<div class="cs-rag"><b>D. 자료 근거가 분명한 복습·요약 슬라이드</b><p><b>Gemini 노트북</b>에 강의계획서와 교재 요약을 넣고 스튜디오에서 슬라이드를 만듭니다.</p><small>근거가 올린 자료로 한정되어 사실 오류가 적습니다. 학생 예습·복습 자료에 알맞습니다.</small></div>' +
+    '</div>';
+
+  /* 5 */
+  h += '<h2 class="sec" id="sg-s1">5. 단계별 프롬프트 (어느 도구에서나 씀)</h2>';
+  h += '<p>[ ] 안을 바꿔 쓰세요. 새 강의계획서와 기존 슬라이드를 <b>함께 첨부</b>한 대화에서 아래 순서대로 이어 씁니다.</p>';
+  h += '<h3>단계 2 · 비교표 만들기</h3>';
+  h += pc('강의계획서와 기존 슬라이드 비교', '첨부한 두 파일을 비교해 주세요.\n- 파일 1: 새 강의계획서 ([교과목명], [학기])\n- 파일 2: 기존 강의 슬라이드\n\n강의계획서의 주차별로 아래 표를 만들어 주세요.\n표 열: 주차 | 강의계획서의 학습 목표 | 기존 슬라이드에서 해당하는 쪽 번호 | 판단(유지 / 수정 / 새로 만들기 / 빼기) | 이유 | 새로 필요한 내용\n\n규칙\n- AI 활용 주차와 PBL 과제 안내가 들어간 주차는 따로 표시해 주세요.\n- 기존 슬라이드에만 있고 강의계획서에 없는 내용은 「빼기 후보」로 모아 주세요.\n- 아직 슬라이드는 만들지 마세요.');
+  h += '<h3>단계 3 · 디자인 기준 정하기</h3>';
+  h += pc('기존 슬라이드에서 디자인 기준 뽑기', '첨부한 기존 슬라이드의 디자인을 분석해 「디자인 기준 카드」를 만들어 주세요. 이 기준으로 앞으로 모든 주차 슬라이드를 만듭니다.\n\n포함할 항목\n1. 색: 배경색, 제목색, 강조색 2개 (색상 코드)\n2. 글꼴과 크기: 제목, 본문, 출처·주석 (본문은 18pt 이상)\n3. 쪽 유형 6가지와 각 배치: 표지, 주차 목표, 개념 설명, 도식·표, 활동·실습 안내, 정리·과제\n4. 반복 요소: 쪽 번호, 주차 표시, 출처 위치, 로고\n5. 하지 말 것: 한 쪽에 글머리표 6줄 이상, 장식용 그림, 작은 글씨 표\n\n기존 슬라이드에서 일관되지 않은 부분이 있으면 어느 쪽을 기준으로 할지 제안해 주세요.');
+  h += '<p class="note">이 카드를 도구에 등록하는 방법: Claude는 <b>디자인 시스템 → 브랜드 파일 업로드</b>에 카드와 기존 PPTX를 함께 올립니다. ChatGPT 슬라이드는 <b>예시 덱</b>으로 기존 PPTX를 줍니다. Google Slides의 Gemini는 기존 발표를 <b>스타일 참고</b>로 지정합니다. PowerPoint 추가 기능은 학교 템플릿 파일에서 시작하면 됩니다.</p>';
+  h += '<h3>단계 4 · 주차별 쪽 설계표</h3>';
+  h += pc('한 주차 쪽별 설계표', '[N]주차 슬라이드의 쪽별 설계표를 만들어 주세요. 비교표와 디자인 기준 카드를 따릅니다.\n\n- 분량: [15]쪽 내외, 수업 시간 [150]분\n- 수업 흐름: 도입(지난 주 연결·이번 주 목표) → 개념 → 사례 → 활동·실습 → 정리·과제 안내\n- 표 열: 쪽 | 쪽 유형 | 제목(한 문장으로 된 주장) | 들어갈 내용(3줄 이내) | 시각 요소(도식·표·사진의 구성) | 발표자 노트 요지 | 근거(강의계획서·기존 슬라이드 쪽·자료)\n\n규칙\n- 기존 슬라이드에서 「유지」한 쪽은 쪽 번호를 적고 내용을 살려 주세요.\n- 강의계획서에 없는 수치·사례는 넣지 말고, 필요하면 「확인 필요」라고 표시해 주세요.\n- AI 활용 활동이 있으면 학생이 쓸 도구, 허용 범위, 제출물을 한 쪽에 정리해 주세요.\n- 아직 슬라이드는 만들지 마세요. 제가 표를 고친 뒤 만들어 달라고 하겠습니다.');
+  h += '<p class="note">설계표가 나오면 교수님이 직접 고칩니다. 「3쪽과 4쪽을 합쳐 주세요」, 「7쪽 사례를 우리 지역 농협 사례로 바꿔 주세요」처럼 쪽 번호로 요청하면 정확합니다.</p>';
+
+  /* 6 */
+  h += '<h2 class="sec" id="sg-make">6. 도구별 만들기 프롬프트</h2>';
+  h += '<h3>Claude 슬라이드 (경로 B)</h3>';
+  h += '<p>내 라이브러리 → 슬라이드 → 「디자인 시스템 선택」에서 만들어 둔 기준을 고르고, 「파일로 시작하기」로 강의계획서와 설계표를 넣은 뒤 아래를 붙여 넣습니다. 같은 대화에서 설계표를 만들었다면 그 대화에서 바로 요청해도 됩니다.</p>';
+  h += pc('Claude 슬라이드로 만들기', '확정한 [N]주차 쪽별 설계표대로 슬라이드를 만들어 주세요.\n- 선택한 디자인 시스템의 색·글꼴·쪽 유형을 지켜 주세요.\n- 쪽마다 제목은 설계표의 「한 문장 주장」을 그대로 씁니다.\n- 본문은 3줄 이내, 나머지 설명은 발표자 노트에 넣어 주세요.\n- 도식과 표는 그림이 아니라 편집할 수 있는 도형·표로 만들어 주세요.\n- 마지막 쪽에 이번 주 과제와 다음 주 예고를 넣어 주세요.\n다 만든 뒤 설계표와 달라진 쪽이 있으면 목록으로 알려 주세요.');
+  h += '<h3>Claude for PowerPoint · ChatGPT for PowerPoint (경로 A)</h3>';
+  h += '<p>기존 PPTX를 <b>복사본으로 저장한 뒤</b> 열고, 추가 기능 창에 설계표를 붙여 넣거나 파일로 첨부합니다.</p>';
+  h += pc('기존 PPTX 안에서 고치기', '이 발표 파일은 [교과목명] 기존 강의 슬라이드입니다. 아래 [N]주차 쪽별 설계표에 맞게 고쳐 주세요.\n\n[설계표 붙여 넣기]\n\n작업 규칙\n- 이 파일의 슬라이드 마스터와 레이아웃만 쓰고, 새 색이나 글꼴을 만들지 마세요.\n- 「유지」 쪽은 글자만 다듬고 배치는 그대로 둡니다.\n- 「수정」 쪽은 설계표 내용으로 바꾸고, 「새로 만들기」 쪽은 비슷한 레이아웃을 골라 추가합니다.\n- 「빼기」 쪽은 지우지 말고 맨 뒤 「부록」 구역으로 옮겨 주세요.\n- 쪽을 지우거나 순서를 크게 바꾸기 전에는 먼저 물어봐 주세요.');
+  h += pc('글머리표를 도식·차트로', '[7]쪽 글머리표를 [과정 흐름 / 비교표 / 순환 구조] 도식으로 바꿔 주세요. 편집 가능한 도형으로 만들고, 글자는 18pt 이상으로 해 주세요.');
+  h += '<h3>Gemini Canvas (경로 C)</h3>';
+  h += pc('Gemini Canvas로 만들기 (Canvas 선택 후)', '첨부한 강의계획서와 쪽별 설계표로 [교과목명] [N]주차 수업 프레젠테이션을 만들어 주세요.\n- 대상: [학과] [학년] 학생, 수업 [150]분\n- 설계표의 쪽 순서와 제목을 그대로 지켜 주세요.\n- 테마: 흰 배경, 진한 남색 제목, 강조색 1개. 장식 그림은 넣지 마세요.\n- 쪽마다 글은 3줄 이내로 하고, 설명은 발표자 노트에 넣어 주세요.\n- 한국어로 만들어 주세요.\n완성되면 「Slides로 내보내기」 할 수 있게 해 주세요.');
+  h += '<h3>Gemini 노트북 슬라이드 (경로 D)</h3>';
+  h += pc('노트북 스튜디오 → 슬라이드 맞춤 설정', '[N]주차 복습용 슬라이드 [10]쪽을 만들어 주세요.\n- 근거는 소스 중 「강의계획서」와 「[N]주차 교재 요약」만 씁니다.\n- 순서: 이번 주 목표 → 핵심 개념 3개 → 개념 사이 관계 도식 → 자주 틀리는 점 → 확인 질문 3개\n- 학생이 혼자 읽고 이해할 수 있게 쪽마다 짧은 설명을 넣어 주세요.\n- 한국어, 깔끔한 흰 배경.');
+  h += '<h3>ChatGPT 슬라이드 (경로 B와 같은 목적)</h3>';
+  h += pc('ChatGPT 슬라이드로 만들기', '첨부한 기존 슬라이드를 예시 덱으로 삼아 같은 스타일과 배치로 [N]주차 슬라이드를 만들어 주세요. 내용은 첨부한 쪽별 설계표를 따릅니다.\n- 제목은 설계표의 한 문장 주장 그대로\n- 본문 3줄 이내, 설명은 발표자 노트\n- 표·차트는 편집 가능한 요소로\n완성 후 PowerPoint(.pptx)로 내보낼 수 있게 해 주세요.');
+  h += '<h3>마무리 · 발표자 노트와 활동지</h3>';
+  h += pc('발표자 노트·활동지 보강', '완성한 [N]주차 슬라이드에 대해 두 가지를 만들어 주세요.\n1. 쪽마다 발표자 노트: 말할 순서 3단계, 학생에게 던질 질문 1개, 예상 소요 시간\n2. 활동·실습 쪽에 맞춘 학생용 활동지 1쪽: 활동 목표, 순서, AI 사용 범위(허용/금지), 제출물, 평가 기준 요약');
+
+  /* 7 */
+  h += '<h2 class="sec" id="sg-skill">7. 반복 규칙을 저장해 두기</h2>';
+  h += '<p>주차마다 같은 규칙을 다시 쓰지 않도록, 디자인 기준 카드와 작성 규칙을 한 번 저장해 둡니다.</p>';
+  h += '<table class="t nt-vt"><tr><th>도구</th><th>저장하는 곳</th></tr>' +
+    '<tr><td>Claude</td><td><b>디자인 시스템</b>(색·글꼴·쪽 유형) + <b>스킬</b>(작성 규칙). 프로젝트를 만들어 강의계획서·설계표를 프로젝트 파일로 넣어 두면 주차마다 다시 올리지 않아도 됩니다.</td></tr>' +
+    '<tr><td>Gemini</td><td><b>Gem</b>에 아래 규칙을 넣고 강의계획서를 지식 파일로 붙입니다. Google Slides의 Gemini는 기존 발표를 스타일 참고로 지정합니다.</td></tr>' +
+    '<tr><td>ChatGPT</td><td><b>프로젝트</b> 지침에 아래 규칙을 넣고, 슬라이드는 템플릿이나 예시 덱으로 시작합니다.</td></tr></table>';
+  h += pc('저장해 둘 작성 규칙 (스킬·Gem·프로젝트 지침에 그대로 붙여 넣기)', '[교과목명] 수업 슬라이드 작성 규칙\n\n1. 근거: 강의계획서의 해당 주차 목표와 활동만 다룬다. 없는 수치·사례는 「확인 필요」로 표시한다.\n2. 순서: 바로 만들지 않는다. 쪽별 설계표를 먼저 보여 주고 승인을 받은 뒤 만든다.\n3. 제목: 쪽마다 한 문장 주장으로 쓴다(예: 「재고 회전율이 낮으면 현금이 묶인다」).\n4. 본문: 3줄 이내, 18pt 이상. 긴 설명은 발표자 노트에 넣는다.\n5. 시각 요소: 도식·표는 편집 가능한 도형으로. 장식 그림·아이콘 남발 금지.\n6. 쪽 유형: 표지 / 주차 목표 / 개념 / 도식·표 / 활동·실습 / 정리·과제\n7. 매 주차 마지막 쪽: 과제(제출물·기한·AI 사용 범위)와 다음 주 예고\n8. 출처: 그림·통계는 쪽 아래에 출처를 적는다. 저작권이 불분명한 그림은 쓰지 않는다.\n9. 디자인: [디자인 기준 카드의 색·글꼴 붙여 넣기]');
+
+  /* 8 */
+  h += '<h2 class="sec" id="sg-check">8. 점검표 (내보내기 전에)</h2>';
+  h += '<table class="t nt-vt"><tr><th style="width:22%">항목</th><th>확인할 것</th></tr>' +
+    '<tr><td>강의계획서와 일치</td><td>주차 목표·활동·과제·평가 비율이 강의계획서와 같은가. 아래 점검 프롬프트로 AI에게 한 번 더 대조시킵니다.</td></tr>' +
+    '<tr><td>사실</td><td>수치·법령·제도·인물은 원문으로 확인했는가. 「확인 필요」 표시가 남아 있지 않은가.</td></tr>' +
+    '<tr><td>저작권</td><td>교재 그림을 그대로 옮기지 않았는가. AI가 만든 그림도 실제 인물·상표와 비슷하지 않은가.</td></tr>' +
+    '<tr><td>읽기 쉬움</td><td>본문 18pt 이상, 배경과 글자 대비가 충분한가. 그림에 대체 텍스트를 넣었는가.</td></tr>' +
+    '<tr><td>개인정보</td><td>학생 이름·성적, 기관 내부 자료가 남아 있지 않은가.</td></tr>' +
+    '<tr><td>파일 형식</td><td>PPTX로 열어 글자가 깨지지 않는가(내보낼 때 글꼴 선택이 있으면 학교 PC에 있는 글꼴로). PDF는 배포용, PPTX는 보관·수정용.</td></tr>' +
+    '<tr><td>AI 활용 표기</td><td>학교 지침에 따라 「AI 도구를 활용해 작성하고 교수자가 검토함」 등을 표지나 마지막 쪽에 적었는가.</td></tr></table>';
+  h += pc('강의계획서 대조 점검', '완성한 [N]주차 슬라이드를 첨부한 강의계획서와 대조해 점검해 주세요.\n표 열: 쪽 | 문제 유형(강의계획서와 다름 / 근거 없는 수치 / 글이 많음 / 저작권 의심 / 개인정보) | 내용 | 고칠 방법\n문제가 없는 쪽은 적지 마세요. 마지막에 강의계획서의 목표 중 슬라이드에 빠진 것이 있으면 따로 적어 주세요.');
+  h += '<p class="note">파일 이름은 「[교과목명]_[N]주차_[주제]_v1.pptx」처럼 주차 번호를 앞에 두면 강의계획서와 맞춰 관리하기 쉽습니다.</p>';
+
+  /* 출처 */
+  h += '<h2 class="sec" id="sg-src">확인한 출처 (2026. 12. 17.)</h2><ul class="nt-src">' + [
+    ['Claude for PowerPoint 사용 안내 (claude.com)', 'https://claude.com/docs/office-agents/powerpoint'],
+    ['Claude Design, 디자인 시스템과 내보내기 (claude.com 블로그)', 'https://claude.com/blog/claude-design-stays-on-brand-for-daily-work'],
+    ['Claude Docs·Slides 출시 보도 (The Next Web, 2026. 9. 17.)', 'https://thenextweb.com/news/anthropic-claude-cowork-merge-docs-slides'],
+    ['Gemini Canvas로 문서·슬라이드 만들기 (support.google.com)', 'https://support.google.com/gemini/answer/16047321?hl=ko'],
+    ['Gemini 앱 프레젠테이션 생성 (Google Workspace 업데이트, 2025. 10.)', 'https://workspaceupdates.googleblog.com/2025/10/generate-presentations-in-gemini-app.html'],
+    ['Google Slides의 Gemini로 편집 가능한 발표 만들기 (2026. 6.)', 'https://workspaceupdates.googleblog.com/2026/06/create-fully-native-and-editable-presentations-with-Gemini-in-Google-Slides.html'],
+    ['Google Slides의 Gemini로 발표 전체 편집 (2026. 10.)', 'https://workspaceupdates.googleblog.com/2026/10/edit-entire-presentations-with-gemini-in-Google-Slides.html'],
+    ['NotebookLM 슬라이드 수정·PPTX 내보내기 (2026. 3.)', 'https://workspaceupdates.googleblog.com/2026/03/new-ways-to-customize-and-interact-with-your-content-in-NotebookLM.html'],
+    ['ChatGPT 슬라이드 만들기와 공동 작업 (help.openai.com)', 'https://help.openai.com/ko-kr/articles/20001605-creating-and-collaborating-on-slides-in-chatgpt'],
+    ['ChatGPT for PowerPoint (help.openai.com)', 'https://help.openai.com/en/articles/20001242-chatgpt-for-powerpoint']
+  ].map(function (x) { return '<li><a href="' + x[1] + '" target="_blank" rel="noopener">' + e(x[0]) + '</a></li>'; }).join('') + '</ul>';
+  h += '<p class="note">이 페이지의 PDF판: <a href="files/acc1216-slide-guide.pdf" target="_blank" rel="noopener">강의계획서 기반 슬라이드 제작 가이드 (PDF)</a></p>';
+
+  window.PAGES = window.PAGES || {};
+  window.PAGES.slides = {
+    title: '강의계획서 기반 수업 슬라이드 제작 가이드',
+    lead: '기존 강의 슬라이드와 새 강의계획서를 바탕으로 주차별 슬라이드를 만드는 6단계, Claude·Gemini·ChatGPT 슬라이드 기능 비교(2026. 12. 확인), 상황별 경로와 복사해 쓰는 프롬프트를 정리했습니다.',
+    html: h
+  };
+})();
