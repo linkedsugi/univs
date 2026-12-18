@@ -202,3 +202,8 @@ mark{background:color-mix(in srgb,var(--c4) 35%,transparent);color:inherit;borde
   .viewer-side dl{display:none}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+.footer-bottom .made{margin-bottom:6px;color:#c7d0dc}
+.v-copy{margin:4px 0 0!important;font-size:12.5px;color:var(--muted)!important}
+.vwrap{position:relative;width:100%;height:100%;display:grid;place-items:center}
+.vmark{position:absolute;right:14px;top:12px;display:flex;align-items:center;gap:6px;padding:5px 10px;border-radius:999px;background:rgba(0,0,0,.45);color:#fff;font-size:12px;font-weight:600;pointer-events:none}
+.vmark img{height:14px}
