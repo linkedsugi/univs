@@ -27,6 +27,8 @@
     { id: 'cases', t: '현업 분석 → 실습 지도', i: '◆' },
     { id: 'notes', t: '1일차 참고 노트', i: '✎' },
     { id: 'notes2', t: '2일차 참고 노트', i: '✎' },
+    { id: 'notes3', t: '3일차 참고 노트', i: '✎' },
+    { id: 'notesall', t: '1~3일차 전체 노트', i: '☷' },
     { id: 'fb2', t: '2일차 1:1 피드백 · 교과목별 AI 기능', i: '☰' },
     { id: 'sylweb', t: '강의계획서 합치기·과목 웹페이지 프롬프트', i: '✦' },
     { id: 'courseapp', t: '강의계획서로 수업용 웹앱 만들기', i: '▣' },
@@ -170,7 +172,7 @@
   }
 
   /* 주요 문서 보기·받기 */
-  var BUNDLE = { pdf: 'files/acc1216-all-docs.pdf', zip: 'files/acc1216-all-docs.zip', pdfInfo: 'PDF 21개를 한 파일로 · 202쪽 · 15MB · 문서별 책갈피', zipInfo: '개별 파일 23개(PDF 21 · Word 2) · 24MB' };
+  var BUNDLE = { pdf: 'files/acc1216-all-docs.pdf', zip: 'files/acc1216-all-docs.zip', pdfInfo: 'PDF 23개를 한 파일로 · 213쪽 · 16MB · 문서별 책갈피', zipInfo: '개별 파일 25개(PDF 23 · Word 2) · 26MB' };
   var dlName = function (t, f) { return '농협대_AI융합워크숍_' + String(t).replace(/[\\/:*?"<>|·()「」→]+/g, ' ').trim().replace(/\s+/g, '_').slice(0, 50) + '.' + f.split('.').pop(); };
   function docs() {
     var h = '<p class="eyebrow">주요 문서</p><h1>주요 문서 보기·받기</h1><p class="lead">워크숍에서 쓰고 완성한 문서를 한곳에 모았습니다. 「보기」는 이 화면에서 바로 열고, 「받기」는 파일 하나를, 맨 위 단추는 전체 묶음을 내려받습니다.</p>';
@@ -207,7 +209,7 @@
   }
 
   /* 페이지마다 맨 위 「이 페이지 PDF」 */
-  var PGPDF = { cases: 'practice-map', notes: 'day1-notes', notes2: 'day2-notes', fb2: 'fb2-feedback', sylweb: 'syllabus-web-prompts', courseapp: 'course-webapp', slides: 'slide-guide', projects: 'ai-projects-guide', concepts: 'ai-concepts', assess: 'assessment-guide', tools: 'tools-guide', present: 'presentation-guide', teams: 'team-starters', day1: 'workbook', day2: 'workbook', day3: 'workbook' };
+  var PGPDF = { cases: 'practice-map', notes: 'day1-notes', notes2: 'day2-notes', notes3: 'day3-notes', notesall: 'all-notes', fb2: 'fb2-feedback', sylweb: 'syllabus-web-prompts', courseapp: 'course-webapp', slides: 'slide-guide', projects: 'ai-projects-guide', concepts: 'ai-concepts', assess: 'assessment-guide', tools: 'tools-guide', present: 'presentation-guide', teams: 'team-starters', day1: 'workbook', day2: 'workbook', day3: 'workbook' };
   function pgBar(cur) {
     var k = cur.indexOf('team-') === 0 ? 'teams' : cur, f = PGPDF[k];
     if (!f) return '';
@@ -232,8 +234,8 @@
     var main = document.getElementById('main'), cur = v, html;
     var m = /^p(\d)-(\d)$/.exec(v);
     if (m) { cur = 'day' + m[1]; }
-    var anc = /^(cs-|plan-|pr-|nt-|cg-|n2-|sg-|sw-|ca-|pj-|fb-)/.test(v) ? v : '';
-    if (anc) cur = /^nt-/.test(v) ? 'notes' : /^fb-/.test(v) ? 'fb2' : /^pj-/.test(v) ? 'projects' : /^ca-/.test(v) ? 'courseapp' : /^sw-/.test(v) ? 'sylweb' : /^n2-/.test(v) ? 'notes2' : /^sg-/.test(v) ? 'slides' : /^cg-/.test(v) ? 'concepts' : 'cases';
+    var anc = /^(cs-|plan-|pr-|nt-|cg-|n2-|n3-|na-|sg-|sw-|ca-|pj-|fb-)/.test(v) ? v : '';
+    if (anc) cur = /^nt-/.test(v) ? 'notes' : /^fb-/.test(v) ? 'fb2' : /^pj-/.test(v) ? 'projects' : /^ca-/.test(v) ? 'courseapp' : /^sw-/.test(v) ? 'sylweb' : /^n2-/.test(v) ? 'notes2' : /^n3-/.test(v) ? 'notes3' : /^na-/.test(v) ? 'notesall' : /^sg-/.test(v) ? 'slides' : /^cg-/.test(v) ? 'concepts' : 'cases';
     if (/^day[123]$/.test(cur)) html = day(+cur.slice(3));
     else if (cur === 'teams' || cur.indexOf('team-') === 0) html = teams(cur.slice(5));
     else if (P[cur]) html = page(cur);

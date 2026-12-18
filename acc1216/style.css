@@ -311,3 +311,5 @@ h2.cs-part1{background:var(--navy);color:#fff}h2.cs-part2{background:var(--accen
 .pg-dl b{color:var(--navy)}
 .pg-dl-a{display:flex;gap:6px;flex-wrap:wrap}
 @media print{.pg-dl,.nav-dl{display:none}}
+.nt-chk{list-style:none;padding-left:4px}.nt-chk li::before{content:'☐ ';color:var(--navy)}
+.na-more{margin:6px 0 14px;font-size:14px}.na-more a{font-weight:600}
