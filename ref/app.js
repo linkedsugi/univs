@@ -171,8 +171,7 @@
     stage.className = 'viewer-stage' + (v ? ' video' : '');
     if (v) {
       stage.innerHTML = `<div class="vwrap"><video controls autoplay playsinline preload="metadata" poster="${i.thumb}" src="${i.url}">
-        ${i.vtt ? `<track kind="subtitles" srclang="ko" label="한국어 자막" src="${i.vtt}" default>` : ''}</video>
-        <span class="vmark"><img src="assets/logo-symbol-light.svg" alt="">© 2026 MindCanvas</span></div>`;
+        ${i.vtt ? `<track kind="subtitles" srclang="ko" label="한국어 자막" src="${i.vtt}" default>` : ''}</video></div>`;
     } else if (mobile()) {
       stage.innerHTML = `<div class="mobile-pdf"><img src="${i.thumb}" alt=""><p>휴대폰에서는 PDF를 새 창으로 엽니다.</p></div>`;
     } else {
