@@ -38,6 +38,7 @@
     { id: 'tools', t: '도구 안내', i: '⚙' },
     { id: 'present', t: '3일차 발표 준비', i: '▶' },
     { id: 'library', t: '자료실 (PDF)', i: '⇩' },
+    { href: 'https://univs.mindcanvas.co.kr/ref/', t: '참고자료 (대학교육 참고자료 모음) ↗', i: '❖' },
     { id: 'faq', t: '자주 묻는 질문', i: '?' }
   ];
 
@@ -46,6 +47,7 @@
     h += '<a class="nav-dl' + (cur === 'docs' ? ' active' : '') + '" href="#docs"><span>⇩ 주요 문서 보기·받기</span><small>문서별 보기 · 개별 받기 · 전체 묶음</small></a>';
     NAV.forEach(function (n) {
       if (n.grp) { h += '<div class="nav-label">' + esc(n.grp) + '</div>'; return; }
+      if (n.href) { h += '<a class="nav-link" href="' + n.href + '" target="_blank" rel="noopener"><span class="nav-ic">' + n.i + '</span><span>' + esc(n.t) + '</span></a>'; return; }
       var day = /^day(\d)$/.exec(n.id), badge = '';
       if (day) {
         var d = +day[1], tot = 4, c = 0;
@@ -153,7 +155,7 @@
   }
 
   function library() {
-    var h = '<p class="eyebrow">자료실</p><h1>수업 중 참고 자료 (PDF)</h1><p class="lead">누르면 새 창에서 열립니다. 휴대폰에서는 내려받아 보셔도 됩니다.</p><p><a class="btn primary" href="#docs">⇩ 주요 문서 보기·받기 (개별 · 전체 묶음)</a></p>';
+    var h = '<p class="eyebrow">자료실</p><h1>수업 중 참고 자료 (PDF)</h1><p class="lead">누르면 새 창에서 열립니다. 휴대폰에서는 내려받아 보셔도 됩니다.</p><p><a class="btn primary" href="#docs">⇩ 주요 문서 보기·받기 (개별 · 전체 묶음)</a> <a class="btn" href="https://univs.mindcanvas.co.kr/ref/" target="_blank" rel="noopener">참고자료 ↗</a></p>';
     LIB.forEach(function (g) {
       h += '<h2 class="sec">' + esc(g.g) + '</h2><div class="files">';
       g.items.forEach(function (it) {
@@ -189,6 +191,7 @@
       });
       h += '</div>';
     });
+    h += '<div class="callout">다른 학교 교육에서 만든 주제별 참고자료(PDF·개념 영상)는 <a href="https://univs.mindcanvas.co.kr/ref/" target="_blank" rel="noopener">참고자료 ↗</a>에 있습니다.</div>';
     h += '<div class="callout">모든 실습 자료의 「○○농협」 자료는 가상입니다. 묶음 PDF에는 Word 양식과 영상이 들어가지 않으니, 양식은 ZIP이나 개별 받기로 받으세요.</div>';
     return h;
   }
