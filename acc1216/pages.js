@@ -112,6 +112,10 @@ window.LIB = [
     { t: '그림으로 보는 AI 개념 8가지', d: '학습·추론, 대화가 쌓이는 방식, 파일 첨부, RAG, 앱과 API, 에이전트와 MCP, GitHub 저장소를 그림과 설명으로', f: 'files/acc1216-ai-concepts.pdf', ok: true },
     { t: '움직이는 그림: 대화가 쌓이는 방식 (영상 1분 29초)', d: '모델은 기억하지 않고 앱이 매번 전부 다시 보낸다는 것을 채팅 예시로. 소리 없음', f: 'files/acc1216-anim-chat-context.mp4', ok: true },
     { t: '움직이는 그림: RAG, 찾아서 붙이기 (영상 1분 33초)', d: '자르기, 임베딩, 벡터 DB, 가까운 조각 찾기, 출처 표시까지. 소리 없음', f: 'files/acc1216-anim-rag.mp4', ok: true },
+    { t: '2일차 1:1 피드백 · 교과목별 AI 기능', d: '교수님별 강의계획서 AI 기능(입력·처리·결과물), 만들 때 확인할 점, 짧은 프롬프트, 제출한 웹앱·강의계획서 목록', f: 'files/acc1216-fb2-feedback.pdf', ok: true },
+    { t: '강의계획서 합치기 · 과목 웹페이지 프롬프트', d: '원본 강의계획서와 작성판 PDF 합치기·점검·LMS 칸 프롬프트, 과목 소개 웹페이지 3단계(한/영 → 시뮬레이션 → 챗봇) 짧은 프롬프트와 자세한 판', f: 'files/acc1216-syllabus-web-prompts.pdf', ok: true },
+    { t: '팀별 출발 자료', d: '팀 4개의 졸업생 업무, 대표 과제 흐름, 대표 업무, 가상 ○○농협 자료', f: 'files/acc1216-team-starters.pdf', ok: true },
+    { t: '도구 안내', d: '용도별 AI 도구, 시작 전 학습 설정 끄기, 학생 무료 계정 점검 (2026. 12. 17. 확인)', f: 'files/acc1216-tools-guide.pdf', ok: true },
     { t: '3일차 발표 준비 안내', d: '받아 둘 파일, 발표 순서, 발표 후 할 일', f: 'files/acc1216-presentation-guide.pdf', ok: true }
   ]},
   { g: '함께 읽는 참고자료', items: [

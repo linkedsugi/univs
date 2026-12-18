@@ -168,7 +168,7 @@
   }
 
   /* 주요 문서 보기·받기 */
-  var BUNDLE = { pdf: 'files/acc1216-all-docs.pdf', zip: 'files/acc1216-all-docs.zip', pdfInfo: 'PDF 17개를 한 파일로 · 182쪽 · 13MB · 문서별 책갈피', zipInfo: '개별 파일 19개(PDF 17 · Word 2) · 20MB' };
+  var BUNDLE = { pdf: 'files/acc1216-all-docs.pdf', zip: 'files/acc1216-all-docs.zip', pdfInfo: 'PDF 21개를 한 파일로 · 202쪽 · 15MB · 문서별 책갈피', zipInfo: '개별 파일 23개(PDF 21 · Word 2) · 24MB' };
   var dlName = function (t, f) { return '농협대_AI융합워크숍_' + String(t).replace(/[\\/:*?"<>|·()「」→]+/g, ' ').trim().replace(/\s+/g, '_').slice(0, 50) + '.' + f.split('.').pop(); };
   function docs() {
     var h = '<p class="eyebrow">주요 문서</p><h1>주요 문서 보기·받기</h1><p class="lead">워크숍에서 쓰고 완성한 문서를 한곳에 모았습니다. 「보기」는 이 화면에서 바로 열고, 「받기」는 파일 하나를, 맨 위 단추는 전체 묶음을 내려받습니다.</p>';
@@ -203,6 +203,20 @@
     box.hidden = false; box.scrollIntoView({ block: 'start', behavior: 'smooth' });
   }
 
+  /* 페이지마다 맨 위 「이 페이지 PDF」 */
+  var PGPDF = { cases: 'practice-map', notes: 'day1-notes', notes2: 'day2-notes', fb2: 'fb2-feedback', sylweb: 'syllabus-web-prompts', courseapp: 'course-webapp', slides: 'slide-guide', projects: 'ai-projects-guide', concepts: 'ai-concepts', assess: 'assessment-guide', tools: 'tools-guide', present: 'presentation-guide', teams: 'team-starters', day1: 'workbook', day2: 'workbook', day3: 'workbook' };
+  function pgBar(cur) {
+    var k = cur.indexOf('team-') === 0 ? 'teams' : cur, f = PGPDF[k];
+    if (!f) return '';
+    f = 'files/acc1216-' + f + '.pdf';
+    var it = null; LIB.forEach(function (g) { g.items.forEach(function (x) { if (x.f === f) it = x; }); });
+    var t = it ? it.t : '';
+    var h = '<div class="pg-dl"><span>📄 ' + (/^day/.test(k) ? '이 날 수업 자료' : '이 페이지 PDF') + ' · <b>' + esc(t) + '</b></span><span class="pg-dl-a">';
+    h += '<a class="btn tiny" href="' + f + '" target="_blank" rel="noopener">보기</a><a class="btn tiny primary" href="' + f + '" download="' + esc(dlName(t, f)) + '">받기</a>';
+    if (/^day/.test(k)) h += '<a class="btn tiny" href="files/acc1216-textbook-slides.pdf" download="' + esc(dlName('워크숍 교재 슬라이드', 'x.pdf')) + '">교재 슬라이드 받기</a>';
+    return h + '<a class="btn tiny" href="#docs">모든 문서 ⇩</a></span></div>';
+  }
+
   function faq() {
     var h = '<p class="eyebrow">도움말</p><h1>자주 묻는 질문</h1><div class="faq">';
     W.faq.forEach(function (q) { h += '<details><summary>' + esc(q[0]) + '</summary><p>' + esc(q[1]) + '</p></details>'; });
@@ -225,7 +239,7 @@
     else if (cur === 'faq') html = faq();
     else { cur = 'home'; html = home(); }
     if (main.dataset.view !== cur) {
-      main.innerHTML = html; main.dataset.view = cur;
+      main.innerHTML = pgBar(cur) + html; main.dataset.view = cur;
       document.title = (cur === 'home' ? '' : (main.querySelector('h1') || {}).textContent + ' · ') + 'AI 융합 워크숍 · 농협대학교';
     }
     document.getElementById('sidebar').innerHTML = nav(cur);
