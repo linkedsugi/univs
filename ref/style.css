@@ -22,7 +22,7 @@ button{cursor:pointer}
 .grid-bg{position:absolute;inset:0;z-index:-1;background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);background-size:56px 56px;mask-image:radial-gradient(ellipse at 30% 40%,#000 20%,transparent 75%)}
 .topbar{max-width:1240px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;padding:22px 0}
 .brand{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:-.01em}
-.brand-mark{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;font-weight:800;font-size:15px;background:linear-gradient(135deg,#8b8cff,#21d4c4);color:#0b1026}
+.brand{gap:12px}.brand-symbol{height:30px;width:auto;display:block}.brand-text{font-size:20px;font-weight:700;color:#fff}
 .topbar-links{display:flex;gap:6px}
 .topbar-links a{padding:8px 14px;border-radius:999px;font-size:14px;color:rgba(255,255,255,.8);transition:.2s}
 .topbar-links a:hover{background:rgba(255,255,255,.1);color:#fff}
@@ -128,8 +128,21 @@ main{position:relative}
 .empty{max-width:640px;margin:40px auto;text-align:center;color:var(--sub);padding:40px;border:1px dashed var(--line);border-radius:var(--r);background:#fff}
 mark{background:color-mix(in srgb,var(--c4) 35%,transparent);color:inherit;border-radius:3px;padding:0 1px}
 
-.foot{background:var(--ink);color:rgba(255,255,255,.75);text-align:center;padding:40px 24px 48px;font-size:14px}
-.foot p{margin:6px 0}.foot .muted{color:rgba(255,255,255,.45)}
+.note{max-width:1240px;margin:0 auto;padding:0 24px 48px;text-align:center;font-size:13.5px;color:var(--muted)}
+.footer{background:#233455;color:#a9b4c4;padding:120px 0;font-size:15px}
+.footer-container{max-width:1200px;margin:0 auto;padding:0 24px}
+.footer-main{display:grid;gap:36px}
+.footer .logo-link{display:inline-flex;align-items:center;gap:12px;color:#fff;font-size:20px;font-weight:700}
+.footer .logo-symbol{height:32px;width:auto;display:block}
+.footer .about-text{margin:16px 0 0;line-height:1.6}
+.footer-links{display:grid;grid-template-columns:1fr 1.3fr 1fr 1.6fr;gap:26px}
+.footer h4{margin:0 0 16px;color:#fff;font-size:16px;font-weight:700}
+.footer ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px}
+.footer a{color:#a9b4c4;transition:color .2s}.footer a:hover{color:#fff}
+.footer .logo-link:hover{color:#fff}
+.footer-bottom{margin-top:48px;padding-top:32px;border-top:1px solid rgba(169,180,196,.2);text-align:center;font-size:14px}
+.footer-bottom p{margin:0}
+@media(max-width:768px){.footer{padding:72px 0}.footer-links{grid-template-columns:1fr 1fr;gap:32px 20px}}
 
 /* ---------- VIEWER ---------- */
 .viewer{position:fixed;inset:0;z-index:100;display:grid;place-items:center;padding:24px}
