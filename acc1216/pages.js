@@ -88,6 +88,10 @@ window.PAGES = {
 
 /* 자료실: ok=false 이면 준비 중으로 표시 */
 window.LIB = [
+  { g: 'AX 교과목 개발 매뉴얼', items: [
+    { t: '농협대학교 AX 교과목 개발 매뉴얼 (교원용)', d: '전공 교과목을 AX 교과목으로 개편하는 10단계(설계·콘텐츠·평가·완성), 단계별 AI 입력 문장과 점검, 학생 AI 사용 원칙, 도구 안내, 워크숍 작성 사례 6건, 점검표 (2026. 12. 18.)', f: 'files/acc1216-ax-manual.pdf', ok: true },
+    { t: 'AX 교과목 개발 매뉴얼 (Word, 고쳐 쓰기용)', d: '학과·교무에서 고쳐 쓸 수 있는 같은 내용의 Word 파일', f: 'files/acc1216-ax-manual.docx', ok: true }
+  ]},
   { g: '워크숍 교재', items: [
     { t: '워크숍 교재 슬라이드', d: '3일 전체 강의 슬라이드', f: 'files/acc1216-textbook-slides.pdf', ok: true },
     { t: '참가자 워크북', d: '교시별 작성 쪽, 슬라이드의 「워크북 N쪽」과 같은 번호', f: 'files/acc1216-workbook.pdf', ok: true },

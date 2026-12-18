@@ -43,6 +43,7 @@
 
   function nav(cur) {
     var h = '<div class="brand"><span class="brand-mark">AI</span><span>농협대학교<small>AI 융합 교과목·콘텐츠 개발 워크숍</small></span></div>';
+    h += '<a class="nav-dl' + (cur === 'docs' ? ' active' : '') + '" href="#docs"><span>⇩ 주요 문서 보기·받기</span><small>문서별 보기 · 개별 받기 · 전체 묶음</small></a>';
     NAV.forEach(function (n) {
       if (n.grp) { h += '<div class="nav-label">' + esc(n.grp) + '</div>'; return; }
       var day = /^day(\d)$/.exec(n.id), badge = '';
@@ -152,7 +153,7 @@
   }
 
   function library() {
-    var h = '<p class="eyebrow">자료실</p><h1>수업 중 참고 자료 (PDF)</h1><p class="lead">누르면 새 창에서 열립니다. 휴대폰에서는 내려받아 보셔도 됩니다.</p>';
+    var h = '<p class="eyebrow">자료실</p><h1>수업 중 참고 자료 (PDF)</h1><p class="lead">누르면 새 창에서 열립니다. 휴대폰에서는 내려받아 보셔도 됩니다.</p><p><a class="btn primary" href="#docs">⇩ 주요 문서 보기·받기 (개별 · 전체 묶음)</a></p>';
     LIB.forEach(function (g) {
       h += '<h2 class="sec">' + esc(g.g) + '</h2><div class="files">';
       g.items.forEach(function (it) {
@@ -164,6 +165,42 @@
     });
     h += '<div class="callout">작성판의 「자료와 기준」 메뉴에도 팀별 가상 자료와 로드맵 예시가 있습니다. 실습에 쓰는 자료는 모두 가상 「○○농협」 자료입니다.</div>';
     return h;
+  }
+
+  /* 주요 문서 보기·받기 */
+  var BUNDLE = { pdf: 'files/acc1216-all-docs.pdf', zip: 'files/acc1216-all-docs.zip', pdfInfo: 'PDF 17개를 한 파일로 · 182쪽 · 13MB · 문서별 책갈피', zipInfo: '개별 파일 19개(PDF 17 · Word 2) · 20MB' };
+  var dlName = function (t, f) { return '농협대_AI융합워크숍_' + String(t).replace(/[\\/:*?"<>|·()「」→]+/g, ' ').trim().replace(/\s+/g, '_').slice(0, 50) + '.' + f.split('.').pop(); };
+  function docs() {
+    var h = '<p class="eyebrow">주요 문서</p><h1>주요 문서 보기·받기</h1><p class="lead">워크숍에서 쓰고 완성한 문서를 한곳에 모았습니다. 「보기」는 이 화면에서 바로 열고, 「받기」는 파일 하나를, 맨 위 단추는 전체 묶음을 내려받습니다.</p>';
+    h += '<div class="dl-bundle"><a class="dl-big" href="' + BUNDLE.pdf + '" download="농협대_AI융합워크숍_주요문서_묶음_20261218.pdf"><b>⇩ 전체 묶음 PDF 받기</b><small>' + BUNDLE.pdfInfo + '</small></a>';
+    h += '<a class="dl-big alt" href="' + BUNDLE.zip + '" download="농협대_AI융합워크숍_주요문서_20261218.zip"><b>⇩ 전체 ZIP 받기</b><small>' + BUNDLE.zipInfo + '</small></a>';
+    h += '<a class="dl-big alt" href="' + BUNDLE.pdf + '" target="_blank" rel="noopener"><b>▤ 묶음 PDF 새 창에서 보기</b><small>왼쪽 책갈피로 문서 사이를 옮겨 다닙니다</small></a></div>';
+    h += '<div id="dv" class="dv" hidden><div class="dv-h"><b id="dv-t"></b><span><a id="dv-open" class="btn tiny" target="_blank" rel="noopener">새 창 ↗</a><a id="dv-dl" class="btn tiny">받기</a><button class="btn tiny" data-dvclose="1">닫기 ✕</button></span></div><div id="dv-body"></div><p class="dv-note">휴대폰에서 첫 쪽만 보이면 「새 창」으로 여세요.</p></div>';
+    var n = 0;
+    LIB.forEach(function (g) {
+      h += '<h2 class="sec">' + esc(g.g) + '</h2><div class="dl-list">';
+      g.items.forEach(function (it) {
+        if (!it.ok) return;
+        var ext = it.f.split('.').pop().toLowerCase(), i = n++;
+        h += '<div class="dl-row"><span class="ext">' + ext.toUpperCase() + '</span><span class="dl-tx"><b>' + esc(it.t) + '</b><small>' + esc(it.d) + '</small></span><span class="dl-act">';
+        if (ext === 'pdf' || ext === 'mp4') h += '<button class="btn tiny" data-dview="' + i + '">보기</button>';
+        else h += '<span class="dl-na">받아서 열기</span>';
+        h += '<a class="btn tiny primary" href="' + esc(it.f) + '" download="' + esc(dlName(it.t, it.f)) + '">받기</a></span></div>';
+      });
+      h += '</div>';
+    });
+    h += '<div class="callout">모든 실습 자료의 「○○농협」 자료는 가상입니다. 묶음 PDF에는 Word 양식과 영상이 들어가지 않으니, 양식은 ZIP이나 개별 받기로 받으세요.</div>';
+    return h;
+  }
+  function docList() { var a = []; LIB.forEach(function (g) { g.items.forEach(function (it) { if (it.ok) a.push(it); }); }); return a; }
+  function docView(i) {
+    var it = docList()[i]; if (!it) return;
+    var box = document.getElementById('dv'), body = document.getElementById('dv-body'), ext = it.f.split('.').pop().toLowerCase();
+    document.getElementById('dv-t').textContent = it.t;
+    document.getElementById('dv-open').href = it.f;
+    var dl = document.getElementById('dv-dl'); dl.href = it.f; dl.setAttribute('download', dlName(it.t, it.f));
+    body.innerHTML = ext === 'mp4' ? '<video src="' + esc(it.f) + '" controls playsinline></video>' : '<iframe src="' + esc(it.f) + '#view=FitH" title="' + esc(it.t) + '"></iframe>';
+    box.hidden = false; box.scrollIntoView({ block: 'start', behavior: 'smooth' });
   }
 
   function faq() {
@@ -184,6 +221,7 @@
     else if (cur === 'teams' || cur.indexOf('team-') === 0) html = teams(cur.slice(5));
     else if (P[cur]) html = page(cur);
     else if (cur === 'library') html = library();
+    else if (cur === 'docs') html = docs();
     else if (cur === 'faq') html = faq();
     else { cur = 'home'; html = home(); }
     if (main.dataset.view !== cur) {
@@ -211,6 +249,9 @@
       else { fallback(txt); ok(); }
       return;
     }
+    var dv = e.target.closest('[data-dview]');
+    if (dv) { docView(+dv.getAttribute('data-dview')); return; }
+    if (e.target.closest('[data-dvclose]')) { var bx = document.getElementById('dv'); bx.hidden = true; document.getElementById('dv-body').innerHTML = ''; return; }
     var q = e.target.closest('.copyable');
     if (q) { fallback(q.textContent); toast('문장을 복사했습니다.'); }
     if (e.target.closest('#menuBtn')) document.body.classList.toggle('nav-open');
