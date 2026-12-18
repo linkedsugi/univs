@@ -31,7 +31,7 @@
     [items.length, '자료'], [topics.length, '주제'], [pages.toLocaleString(), 'PDF 쪽'], [vids.length + '편', `영상 · ${mins}분`]
   ].map(([b, s]) => `<div class="stat"><b>${b}</b><span>${s}</span></div>`).join('');
 
-  const stackIds = ['t1-11', 't7-10', 't3-04', 't6-02', 't5-03'];
+  const stackIds = ['t1-11', 't3-04', 't4-01', 't5-05', 't3-02'];
   const pos = [
     'left:2%;top:14%;transform:rotate(-9deg) translateZ(0)',
     'left:40%;top:0;transform:rotate(6deg)',
