@@ -97,6 +97,11 @@ jobs:
           node --check ref/app.js && node --check ref/data.js
           mkdir -p _site/ref
           cp -r ref/. _site/ref/
+      - name: Add Innovation Center special training site (ic1222)
+        run: |
+          node --check ic1222/app.js && node --check ic1222/data.js
+          mkdir -p _site/ic1222
+          cp -r ic1222/. _site/ic1222/
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
