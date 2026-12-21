@@ -9,7 +9,7 @@
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
   const val = k => S[k] ?? '';
   const pad = n => String(n).padStart(2, '0');
-  const V = '20261219ic1';
+  const V = '20261221ic2';
 
   const toast = msg => { const t = $('#toast'); t.textContent = msg; t.classList.add('on'); clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove('on'), 1800); };
   const copy = async text => {

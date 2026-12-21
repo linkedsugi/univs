@@ -217,3 +217,11 @@ h2{font-size:60px;line-height:1.22;font-weight:800;color:var(--navy);letter-spac
 .t-vs .vs{margin-top:auto;margin-bottom:auto}
 .t-prompt .pr{margin-top:auto;margin-bottom:auto}
 .t-table .tbl{margin-top:60px}
+.cv-logos{display:flex;align-items:center;gap:18px;background:#fff;border-radius:14px;padding:12px 22px}
+.cv-logos .cl{height:52px}.cv-logos .ml{height:38px}.cv-logos b{font-size:26px;color:#233455;font-weight:700;margin-left:-8px}
+.cv-logos i{width:2px;height:40px;background:#d9dee6}
+.cv-foot span{line-height:1.5}
+footer .flogos{display:flex;align-items:center;gap:14px}
+footer .flogos .cl{height:38px}footer .flogos .ml{height:28px}footer .flogos b{font-size:20px;color:#233455;font-weight:700;margin-left:-6px}
+footer .flogos i{width:2px;height:26px;background:var(--line)}
+.t-three footer .flogos{background:#fff;border-radius:10px;padding:4px 12px}

@@ -71,9 +71,9 @@ function body(s) {
 
 function slide(deck, s, i, n) {
   if (s.t === 'cover') {
-    return `<section class="slide cover"><div class="cv-top"><span>${esc(deck.day)}</span><span>${esc(deck.time)}</span><span>${esc(deck.area)}</span></div><div class="cv-no">${esc(deck.id)}</div><h1>${md(deck.title)}</h1><p class="cv-sub">${md(deck.sub)}</p><div class="cv-out"><b>이번 교시 산출물</b> ${md(deck.out)}</div><div class="cv-foot"><img src="logo-light.svg"><span>바이브코딩 풀스택 개발 특별교육 · 전국 대학 혁신지원센터장 · 2026. 12. 22.~23.</span></div></section>`;
+    return `<section class="slide cover"><div class="cv-top"><span>${esc(deck.day)}</span><span>${esc(deck.time)}</span><span>${esc(deck.area)}</span></div><div class="cv-no">${esc(deck.id)}</div><h1>${md(deck.title)}</h1><p class="cv-sub">${md(deck.sub)}</p><div class="cv-out"><b>이번 교시 산출물</b> ${md(deck.out)}</div><div class="cv-foot"><div class="cv-logos"><img class="cl" src="cocc-logo.png"><i></i><img class="ml" src="logo.svg"><b>MindCanvas</b></div><span>(주)COCC · (주)마인드캔버스<br>바이브코딩 풀스택 개발 특별교육 · 전국 대학 혁신지원센터장 · 2026. 12. 22.~23.</span></div></section>`;
   }
-  return `<section class="slide t-${s.t}">${body(s)}<footer><span>${esc(deck.id)} · ${esc(deck.short)}</span><span class="pg">${i + 1} / ${n}</span><img src="logo.svg"></footer></section>`;
+  return `<section class="slide t-${s.t}">${body(s)}<footer><span>${esc(deck.id)} · ${esc(deck.short)}</span><span class="pg">${i + 1} / ${n}</span><span class="flogos"><img class="cl" src="cocc-logo.png"><i></i><img class="ml" src="logo.svg"><b>MindCanvas</b></span></footer></section>`;
 }
 
 function html(deck) {
