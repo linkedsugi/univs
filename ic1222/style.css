@@ -224,3 +224,8 @@ pre.sql{background:#16213a;color:#dfe7f3;border-radius:12px;padding:16px 18px;ov
 }
 @media(max-width:560px){.smap{grid-template-columns:1fr}.top-title span{display:none}}
 @media print{#sidebar,.topbar,.footer,.v-arrow,.thumbs,.tools,.fnav{display:none}.workspace{margin:0}}
+.exb{display:grid;grid-template-columns:320px 1fr;gap:20px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;color:var(--ink)}
+.exb:hover{text-decoration:none;box-shadow:0 10px 24px rgba(35,52,85,.12)}
+.exb img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
+.exb b{color:var(--navy);font-size:17px}.exb p{margin:4px 0;color:#475467;font-size:14.5px}.exb span{font-size:13px;color:var(--teal);font-weight:700}
+@media(max-width:900px){.exb{grid-template-columns:1fr}.exb div{padding:0 16px 16px}}

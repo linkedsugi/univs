@@ -9,7 +9,7 @@
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
   const val = k => S[k] ?? '';
   const pad = n => String(n).padStart(2, '0');
-  const V = '20261221ic2';
+  const V = '20261222ic3';
 
   const toast = msg => { const t = $('#toast'); t.textContent = msg; t.classList.add('on'); clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove('on'), 1800); };
   const copy = async text => {
@@ -22,7 +22,8 @@
     { h: '시작', items: [['home', '🏠', '처음 · 이틀의 지도'], ['goals', '🎯', '과정 목표 12항목']] },
     { h: '1일차 · 12. 22.(화)', items: IC.sessions.filter(s => s.id.startsWith('D1')).map(s => ['s-' + s.id, s.id, s.short]) },
     { h: '2일차 · 12. 23.(수)', items: IC.sessions.filter(s => s.id.startsWith('D2')).map(s => ['s-' + s.id, s.id, s.short]) },
-    { h: '워크북', items: [['cards', '📋', '지시문 카드 13'], ['forms', '✏️', '내 앱 양식'], ['keys', '🔑', '키 카드 · RLS 템플릿'], ['glossary', '📖', '용어집'], ['latest', '🆕', '12월 최신 정보']] },
+    { h: '보강 자료', items: IC.sessions.filter(s => s.id === 'EX').map(s => ['s-' + s.id, s.id, 'API · 모델 · 보안 · 기존 시스템 연동']) },
+    { h: '워크북', items: [['cards', '📋', '지시문 카드 15'], ['forms', '✏️', '내 앱 양식'], ['keys', '🔑', '키 카드 · RLS 템플릿'], ['glossary', '📖', '용어집'], ['latest', '🆕', '12월 최신 정보']] },
     { h: '자료', items: [['docs', '⇩', '자료실 · 슬라이드 받기'], ['@https://univs.mindcanvas.co.kr/ref/', '📚', '대학교육 참고자료 ↗']] }
   ];
   function renderNav(cur) {
@@ -62,6 +63,7 @@
           <div class="sm-b"><div class="sm-top"><b>${s.id}</b><span>${esc(s.time)}</span><em class="area a-${esc(s.area)}">${esc(s.area)}</em></div>
           <h4>${esc(s.title)}</h4><p>🎁 ${esc(s.out)}</p>${S['done:' + s.id] ? '<span class="ok-b">✓ 했어요</span>' : ''}</div></a>`).join('')}</div>`).join('')}
     </section>
+    ${(() => { const x = ses.find(s => s.id === 'EX'); return x ? `<section class="block"><h2>보강 자료 — 개발 실무</h2><a class="exb" href="#s-EX"><img src="slides/EX/${pad(x.thumb)}.jpg?v=${V}" alt="" loading="lazy"><div><b>EX · ${esc(x.title)}</b><p>${esc(x.sub)}</p><span>API · 모델 · 보안 · 기존 시스템(Legacy) 연동 · ${x.n}쪽 · 지시문 카드 14 · 15</span></div></a></section>` : ''; })()}
     <section class="block two">
       <div><h2>막혔을 때 3단계</h2><ol class="steps">${IC.stuck.map(r => `<li><b>${esc(r[0])}</b> ${esc(r[1])}</li>`).join('')}</ol></div>
       <div><h2>이 사이트 쓰는 법</h2><ul class="howto">
@@ -127,7 +129,7 @@
   }
 
   /* ---------- 지시문 카드 ---------- */
-  const cards = () => `<div class="p-head"><h1>지시문 카드 13</h1><p class="lead">그대로 복사해 쓰고, 밑줄 칸(<mark>___</mark>)만 내 앱에 맞게 바꿉니다. 한 번에 한 가지만 시킵니다.</p></div>
+  const cards = () => `<div class="p-head"><h1>지시문 카드 15</h1><p class="lead">그대로 복사해 쓰고, 밑줄 칸(<mark>___</mark>)만 내 앱에 맞게 바꿉니다. 한 번에 한 가지만 시킵니다.</p></div>
     <div class="pcards">${IC.cards.map(cardHTML).join('')}</div>`;
 
   /* ---------- 양식 ---------- */
@@ -242,7 +244,7 @@
     return `<div class="p-head"><h1>자료실</h1><p class="lead">이 과정의 워크북과 슬라이드를 모두 받을 수 있습니다. 모든 자료는 주식회사 마인드캔버스가 제작했습니다.</p></div>
       <section class="block"><h2>참가자 워크북 (12/19판)</h2><div class="docs">
         <div class="doc"><div class="dico">📘</div><div><b>참가자 워크북 공통편</b><p>용어집 · 키 카드 · 지시문 카드 13 · 양식 · 12월 최신 정보 (10쪽)</p></div><div class="dact"><a class="dl" href="files/ic1222-workbook.pdf" target="_blank" rel="noopener">PDF 보기</a>${dl('files/ic1222-workbook.docx', 'Word')}</div></div></div></section>
-      <section class="block"><h2>교시별 슬라이드 (8덱 · 133쪽)</h2><div class="docs">${ses.map(s => `<div class="doc"><img class="dth" src="slides/${s.id}/01.jpg?v=${V}" alt="" loading="lazy"><div><b>${s.id} ${esc(s.title)}</b><p>${esc(s.day)} ${esc(s.time)} · ${s.n}쪽</p></div><div class="dact"><a class="dl" href="#s-${s.id}">보기</a>${dl(`files/ic1222-${s.id}-slides.pdf`, 'PDF')}${dl(`files/ic1222-${s.id}-slides.pptx`, 'PPTX')}</div></div>`).join('')}</div>
+      <section class="block"><h2>교시별 슬라이드 (8덱 · 133쪽) + 보강 EX (20쪽)</h2><div class="docs">${ses.map(s => `<div class="doc"><img class="dth" src="slides/${s.id}/01.jpg?v=${V}" alt="" loading="lazy"><div><b>${s.id} ${esc(s.title)}</b><p>${esc(s.day)} ${esc(s.time)} · ${s.n}쪽</p></div><div class="dact"><a class="dl" href="#s-${s.id}">보기</a>${dl(`files/ic1222-${s.id}-slides.pdf`, 'PDF')}${dl(`files/ic1222-${s.id}-slides.pptx`, 'PPTX')}</div></div>`).join('')}</div>
         <p class="note"><a class="dl" href="files/ic1222-all-slides.pdf" download>8덱 PDF 한 파일로 받기</a></p></section>
       <section class="block refbox"><div><h2>📚 대학교육 참고자료</h2><p>개념 영상 · 개념 그림 · 에이전트와 도구 안내 · 웹 배포와 API 안내 · 평가 설계 자료를 한곳에 모았습니다.</p></div><a class="btn" href="https://univs.mindcanvas.co.kr/ref/" target="_blank" rel="noopener">참고자료 사이트 열기 ↗</a></section>`;
   }

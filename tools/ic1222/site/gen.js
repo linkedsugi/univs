@@ -3,8 +3,8 @@ const fs = require('fs');
 const D = require('../build/decks.js');
 const W = JSON.parse(fs.readFileSync(__dirname + '/wb.json', 'utf8'));
 const out = process.argv[2];
-const CARDS_BY = { 'D1-1': [1], 'D1-2': [], 'D1-3': [2, 3, 4, 7], 'D1-4': [5, 6, 11, 7], 'D2-1': [7, 8], 'D2-2': [12], 'D2-3': [9, 7], 'D2-4': [10, 13] };
-const FORMS_BY = { 'D1-1': ['f41', 'goals'], 'D1-2': ['f42'], 'D1-3': ['f43'], 'D1-4': ['keys'], 'D2-1': [], 'D2-2': ['f63', 'f62'], 'D2-3': ['f61'], 'D2-4': ['f64', 'f65', 'f44', 'goals'] };
+const CARDS_BY = { 'D1-1': [1], 'D1-2': [], 'D1-3': [2, 3, 4, 7], 'D1-4': [5, 6, 11, 7], 'D2-1': [7, 8], 'D2-2': [12], 'D2-3': [9, 7], 'D2-4': [10, 13], 'EX': [14, 15, 7] };
+const FORMS_BY = { 'D1-1': ['f41', 'goals'], 'D1-2': ['f42'], 'D1-3': ['f43'], 'D1-4': ['keys'], 'D2-1': [], 'D2-2': ['f63', 'f62'], 'D2-3': ['f61'], 'D2-4': ['f64', 'f65', 'f44', 'goals'], 'EX': ['f64', 'f44', 'keys'] };
 const plain = s => String(s || '').replace(/\*\*|==/g, '');
 const sessions = D.map(d => ({
   id: d.id, short: d.short, day: d.day, time: d.time, area: d.area,
