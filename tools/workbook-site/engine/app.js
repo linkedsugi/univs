@@ -1,6 +1,7 @@
 // 대학 교육 웹 워크북 공용 엔진
 // 학교마다 다른 값은 data.js · notes.js · gemini.js 에만 씁니다. 이 파일은 tools/workbook-site/engine/ 에서 고치고 sync.mjs 로 각 사이트에 복사합니다.
 import { APP_ID, VERSION, STORAGE_KEY, course, outputs, rules, sessions, submitRows, chain, glossary, tools, toolNotes, files, bundle, links } from './data.js?v=__V__';
+import * as data from './data.js?v=__V__';                // 없어도 되는 값(intro)은 여기서 읽습니다
 import { notes } from './notes.js?v=__V__';
 import { gemini } from './gemini.js?v=__V__';
 import { noteHTML } from './notes-render.js?v=__V__';
@@ -142,7 +143,7 @@ function submitTable(print = false) {
   const cell = (r, k) => typeof r.what === 'string' ? r.what : r.what[k];
   return `<section class="card"><h3>제출 확인표</h3><div class="tw"><table class="in"><tr><th>결과물</th>${keys.map(k => `<th>${esc(TRACKS ? trackName[k] : '내용')}</th>`).join('')}<th>형식</th><th>제출</th></tr>
     ${submitRows.map((r, i) => `<tr><th scope="row">${esc(r.name)}</th>${keys.map(k => `<td class="ro">${esc(cell(r, k))}</td>`).join('')}<td class="ro">${esc(r.form)}</td><td class="c">${print ? checkPrint(`submit.${i}`) : input(`submit.${i}`, `${r.name} 제출`, { type: 'check' })}</td></tr>`).join('')}</table></div>
-    <p class="note">결과물은 수업 진행에 따라 달라질 수 있습니다. 빠진 것은 4주 계획에 넣습니다. 제출 방법은 수업 중 강사 안내를 따릅니다.</p></section>`;
+    <p class="note">${esc(course.submitNote || '결과물은 수업 진행에 따라 달라질 수 있습니다. 빠진 것은 4주 계획에 넣습니다. 제출 방법은 수업 중 강사 안내를 따릅니다.')}</p></section>`;
 }
 
 // ───── 자동 정리 칸(입력하면 바로 바뀜) ─────
@@ -302,15 +303,18 @@ function sidebar(route) {
 function home() {
   const t = state.info.track;
   const keys = TRACKS ? Object.keys(TRACKS) : ['all'];
+  const accountNote = course.accountNote || '개인 Google 계정으로 실습합니다(학교 계정 아님).';
+  const intro = data.intro;                           // { title, cols, rows } 과정의 범위를 보여 주는 표(선택)
   return `<section class="hero"><div class="eyebrow">${esc(course.eyebrow)}</div><h1>${esc(course.title)}</h1><p class="lead">${esc(course.sub)}</p><p class="meta">${esc(course.dates)} · ${esc(course.contact)}</p></section>
   <section class="card me"><h3>내 정보 · 이 브라우저에만 저장됩니다</h3><div class="rows two">
     <div class="row"><label for="i-org">소속(${esc(course.orgLabel)})</label><input id="i-org" data-info="org" value="${esc(state.info.org)}"></div>
     <div class="row"><label for="i-name">이름</label><input id="i-name" data-info="name" value="${esc(state.info.name)}"></div></div>
     ${TRACKS ? `<div class="track-pick" role="radiogroup" aria-label="트랙"><span>트랙</span>
       ${keys.map(k => `<button class="pill${t === k ? ' on' : ''}" data-track="${k}" role="radio" aria-checked="${t === k}">${esc(trackName[k])}</button>`).join('')}</div>
-    <p class="hint">트랙을 고르면 내 트랙의 칸만 보입니다. 공통 칸은 모두 씁니다. 개인 Google 계정으로 실습합니다(학교 계정 아님).</p>` : '<p class="hint">개인 Google 계정으로 실습합니다(학교 계정 아님).</p>'}
+    <p class="hint">트랙을 고르면 내 트랙의 칸만 보입니다. 공통 칸은 모두 씁니다. ${esc(accountNote)}</p>` : `<p class="hint">${esc(accountNote)}</p>`}
     <div class="actions"><a class="btn primary" href="#d1p1">1일차 1교시부터 시작 →</a><a class="btn" href="#docs">⇩ 슬라이드·워크북·노트 받기</a></div></section>
-  <section class="card"><h3>이틀 동안 만드는 결과물 다섯 가지</h3><div class="tw"><table class="ro-table"><tr><th>번호</th><th>결과물</th>${keys.map(k => `<th>${esc(TRACKS ? trackName[k] : '내용')}</th>`).join('')}<th>교시</th></tr>
+  ${intro ? `<section class="card"><h3>${esc(intro.title)}</h3><div class="tw"><table class="ro-table"><tr>${intro.cols.map(c => `<th>${esc(c)}</th>`).join('')}</tr>${intro.rows.map(r => `<tr>${r.map((c, i) => `<td>${i ? esc(c) : `<b>${esc(c)}</b>`}</td>`).join('')}</tr>`).join('')}</table></div></section>` : ''}
+  <section class="card"><h3>이틀 동안 만드는 결과물 ${esc(course.outputsLabel || '다섯 가지')}</h3><div class="tw"><table class="ro-table"><tr><th>번호</th><th>결과물</th>${keys.map(k => `<th>${esc(TRACKS ? trackName[k] : '내용')}</th>`).join('')}<th>교시</th></tr>
     ${outputs.map(o => { const s = sessions.find(x => x.id === o.at); return `<tr><td>${o.no}</td><td><b>${esc(o.name)}</b></td>${keys.map(k => `<td>${esc(outputCell(o, k))}</td>`).join('')}<td><a href="#${o.at}">${s.day}일차 ${s.period}교시</a></td></tr>`; }).join('')}</table></div>
     <p class="note">앞 교시의 결과물이 다음 교시의 재료가 됩니다. 결과물을 못 만들었으면 강사 예시 자료로 다음 단계를 진행합니다.</p></section>
   <section class="card"><h3>시간표 · 교시마다 50분 수업, 10분 휴식 · 점심 12:00~13:00</h3><div class="sched">${course.days.map((d, i) => `<div><h4>${i + 1}일차 · ${esc(d.full)}</h4><ol>${sessions.filter(s => s.day === i + 1).map(s => `<li><a href="#${s.id}"><span class="tm">${s.time.split('~')[0]}</span>${esc(s.title)}</a></li>`).join('')}</ol></div>`).join('')}</div></section>
@@ -318,7 +322,7 @@ function home() {
   <section class="card"><h3>이 웹 워크북 사용 방법</h3><ul class="rules">
     <li>쓰는 내용은 서버로 보내지 않고 <b>이 브라우저에만</b> 자동 저장됩니다. 다른 컴퓨터로 옮길 때는 위의 「저장 · 관리」에서 백업 파일을 내려받아 불러옵니다.</li>
     <li>교시 화면의 「지시문 원문」은 복사 버튼으로 그대로 붙여 넣고 <b>[ ]</b>만 바꿉니다.</li>
-    <li>칸을 채우면 아래에 <b>붙여 넣을 완성 문장</b>(지시문 카드, 작업 지시서, 스킬 지시문 등)이 자동으로 만들어집니다.</li>
+    <li>${course.composeNote ? esc(course.composeNote) : '칸을 채우면 아래에 <b>붙여 넣을 완성 문장</b>(지시문 카드, 작업 지시서, 스킬 지시문 등)이 자동으로 만들어집니다.'}</li>
     <li>수업 내용을 다시 볼 때는 날짜별 <b>수업 노트</b>를 엽니다.</li>
     <li>마지막에 「내 기록 전체」에서 PDF로 저장하거나 Word 파일로 받아 제출 자료에 씁니다.</li>
     <li>공용 PC에서는 수업이 끝나면 「저장 · 관리 › 모두 지우기」를 누릅니다.</li></ul></section>`;
@@ -419,11 +423,15 @@ function render() {
   $('#trackBadge').textContent = !TRACKS ? '' : state.info.track ? `· ${trackName[state.info.track]}` : '· 트랙 미선택';
   document.title = `${s ? `${s.day}일차 ${s.period}교시 · ` : n ? `${n.title} · ` : r === 'gemini' ? `${gemini.title} · ` : ''}${course.shortTitle} · ${course.school}`;
   refreshDyn();
+  $$('table.in textarea').forEach(grow);
 }
+// 표의 칸은 쓴 내용이 모두 보이도록 높이를 늘립니다(줄이지는 않음).
+function grow(t) { if (t.scrollHeight > t.clientHeight + 1) t.style.height = `${t.scrollHeight + 2}px`; }
 
 // ───── 이벤트 ─────
 document.addEventListener('input', e => {
   const t = e.target;
+  if (t.matches('table.in textarea')) grow(t);
   if (t.dataset.f) { state.v[t.dataset.f] = t.type === 'checkbox' ? t.checked : t.value; save(); refreshDyn(); updateNavCounts(); }
   if (t.dataset.info) { state.info[t.dataset.info] = t.value; save(); }
 });

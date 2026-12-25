@@ -1,0 +1,56 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>장비 대여 권한 연습 앱</title><style>*{box-sizing:border-box}body{margin:0;background:#F5F7FB;color:#1F2937;font:18px/1.6 "Noto Sans KR","Malgun Gothic","Apple SD Gothic Neo",sans-serif;word-break:keep-all}
+header{background:#1B2C54;color:#fff;padding:16px 28px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}header h1{font-size:24px;margin:0;flex:1}header .who{font-size:17px;color:#C9D6EA}
+main{max-width:1040px;margin:0 auto;padding:24px 24px 60px}.card{background:#fff;border:1px solid #D5DBE6;border-radius:12px;padding:20px 22px;margin:0 0 20px}
+h2{font-size:21px;margin:0 0 12px;color:#1B2C54}label{display:block;font-size:16px;color:#4B5563}input,select,textarea{font:inherit;width:100%;padding:9px 12px;border:1px solid #A9B3C4;border-radius:8px;background:#fff;color:#1F2937}
+.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;align-items:end}button{font:inherit;font-weight:700;background:#1B2C54;color:#fff;border:0;border-radius:8px;padding:10px 18px;cursor:pointer}button.s{background:#fff;color:#1B2C54;border:1.5px solid #1B2C54}button:disabled{opacity:.5}
+table{width:100%;border-collapse:collapse;background:#fff}th,td{text-align:left;padding:10px 12px;border-bottom:1px solid #E1E6EF;font-size:17px;vertical-align:top}th{background:#E8EDF5;color:#1B2C54}
+.msg{padding:12px 16px;border-radius:8px;margin:0 0 16px;background:#E8EDF5}.msg.bad{background:#FBE9E7;color:#8C1D18}.msg.ok{background:#E5F2E7;color:#1B5E20}.note{font-size:15px;color:#6B7280}.me{background:#EEF3FC}
+.tag{display:inline-block;font-size:14px;padding:1px 9px;border-radius:20px;background:#C9D6EA;color:#1B2C54}
+</style></head><body>
+<header><h1>촬영 장비 대여</h1><span class="who" id="who"></span><button class="s" id="out" hidden>로그아웃</button></header><main>
+<div id="msg" class="msg" hidden></div>
+<section class="card" id="loginBox"><h2>로그인</h2><div class="g"><label>이메일<input id="em" type="email" autocomplete="off"></label><label>비밀번호<input id="pw" type="password" autocomplete="off"></label><div><button id="in">로그인</button> <button class="s" id="up">계정 만들기</button></div></div><p class="note">가짜 이메일로 만듭니다. 실제 이메일과 실제로 쓰는 비밀번호는 넣지 않습니다. 비밀번호는 6자 이상입니다.<span id="hint"></span></p></section>
+<div id="app" hidden>
+<section class="card" id="newBox"><h2>새 신청</h2><div class="g"><label>장비<input id="subject"></label><label>대여 날짜<input id="off" type="date"></label><label>쓰는 수업<input id="reason"></label><label>반납 날짜<input id="make" type="date"></label><button id="add">신청하기</button></div></section>
+<section class="card"><h2 id="lt">내 신청</h2><div style="overflow-x:auto"><table><thead><tr id="th"></tr></thead><tbody id="tb"></tbody></table></div></section>
+<section class="card" id="chBox"><h2>신청 번호로 반납 날짜 바꾸기</h2><div class="g"><label>신청 번호<input id="cno" type="number" min="1"></label><label>새 반납 날짜<input id="cmk" type="date"></label><button id="ch">저장</button></div></section>
+</div>
+<p class="note">가상 자료 · 교육용 앱입니다. 실제 이름, 학번, 연락처를 넣지 않습니다.<span id="mode"></span></p><p class="note"><a href="../" style="color:#1B2C54">← 워크북으로 돌아가기</a> · 한국영상대학교 교원심화 AI 교육 Advanced · 교육 운영 (주)COCC</p></main>
+<script>// 인터넷 없이 여는 모의 앱의 자료 처리. 자료는 이 브라우저의 localStorage에만 저장됩니다.
+const KEY='cocc:kuma1230adv:perm1';const wait=ms=>new Promise(r=>setTimeout(r,ms));
+const SEED={rule:'before',last:6,users:[{email:'a@example.com',pw:'test1234',name:'신청자 A',role:'신청자'},{email:'b@example.com',pw:'test1234',name:'신청자 B',role:'신청자'},{email:'prof@example.com',pw:'test1234',name:'담당 교수',role:'담당 교수'}],
+reqs:[{no:1,owner:'a@example.com',subject:'카메라 A',off:'2026-12-28',reason:'촬영 기초',make:'2026-12-31',status:'접수'},{no:2,owner:'b@example.com',subject:'짐벌',off:'2026-12-29',reason:'영상 편집',make:'2026-12-31',status:'접수'},{no:3,owner:'a@example.com',subject:'50mm 렌즈',off:'2026-12-30',reason:'촬영 기초',make:'2027-01-05',status:'확인'},{no:4,owner:'b@example.com',subject:'무선 마이크',off:'2026-12-29',reason:'영상 편집',make:'2027-01-05',status:'접수'},{no:5,owner:'b@example.com',subject:'조명 세트',off:'2027-01-04',reason:'단편 제작',make:'2027-01-06',status:'완료'},{no:6,owner:'a@example.com',subject:'삼각대',off:'2027-01-04',reason:'영상 편집',make:'2027-01-06',status:'접수'}]};
+const db=()=>JSON.parse(localStorage.getItem(KEY)||'null')||JSON.parse(JSON.stringify(SEED));const put=d=>localStorage.setItem(KEY,JSON.stringify(d));
+const me=()=>sessionStorage.getItem('me');
+async function api(a,p={}){await wait(80);const d=db();const u=d.users.find(x=>x.email===me());
+ if(a==='me')return u?{user:{email:u.email,name:u.name,role:u.role},rule:d.rule}:{user:null,rule:d.rule};
+ if(a==='reset'){localStorage.removeItem(KEY);return{ok:1}}
+ if(a==='rule'){d.rule=p.rule;put(d);return{ok:1}}
+ if(a==='signup'){if(!/.+@.+\..+/.test(p.email||''))return{error:'이메일 형식으로 적어 주세요. 예: hong@example.com'};if(d.users.find(x=>x.email===p.email))return{error:'이미 있는 계정입니다. 로그인해 주세요.'};if((p.pw||'').length<6)return{error:'비밀번호는 6자 이상으로 적어 주세요.'};d.users.push({email:p.email,pw:p.pw,name:p.email.split('@')[0],role:p.email.startsWith('prof')?'담당 교수':'신청자'});put(d);sessionStorage.setItem('me',p.email);return{ok:1}}
+ if(a==='login'){const x=d.users.find(x=>x.email===p.email&&x.pw===p.pw);if(!x)return{error:'이메일이나 비밀번호가 다릅니다.'};sessionStorage.setItem('me',x.email);return{ok:1}}
+ if(a==='logout'){sessionStorage.removeItem('me');return{ok:1}}
+ if(!u)return{error:'로그인해야 볼 수 있습니다.'};const dept=u.role==='담당 교수';
+ if(a==='list')return{rows:d.reqs.filter(r=>dept||r.owner===u.email)};
+ if(a==='create'){const n=d.last+1;await wait(120);const e=db();e.last=n;e.reqs.push({no:n,owner:u.email,subject:p.subject,off:p.off,reason:p.reason,make:p.make,status:'접수'});put(e);return{no:n}}
+ if(a==='change'){const hit=d.reqs.filter(r=>r.no===+p.no);if(!hit.length)return{error:'없는 신청 번호입니다.'};
+  const can=d.rule==='before'?hit:hit.filter(r=>r.owner===u.email);if(!can.length)return{error:dept?'반납 날짜는 신청한 사람만 고칠 수 있습니다.':'다른 사람의 신청은 고칠 수 없습니다.'};can.forEach(r=>r.make=p.make);put(d);return{changed:can.length,subject:can[0].subject}}
+ if(a==='status'){if(!dept)return{error:'처리 상태는 담당 교수만 바꿀 수 있습니다.'};const h=d.reqs.filter(r=>r.no===+p.no);h.forEach(r=>r.status=p.status);put(d);return{changed:h.length}}
+ if(a==='users'){return{users:d.users.map(({pw,...x})=>x)}}
+ if(a==='role'){const x=d.users.find(x=>x.email===p.email);x.role=p.role;put(d);return{ok:1}}
+ return{error:'없는 기능입니다.'}}
+</script><script>
+const $=i=>document.getElementById(i);const say=(t,c)=>{$('msg').hidden=!t;$('msg').className='msg '+(c||'');$('msg').textContent=t||''};let U=null;
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+async function draw(){const m=await api('me');U=m.user;$('who').textContent=U?`${U.name} (${U.role})`:'로그인하지 않음';$('out').hidden=!U;$('loginBox').hidden=!!U;$('app').hidden=!U;if(!U)return;
+ const dept=U.role==='담당 교수';$('newBox').hidden=dept;$('chBox').hidden=dept&&m.rule==='after';$('lt').textContent=dept?'전체 신청':'내 신청';
+ $('th').innerHTML=['번호',dept?'신청자':'','장비','대여 날짜','쓰는 수업','반납 날짜','처리 상태'].filter(Boolean).map(x=>`<th>${x}</th>`).join('');
+ const r=await api('list');$('tb').innerHTML=(r.rows||[]).map(x=>`<tr><td>${x.no}</td>${dept?`<td>${esc(x.owner)}</td>`:''}<td>${esc(x.subject)}</td><td>${esc(x.off)}</td><td>${esc(x.reason)}</td><td>${esc(x.make)}</td><td>${dept?`<select data-no="${x.no}" data-s="${esc(x.subject)}">${['접수','확인','완료'].map(s=>`<option ${s===x.status?'selected':''}>${s}</option>`).join('')}</select>`:x.status}</td></tr>`).join('')||'<tr><td colspan="7">아직 신청이 없습니다.</td></tr>'}
+$('in').onclick=async()=>{const r=await api('login',{email:$('em').value.trim(),pw:$('pw').value});say(r.error,'bad');if(!r.error)draw()};
+$('up').onclick=async()=>{const r=await api('signup',{email:$('em').value.trim(),pw:$('pw').value});say(r.error,'bad');if(!r.error)draw()};
+$('out').onclick=async()=>{await api('logout');say('로그아웃했습니다.');draw()};
+$('add').onclick=async()=>{const p={subject:$('subject').value.trim(),off:$('off').value,reason:$('reason').value.trim(),make:$('make').value};if(!p.subject||!p.off||!p.make){say('장비, 대여 날짜, 반납 날짜를 모두 넣어 주세요.','bad');return}const r=await api('create',p);say(r.error||`신청했습니다. 신청 번호는 ${r.no}번입니다.`,r.error?'bad':'ok');['subject','off','reason','make'].forEach(i=>$(i).value='');draw()};
+$('ch').onclick=async()=>{if(!$('cno').value||!$('cmk').value){say('신청 번호와 새 반납 날짜를 넣어 주세요.','bad');return}const r=await api('change',{no:$('cno').value,make:$('cmk').value});say(r.error||`${$('cno').value}번 신청(${r.subject})의 반납 날짜를 ${$('cmk').value}로 바꾸었습니다.`,r.error?'bad':'ok');draw()};
+$('tb').onchange=async e=>{if(!e.target.dataset.no)return;const r=await api('status',{no:e.target.dataset.no,subject:e.target.dataset.s,status:e.target.value});say(r.error||`${e.target.dataset.no}번 신청을 '${e.target.value}' 상태로 바꾸었습니다.`,r.error?'bad':'ok');draw()};
+draw();
+document.getElementById('hint').innerHTML=' 연습용 계정: a@example.com, b@example.com, prof@example.com(담당 교수). 비밀번호는 모두 test1234입니다.';
+(async()=>{const m=await api('me');document.getElementById('mode').innerHTML=` 권한 규칙: <select id="rl" style="width:auto"><option value="before">고치기 전</option><option value="after">고친 뒤</option></select> <button class="s" id="rs">자료를 처음으로</button>`;document.getElementById('rl').value=m.rule;document.getElementById('rl').onchange=e=>api('rule',{rule:e.target.value});document.getElementById('rs').onclick=async()=>{await api('reset');draw()}})();</script></body></html>

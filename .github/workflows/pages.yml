@@ -112,6 +112,11 @@ jobs:
           for f in app data notes gemini notes-render; do node --check kuma1230/$f.js; done
           mkdir -p _site/kuma1230
           cp -r kuma1230/. _site/kuma1230/
+      - name: Add Korea University of Media Arts faculty workbook site, advanced course (kuma1230adv)
+        run: |
+          for f in app data notes gemini notes-render; do node --check kuma1230adv/$f.js; done
+          mkdir -p _site/kuma1230adv
+          cp -r kuma1230adv/. _site/kuma1230adv/
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

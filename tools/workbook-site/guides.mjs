@@ -121,9 +121,9 @@ export function agentGuide(d, img) {
 }
 
 /* 6. 웹앱 공개와 데이터 연결 */
-export function deployGuide() {
+export function deployGuide(d) {
   const P = (n, t) => card(`<span class="tag">요청문 ${n}</span><b>Claude Code에 복사</b>`, t);
-  return `${note('수업에서는 Google AI Studio 빌드의 공유 주소까지 만듭니다. 이 안내서는 수업 뒤에 <b>내 주소로 공개하고(Vercel)</b>, <b>데이터 저장과 로그인을 추가할 때(Supabase)</b> 쓰는 선택 자료입니다. 명령어 대신 아래 요청문을 Claude Code에 붙여 넣습니다. 가입, 결제, 권한 승인 화면은 본인이 확인합니다.')}
+  return `${note(d.guide.deployIntro || '수업에서는 Google AI Studio 빌드의 공유 주소까지 만듭니다. 이 안내서는 수업 뒤에 <b>내 주소로 공개하고(Vercel)</b>, <b>데이터 저장과 로그인을 추가할 때(Supabase)</b> 쓰는 선택 자료입니다. 명령어 대신 아래 요청문을 Claude Code에 붙여 넣습니다. 가입, 결제, 권한 승인 화면은 본인이 확인합니다.')}
   <h2>1. 네 가지 도구의 역할</h2>
   ${table(['도구', '하는 일'], [['<b>Claude Code</b>', '내 컴퓨터 폴더의 파일을 읽고, 만들고, 고치는 개발 도구. Claude 데스크톱 앱의 Code 탭에서 씁니다.'], ['<b>GitHub</b>', '소스 파일과 변경 기록을 보관하는 원격 저장소'], ['<b>Vercel</b>', 'GitHub의 소스로 사이트를 만들어(빌드) 공개 주소로 배포. 저장소에 올릴 때마다 자동으로 다시 배포'], ['<b>Supabase</b>', '데이터베이스, 로그인, 행마다 적용하는 접근 규칙(RLS)을 제공하는 서비스']])}
   ${ex('브라우저에서 실행되는 화면 코드는 누구나 열어 볼 수 있습니다. 그래서 비밀 키는 <b>서버</b>에만 두고, 사용자별 권한은 화면이 아닌 <b>데이터베이스 접근 규칙(RLS)</b>으로 정합니다.')}
@@ -170,7 +170,7 @@ export function deployGuide() {
 /* 7. API와 API 키 */
 export function apiGuide(d) {
   const two = !!d.course.tracks;
-  return `${note('수업의 웹앱은 API 키 없이 만듭니다. 웹앱에 요약·분류·답변 같은 AI 기능을 넣으려면 API로 모델을 부르고 사용량만큼 비용을 냅니다. 이 자료는 그 전에 확인할 내용을 정리한 선택 자료입니다.')}
+  return `${note(d.guide.apiIntro || '수업의 웹앱은 API 키 없이 만듭니다. 웹앱에 요약·분류·답변 같은 AI 기능을 넣으려면 API로 모델을 부르고 사용량만큼 비용을 냅니다. 이 자료는 그 전에 확인할 내용을 정리한 선택 자료입니다.')}
   <h2>1. API의 뜻과 작동 순서</h2>
   <p>API(Application Programming Interface)는 프로그램끼리 정해진 형식으로 요청과 응답을 주고받는 방법입니다. 예를 들어 강의자료 요약 웹앱은 사용자가 넣은 글을 API로 모델에 보내고, 받은 요약을 화면에 보여 줍니다.</p>
   ${table(['1 화면', '2 서버의 요청', '3 AI 모델', '4 응답'], [['사용자가 글을 입력함', '모델 이름, 지시문, 입력한 글, API 키를 보냄', '요청을 처리함', '답과 사용한 토큰 수를 돌려줌']])}

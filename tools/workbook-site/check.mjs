@@ -26,11 +26,13 @@ for (const x of linked) {
   const m = /^PDF (\d+)쪽/.exec(x.meta || '');
   if (m) { const n = execFileSync('pdfinfo', [p]).toString().match(/Pages:\s+(\d+)/)[1]; if (n !== m[1]) err(`쪽수 다름 ${x.href}: 표기 ${m[1]}, 실제 ${n}`); }
 }
+// 교시 화면의 카드(연습 앱, 실습 자료)
+for (const f of d.sessions.flatMap(s => s.blocks.filter(b => b.k === 'refs').flatMap(b => b.items))) if (!/^https?:/.test(f.href) && !existsSync(join(SITE, f.href))) err(`파일 없음 ${f.href}`);
 ok(`자료 ${linked.length}개 확인`);
 
 // 2. 쓰지 않는 표현 (화면 문구와 새로 만든 PDF)
 const BAN = /손에 남|와닿|한눈|디딤돌|따라 하기|맡기|맡겨|맡깁|먼저 한 줄|들어온 현장|뼈대|묶기|혁신적|최고의|압도|—|하는 법[^률령]|쓰는 법[^률령]|마인드캔버스|MindCanvas/;
-const PRIVATE = /[\w.]+@[\w-]+\.[a-z]{2,}|강사 대본|진행 메모/i;
+const PRIVATE = /[\w.]+@(?!example\.com)[\w-]+\.[a-z]{2,}|강사 대본|진행 메모/i;
 const scan = (where, t) => t.split('\n').forEach(l => { if (BAN.test(l)) err(`표현 ${where}: ${l.trim().slice(0, 90)}`); if (PRIVATE.test(l)) err(`공개 금지 ${where}: ${l.trim().slice(0, 90)}`); });
 for (const f of readdirSync(join(SITE, 'files')).filter(f => f.endsWith('.pdf') && !/slides|workbook|all-docs/.test(f))) scan(f, execFileSync('pdftotext', ['-layout', join(SITE, 'files', f), '-']).toString());
 

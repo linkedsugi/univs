@@ -5,7 +5,7 @@ import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 const here = dirname(fileURLToPath(import.meta.url));
 const [slug, ver] = process.argv.slice(2);
-if (!/^[a-z]+\d{4}$/.test(slug || '') || !/^\d{8}[a-z0-9]*$/.test(ver || '')) { console.error('사용: node tools/workbook-site/sync.mjs <슬러그> <버전 예: 20261226a>'); process.exit(1); }
+if (!/^[a-z]+\d{4}[a-z]*$/.test(slug || '') || !/^\d{8}[a-z0-9]*$/.test(ver || '')) { console.error('사용: node tools/workbook-site/sync.mjs <슬러그> <버전 예: 20261226a>'); process.exit(1); }
 const site = resolve(here, '../..', slug);
 for (const f of ['data.js', 'notes.js', 'gemini.js']) if (!existsSync(join(site, f))) { console.error(`${slug}/${f} 가 없습니다.`); process.exit(1); }
 const { course } = await import(pathToFileURL(join(site, 'data.js')));
