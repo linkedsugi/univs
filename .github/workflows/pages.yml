@@ -102,6 +102,11 @@ jobs:
           node --check ic1222/app.js && node --check ic1222/data.js
           mkdir -p _site/ic1222
           cp -r ic1222/. _site/ic1222/
+      - name: Add Kunsan nursing TTT workbook site (kcn1228)
+        run: |
+          for f in app data notes gemini notes-render; do node --check kcn1228/$f.js; done
+          mkdir -p _site/kcn1228
+          cp -r kcn1228/. _site/kcn1228/
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

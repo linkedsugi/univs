@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#1B2C54">
+<meta name="description" content="{{school}} {{title}} 웹 워크북. 교시별 실습 양식, 지시문 원문, 수업 노트, 결과물 기록과 수업 자료.">
+<meta property="og:title" content="{{shortTitle}} · {{school}}">
+<meta property="og:description" content="{{dates}} · 교시별 실습 양식, 수업 노트, 수업 자료">
+<title>{{shortTitle}} · {{school}}</title>
+<link rel="stylesheet" href="./style.css?v=__V__">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect rx='14' width='64' height='64' fill='%231B2C54'/%3E%3Ccircle cx='32' cy='32' r='16' fill='none' stroke='%23fff' stroke-width='6'/%3E%3C/svg%3E">
+</head>
+<body>
+<a href="#main" class="skip">본문으로 건너뛰기</a>
+<div id="app">
+  <nav id="sidebar" aria-label="워크북 목차"></nav>
+  <div class="workspace">
+    <header class="topbar">
+      <button class="icon-btn mobile-only" id="menuBtn" aria-label="목차 열기">☰</button>
+      <span class="top-title">{{school}} · {{shortTitle}} <span id="trackBadge"></span></span>
+      <div class="top-actions"><span id="saveStatus" role="status"></span><button class="btn small" id="toolsBtn">저장 · 관리</button></div>
+    </header>
+    <main id="main" tabindex="-1"></main>
+    <footer class="site-footer"><img src="./assets/cocc-logo.png" alt="COCC" width="120"><span>{{school}} · {{contact}}</span><span>수업용 자료 · {{month}}</span></footer>
+  </div>
+</div>
+<dialog id="dialog" aria-label="저장 · 관리"></dialog>
+<div id="toast" role="status" aria-live="polite"></div>
+<input id="importFile" type="file" accept="application/json,.json" hidden>
+<noscript>이 워크북은 기록과 저장을 위해 JavaScript가 필요합니다. 인쇄용 워크북은 files/{{slug}}-workbook.pdf 에 있습니다.</noscript>
+<script type="module" src="./app.js?v=__V__"></script>
+</body>
+</html>
