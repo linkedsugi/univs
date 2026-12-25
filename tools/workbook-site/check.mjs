@@ -22,6 +22,7 @@ const linked = [...d.files.flatMap(g => g.items), ...d.bundle, ...d.notes.map(n 
 for (const x of linked) {
   const p = join(SITE, x.href);
   if (!existsSync(p)) { err(`파일 없음 ${x.href}`); continue; }
+  if (x.href.endsWith('.pdf') && !x.href.includes('all-docs')) { const t = execFileSync('pdfinfo', [p]).toString().match(/Title:\s+(.*)/)?.[1] || ''; if (!t.includes(d.course.school)) err(`PDF 제목에 학교 이름이 없음 ${x.href}: ${t}`); }
   const m = /^PDF (\d+)쪽/.exec(x.meta || '');
   if (m) { const n = execFileSync('pdfinfo', [p]).toString().match(/Pages:\s+(\d+)/)[1]; if (n !== m[1]) err(`쪽수 다름 ${x.href}: 표기 ${m[1]}, 실제 ${n}`); }
 }

@@ -52,6 +52,8 @@ await browser.close();
 const items = d.files.flatMap(g => g.items).filter(x => x.href.startsWith('files/'));
 const missing = items.filter(x => !existsSync(join(SITE, x.href)));
 if (missing.length) throw Error('파일 없음: ' + missing.map(x => x.href).join(', '));
+const originals = items.filter(x => /-(slides-day\d|workbook)\./.test(x.href)).map(({ href, title }) => ({ href, title: `${c.school} ${c.title} · ${title}` }));
+execFileSync('python3', ['-I', join(HERE, 'titles.py'), SITE], { input: JSON.stringify(originals), stdio: ['pipe', 'inherit', 'inherit'] });
 execFileSync('python3', ['-I', join(HERE, 'bundle.py'), SITE, slug, c.filePrefix], { input: JSON.stringify(items.map(({ href, title }) => ({ href, title }))), stdio: ['pipe', 'inherit', 'inherit'] });
 
 // 쪽수 표기 고치기: 한 줄에 href와 meta가 같이 있는 항목만
