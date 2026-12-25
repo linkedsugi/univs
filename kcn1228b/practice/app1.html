@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>임상실습 서류 접수 점검</title>
+<style>
+  :root {
+    --bg: #f3f5f6;
+    --panel: #ffffff;
+    --ink: #1c2529;
+    --sub: #55636a;
+    --line: #d5dcdf;
+    --field: #84939a;
+    --main: #0f5c63;
+    --main-soft: #e6f1f1;
+    --ok: #1d6638;
+    --ok-soft: #e4f3e8;
+    --bad: #a3271c;
+    --bad-soft: #fbe9e6;
+    --warn: #7a4b00;
+    --warn-soft: #fcf0d6;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif;
+    font-size: 16px;
+    line-height: 1.55;
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+  }
+  .wrap { max-width: 1320px; margin: 0 auto; padding: 28px 24px 0; }
+  h1 { margin: 0; font-size: 26px; line-height: 1.3; letter-spacing: -0.02em; }
+  .lead { margin: 6px 0 22px; color: var(--sub); }
+  h2 { margin: 0; font-size: 18px; line-height: 1.4; }
+  .layout { display: grid; grid-template-columns: 360px minmax(0, 1fr); gap: 20px; align-items: start; }
+  .panel { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 20px; }
+
+  .field { margin: 18px 0 0; padding: 0; border: 0; min-width: 0; }
+  .field > label, .field > legend { display: block; padding: 0; margin-bottom: 6px; font-weight: 700; font-size: 15px; }
+  .hint { margin: 4px 0 0; font-size: 14px; color: var(--sub); }
+  .error { margin: 4px 0 0; font-size: 14px; font-weight: 700; color: var(--bad); }
+  .error:empty { display: none; }
+  input[type="text"], input[type="date"] {
+    width: 100%; min-height: 44px; padding: 8px 11px;
+    border: 1px solid var(--field); border-radius: 6px;
+    background: #fff; color: var(--ink); font: inherit;
+  }
+  input:disabled { background: #eceff0; color: var(--sub); border-color: var(--line); }
+  input[aria-invalid="true"] { border-color: var(--bad); box-shadow: inset 0 0 0 1px var(--bad); }
+  input[type="radio"], input[type="checkbox"] { width: 19px; height: 19px; margin: 0; flex: none; accent-color: var(--main); }
+  .choice {
+    display: flex; align-items: center; gap: 10px;
+    min-height: 44px; padding: 6px 11px;
+    border: 1px solid var(--line); border-radius: 6px; cursor: pointer;
+  }
+  .choice + .choice { margin-top: 6px; }
+  .choice:has(input:checked) { border-color: var(--main); background: var(--main-soft); }
+  .choice small { display: block; font-size: 13px; color: var(--sub); }
+  :focus-visible { outline: 3px solid #e09a1a; outline-offset: 2px; }
+
+  .calc { margin-top: 10px; padding: 11px 13px; border-radius: 6px; background: var(--bg); font-size: 14px; }
+  .calc p { margin: 0; }
+  .calc p + p { margin-top: 7px; }
+  .calc b { display: block; }
+
+  button {
+    width: 100%; min-height: 48px; margin-top: 20px; padding: 10px 16px;
+    border: 0; border-radius: 6px; background: var(--main); color: #fff;
+    font: inherit; font-weight: 700; cursor: pointer;
+  }
+  button:hover { background: #0a464c; }
+  .status { margin: 12px 0 0; font-size: 15px; }
+  .status:empty { display: none; }
+
+  .result-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+  .count { color: var(--sub); font-size: 15px; white-space: nowrap; }
+  .rules { margin: 10px 0 16px; padding: 0 0 0 18px; font-size: 14px; color: var(--sub); }
+  table { width: 100%; border-collapse: collapse; font-size: 15px; font-variant-numeric: tabular-nums; }
+  th, td { padding: 12px 10px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); }
+  thead th { padding-top: 8px; padding-bottom: 8px; border-bottom: 2px solid var(--ink); font-size: 14px; white-space: nowrap; }
+  tbody tr:last-child > * { border-bottom: 0; }
+  tbody th { font-weight: 700; }
+  tr.new { background: var(--main-soft); }
+  .line { display: block; }
+  .sub { color: var(--sub); font-size: 14px; }
+  .bad { color: var(--bad); font-weight: 700; }
+  .warn { color: var(--warn); font-weight: 700; }
+  .good { color: var(--ok); font-weight: 700; }
+  .badge { display: inline-block; margin: 0 4px 4px 0; padding: 2px 9px; border-radius: 4px; font-size: 14px; font-weight: 700; }
+  .badge.good { background: var(--ok-soft); }
+  .badge.bad { background: var(--bad-soft); }
+  .badge.warn { background: var(--warn-soft); }
+
+  footer { margin-top: 28px; padding: 18px 0 28px; border-top: 1px solid var(--line); text-align: center; font-size: 15px; }
+  footer p { margin: 0; }
+
+  @media (max-width: 1040px) {
+    .layout { grid-template-columns: minmax(0, 1fr); }
+  }
+  @media (max-width: 720px) {
+    .wrap { padding: 20px 14px 0; }
+    .panel { padding: 16px; }
+    h1 { font-size: 23px; }
+    table, tbody, tr, tbody th, td { display: block; width: 100%; }
+    thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    tbody tr { padding: 12px; border: 1px solid var(--line); border-radius: 8px; }
+    tbody tr + tr { margin-top: 10px; }
+    tbody th, td { padding: 4px 0; border: 0; }
+    td::before { content: attr(data-label); display: block; font-size: 13px; color: var(--sub); }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>임상실습 서류 접수 점검</h1>
+    <p class="lead">받은 서류와 날짜를 넣으면 빠진 서류와 기한을 넘긴 건을 표로 보여 줍니다.</p>
+  </header>
+
+  <main class="layout">
+    <form class="panel" id="form" novalidate autocomplete="off">
+      <h2>접수 내용 넣기</h2>
+
+      <div class="field">
+        <label for="receipt">접수번호</label>
+        <input type="text" id="receipt" maxlength="20" aria-describedby="receipt-hint receipt-error">
+        <p class="hint" id="receipt-hint">이름, 학번, 연락처는 넣지 마세요.</p>
+        <p class="error" id="receipt-error"></p>
+      </div>
+
+      <fieldset class="field" aria-describedby="round-error">
+        <legend>실습 차수</legend>
+        <div id="rounds"></div>
+        <p class="error" id="round-error"></p>
+        <div class="calc" id="round-calc" aria-live="polite"></div>
+      </fieldset>
+
+      <fieldset class="field" aria-describedby="docs-error">
+        <legend>받은 서류</legend>
+        <div id="docs"></div>
+        <p class="error" id="docs-error"></p>
+      </fieldset>
+
+      <div class="field">
+        <label for="checkup">건강검진일</label>
+        <input type="date" id="checkup" min="2020-01-01" max="2099-12-31" disabled aria-describedby="checkup-hint checkup-error">
+        <p class="hint" id="checkup-hint">건강검진 결과서를 표시하면 넣을 수 있습니다.</p>
+        <p class="error" id="checkup-error"></p>
+      </div>
+
+      <div class="field">
+        <label for="submitted">제출일</label>
+        <input type="date" id="submitted" min="2020-01-01" max="2099-12-31" aria-describedby="submitted-error">
+        <p class="error" id="submitted-error"></p>
+      </div>
+
+      <button type="submit" id="submit">점검해서 표에 넣기</button>
+      <p class="status" id="status" role="status"></p>
+    </form>
+
+    <section class="panel" aria-labelledby="result-title">
+      <div class="result-head">
+        <h2 id="result-title">점검 결과</h2>
+        <span class="count" id="count"></span>
+      </div>
+      <ul class="rules">
+        <li>제출 기한은 실습 시작일 14일 전입니다. 기한 당일에 낸 것은 넘기지 않은 것으로 봅니다.</li>
+        <li>건강검진일은 실습 시작일부터 거꾸로 세어 3개월 안이어야 합니다. 3개월이 되는 날도 안으로 봅니다.</li>
+        <li>인플루엔자 예방접종 확인서는 실습 시작일이 10월부터 3월 사이인 차수만 필요합니다.</li>
+        <li>처음 있는 5건은 가상 자료입니다. 새로 넣은 건은 저장되지 않으며, 화면을 새로 고치면 사라집니다.</li>
+      </ul>
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">접수번호</th>
+            <th scope="col">판정</th>
+            <th scope="col">빠진 서류</th>
+            <th scope="col">제출 기한 계산</th>
+            <th scope="col">건강검진일 계산</th>
+          </tr>
+        </thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </section>
+  </main>
+
+  <footer>
+    <p>AI로 만든 시험용 도구입니다. 결과는 담당자가 확인합니다.</p>
+  </footer>
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  /* ---- 기준: 바뀌면 여기만 고칩니다 ---- */
+  var DEADLINE_DAYS = 14;
+  var CHECKUP_MONTHS = 3;
+  var ROUNDS = {
+    "1": { name: "1차", start: "2027-03-08" },
+    "2": { name: "2차", start: "2027-03-29" },
+    "3": { name: "3차", start: "2027-04-19" }
+  };
+  var DOCS = [
+    { key: "pledge", name: "서약서" },
+    { key: "checkup", name: "건강검진 결과서" },
+    { key: "flu", name: "인플루엔자 예방접종 확인서" },
+    /* 기술서에 네 번째 서류의 이름이 없습니다. 이름이 정해지면 name을 바꾸고 note를 지웁니다. */
+    { key: "fourth", name: "네 번째 서류", note: "기술서에 이름이 없어 확인이 필요합니다." }
+  ];
+
+  /* ---- 가상 자료 5건 ---- */
+  var records = [
+    { id: "가상-1", round: "1", docs: ["pledge", "checkup", "flu", "fourth"], checkup: "2026-12-20", submitted: "2027-02-22" },
+    { id: "가상-2", round: "1", docs: ["checkup", "flu", "fourth"], checkup: "2026-12-20", submitted: "2027-02-19" },
+    { id: "가상-3", round: "1", docs: ["pledge", "checkup", "flu", "fourth"], checkup: "2026-12-20", submitted: "2027-02-23" },
+    { id: "가상-4", round: "3", docs: ["pledge", "checkup", "fourth"], checkup: "2027-02-01", submitted: "2027-04-02" },
+    { id: "가상-5", round: "2", docs: ["pledge", "checkup", "flu", "fourth"], checkup: "2026-12-28", submitted: "2027-03-15" }
+  ];
+  var newestId = null;
+  var replaceId = null;
+
+  /* ---- 날짜 계산 ---- */
+  var DAY = 86400000;
+  function parse(text) {
+    var p = text.split("-").map(Number);
+    return new Date(Date.UTC(p[0], p[1] - 1, p[2]));
+  }
+  function show(date) {
+    return date.getUTCFullYear() + ". " + (date.getUTCMonth() + 1) + ". " + date.getUTCDate() + ".";
+  }
+  function daysBefore(date, days) { return new Date(date.getTime() - days * DAY); }
+  function monthsBefore(date, months) {
+    var y = date.getUTCFullYear(), m = date.getUTCMonth() - months;
+    var lastDay = new Date(Date.UTC(y, m + 1, 0)).getUTCDate();
+    return new Date(Date.UTC(y, m, Math.min(date.getUTCDate(), lastDay)));
+  }
+  function gap(a, b) { return Math.round((a - b) / DAY); }
+
+  function standard(round) {
+    var start = parse(ROUNDS[round].start);
+    var month = start.getUTCMonth() + 1;
+    return {
+      name: ROUNDS[round].name,
+      start: start,
+      month: month,
+      deadline: daysBefore(start, DEADLINE_DAYS),
+      checkupFrom: monthsBefore(start, CHECKUP_MONTHS),
+      fluNeeded: month >= 10 || month <= 3
+    };
+  }
+
+  function judge(record) {
+    var s = standard(record.round);
+    var missing = DOCS.filter(function (d) {
+      if (d.key === "flu" && !s.fluNeeded) return false;
+      return record.docs.indexOf(d.key) === -1;
+    }).map(function (d) { return d.name; });
+
+    var lateDays = gap(parse(record.submitted), s.deadline);
+    var checkup = "none";
+    if (record.docs.indexOf("checkup") !== -1) {
+      var c = parse(record.checkup);
+      checkup = c < s.checkupFrom ? "old" : (c > s.start ? "after" : "ok");
+    }
+
+    var verdicts = [];
+    if (missing.length === 1) verdicts.push({ text: missing[0] + " 빠짐", tone: "bad" });
+    if (missing.length > 1) verdicts.push({ text: "서류 " + missing.length + "종 빠짐", tone: "bad" });
+    if (lateDays > 0) verdicts.push({ text: "기한 넘김", tone: "bad" });
+    if (checkup === "old" || checkup === "after") verdicts.push({ text: "건강검진일 기준 벗어남", tone: "warn" });
+    if (!verdicts.length) verdicts.push({ text: "완료", tone: "good" });
+
+    return { s: s, missing: missing, lateDays: lateDays, checkup: checkup, verdicts: verdicts };
+  }
+
+  /* ---- 화면 그리기 ---- */
+  function $(id) { return document.getElementById(id); }
+  function el(tag, cls, text) {
+    var node = document.createElement(tag);
+    if (cls) node.className = cls;
+    if (text !== undefined) node.textContent = text;
+    return node;
+  }
+  function cell(label) {
+    var td = el("td");
+    td.setAttribute("data-label", label);
+    return td;
+  }
+
+  function drawRow(record) {
+    var r = judge(record), s = r.s;
+    var tr = el("tr", record.id === newestId ? "new" : "");
+
+    var th = el("th");
+    th.scope = "row";
+    th.appendChild(el("span", "line", record.id));
+    th.appendChild(el("span", "line sub", s.name));
+    tr.appendChild(th);
+
+    var verdict = cell("판정");
+    r.verdicts.forEach(function (v) { verdict.appendChild(el("span", "badge " + v.tone, v.text)); });
+    tr.appendChild(verdict);
+
+    var miss = cell("빠진 서류");
+    if (r.missing.length) {
+      r.missing.forEach(function (name) { miss.appendChild(el("span", "line bad", name)); });
+    } else {
+      miss.appendChild(el("span", "line", "없음"));
+    }
+    if (!s.fluNeeded) {
+      miss.appendChild(el("span", "line sub", "예방접종 확인서는 " + s.month + "월 시작이라 필요 없음"));
+    }
+    tr.appendChild(miss);
+
+    var due = cell("제출 기한 계산");
+    due.appendChild(el("span", "line sub", "시작일 " + show(s.start) + "에서 " + DEADLINE_DAYS + "일 전"));
+    due.appendChild(el("span", "line", "기한 " + show(s.deadline)));
+    due.appendChild(el("span", "line", "제출 " + show(parse(record.submitted))));
+    due.appendChild(r.lateDays > 0
+      ? el("span", "line bad", r.lateDays + "일 넘김")
+      : el("span", "line good", r.lateDays === 0 ? "기한 당일 제출" : "기한 " + (-r.lateDays) + "일 전 제출"));
+    tr.appendChild(due);
+
+    var chk = cell("건강검진일 계산");
+    if (r.checkup === "none") {
+      chk.appendChild(el("span", "line sub", "결과서를 받지 않아 계산하지 않음"));
+    } else {
+      chk.appendChild(el("span", "line sub", "시작일 " + show(s.start) + "에서 " + CHECKUP_MONTHS + "개월 전"));
+      chk.appendChild(el("span", "line", "기준 " + show(s.checkupFrom) + "부터"));
+      chk.appendChild(el("span", "line", "검진 " + show(parse(record.checkup))));
+      var early = gap(s.checkupFrom, parse(record.checkup));
+      chk.appendChild(
+        r.checkup === "ok" ? el("span", "line good", "3개월 안") :
+        r.checkup === "old" ? el("span", "line warn", "기준보다 " + early + "일 빠름") :
+        el("span", "line warn", "실습 시작일보다 늦음"));
+    }
+    tr.appendChild(chk);
+    return tr;
+  }
+
+  function drawRows() {
+    var body = $("rows");
+    body.textContent = "";
+    records.forEach(function (record) { body.appendChild(drawRow(record)); });
+    $("count").textContent = "모두 " + records.length + "건";
+  }
+
+  function choice(type, name, value, title, note) {
+    var label = el("label", "choice");
+    var input = el("input");
+    input.type = type;
+    input.name = name;
+    input.value = value;
+    var text = el("span", "", title);
+    var small = el("small", "", note || "");
+    small.hidden = !note;
+    text.appendChild(small);
+    label.appendChild(input);
+    label.appendChild(text);
+    return label;
+  }
+
+  Object.keys(ROUNDS).forEach(function (key) {
+    $("rounds").appendChild(choice("radio", "round", key, ROUNDS[key].name, "실습 시작일 " + show(parse(ROUNDS[key].start))));
+  });
+  DOCS.forEach(function (d) {
+    $("docs").appendChild(choice("checkbox", "doc", d.key, d.name, d.note));
+  });
+
+  function chosenRound() {
+    var picked = document.querySelector('input[name="round"]:checked');
+    return picked ? picked.value : "";
+  }
+  function docBox(key) { return document.querySelector('input[name="doc"][value="' + key + '"]'); }
+
+  function drawCalc() {
+    var box = $("round-calc"), round = chosenRound();
+    box.textContent = "";
+    var small = docBox("flu").parentNode.querySelector("small");
+    if (!round) {
+      box.appendChild(el("p", "", "차수를 고르면 기한 계산이 여기에 나옵니다."));
+      small.hidden = true;
+      return;
+    }
+    var s = standard(round);
+    [
+      ["제출 기한 " + show(s.deadline), show(s.start) + "에서 " + DEADLINE_DAYS + "일 전"],
+      ["건강검진일 " + show(s.checkupFrom) + "부터", show(s.start) + "에서 " + CHECKUP_MONTHS + "개월 전"]
+    ].forEach(function (pair) {
+      var p = el("p");
+      p.appendChild(el("b", "", pair[0]));
+      p.appendChild(document.createTextNode(pair[1]));
+      box.appendChild(p);
+    });
+    small.textContent = s.name + "는 " + s.month + "월 시작이라 " + (s.fluNeeded ? "필요합니다." : "필요 없습니다.");
+    small.hidden = false;
+  }
+
+  function syncCheckup() {
+    var on = docBox("checkup").checked;
+    $("checkup").disabled = !on;
+    $("checkup-hint").hidden = on;
+    if (!on) {
+      $("checkup").value = "";
+      setError("checkup", "");
+    }
+  }
+
+  function setError(name, message) {
+    $(name + "-error").textContent = message;
+    var input = $(name);
+    if (input) {
+      if (message) input.setAttribute("aria-invalid", "true");
+      else input.removeAttribute("aria-invalid");
+    }
+  }
+
+  function resetReplace() {
+    if (replaceId === null) return;
+    replaceId = null;
+    $("submit").textContent = "점검해서 표에 넣기";
+    $("status").textContent = "";
+  }
+
+  /* ---- 입력 처리 ---- */
+  $("rounds").addEventListener("change", function () { setError("round", ""); drawCalc(); });
+  $("docs").addEventListener("change", function () { setError("docs", ""); syncCheckup(); });
+  $("receipt").addEventListener("input", function () { setError("receipt", ""); resetReplace(); });
+  $("checkup").addEventListener("input", function () { setError("checkup", ""); });
+  $("submitted").addEventListener("input", function () { setError("submitted", ""); setError("checkup", ""); });
+
+  function dateError(input, label) {
+    if (!input.value) return label + "을 넣어 주세요.";
+    if (input.value < input.min || input.value > input.max) return label + "의 연도를 확인해 주세요.";
+    return "";
+  }
+
+  $("form").addEventListener("submit", function (event) {
+    event.preventDefault();
+    var record = {
+      id: $("receipt").value.trim(),
+      round: chosenRound(),
+      docs: Array.prototype.map.call(document.querySelectorAll('input[name="doc"]:checked'), function (i) { return i.value; }),
+      checkup: $("checkup").value,
+      submitted: $("submitted").value
+    };
+    var hasCheckup = record.docs.indexOf("checkup") !== -1;
+
+    var errors = {
+      receipt: record.id ? "" : "접수번호를 넣어 주세요.",
+      round: record.round ? "" : "실습 차수를 골라 주세요.",
+      docs: record.docs.length ? "" : "받은 서류를 하나 이상 표시해 주세요.",
+      checkup: hasCheckup ? dateError($("checkup"), "건강검진일") : "",
+      submitted: dateError($("submitted"), "제출일")
+    };
+    if (hasCheckup && !errors.checkup && !errors.submitted && record.checkup > record.submitted) {
+      errors.checkup = "건강검진일이 제출일보다 늦습니다. 두 날짜를 확인해 주세요.";
+    }
+
+    var first = null;
+    Object.keys(errors).forEach(function (name) {
+      setError(name, errors[name]);
+      if (errors[name] && !first) first = name;
+    });
+    if (first) {
+      $("status").textContent = "";
+      var target = first === "round" ? document.querySelector('input[name="round"]')
+        : first === "docs" ? document.querySelector('input[name="doc"]')
+        : $(first);
+      target.focus();
+      return;
+    }
+
+    var exists = records.some(function (r) { return r.id === record.id; });
+    if (exists && replaceId !== record.id) {
+      replaceId = record.id;
+      $("submit").textContent = "기존 건을 새 값으로 바꾸기";
+      $("status").textContent = "접수번호 " + record.id + "은(는) 이미 표에 있습니다. 바꾸려면 버튼을 한 번 더 누르고, 아니면 접수번호를 고쳐 주세요.";
+      return;
+    }
+
+    resetReplace();
+    records = records.filter(function (r) { return r.id !== record.id; });
+    records.unshift(record);
+    newestId = record.id;
+    drawRows();
+
+    var text = judge(record).verdicts.map(function (v) { return v.text; }).join(", ");
+    $("status").textContent = record.id + " 점검 결과: " + text + ". 표 맨 위에 " + (exists ? "새 값으로 바꿔 " : "") + "넣었습니다.";
+
+    /* 같은 차수를 이어서 넣도록 차수만 남깁니다. */
+    $("receipt").value = "";
+    $("submitted").value = "";
+    DOCS.forEach(function (d) { docBox(d.key).checked = false; });
+    syncCheckup();
+    $("receipt").focus();
+  });
+
+  drawCalc();
+  syncCheckup();
+  drawRows();
+})();
+</script>
+</body>
+</html>

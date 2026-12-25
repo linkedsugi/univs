@@ -9,7 +9,7 @@
 | `sync.mjs` | 엔진을 사이트 폴더에 복사하고 캐시 버전을 바꿉니다. `node tools/workbook-site/sync.mjs kcn1228 20261226a` |
 | `guides.mjs` | 참고자료 PDF의 공통 본문. 학교별 예시는 `data.js`의 `guide`에서 읽습니다. |
 | `build_pdfs.mjs` | 수업 노트·참고자료 PDF, 전체 묶음 PDF·ZIP을 만들고 쪽수 표기를 고칩니다. |
-| `check.mjs` | 화면, 저장·백업, 파일·쪽수, 쓰지 않는 표현, 공개하면 안 되는 내용을 점검합니다. |
+| `check.mjs` | 화면, 저장·백업, 파일·쪽수, 쓰지 않는 표현, 공개하면 안 되는 내용을 점검합니다. 파일 이름에 `-raw-`가 있는 PDF(AI가 쓴 원문)는 표현 점검에서 뺍니다. |
 
 ## 준비
 `npm i puppeteer-core pretendard`를 실행한 폴더의 node_modules 경로를 `WB_MODULES`에 넣습니다. google-chrome, poppler(pdfinfo·pdftotext·pdftoppm), python3 pypdf가 필요합니다.

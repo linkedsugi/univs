@@ -76,7 +76,7 @@ table.in td.c{text-align:center;vertical-align:middle;width:70px}
 table.in td.ro{background:#fafbfd;font-size:13.5px;padding:7px 9px}
 table.in textarea{border-color:transparent;background:transparent;min-height:34px}
 table.in textarea:focus{border-color:var(--navy);background:#fff}
-table.in select{border-color:transparent;background:transparent}
+table.in select{border-color:transparent;background:transparent;min-width:76px}
 tr.tr-f th{color:var(--f)}tr.tr-s th{color:var(--s)}
 .prompt{border:1px solid #b9c5dc;background:#f6f8fc}
 .prompt.tr-f{border-left:4px solid var(--f)}.prompt.tr-s{border-left:4px solid var(--s)}

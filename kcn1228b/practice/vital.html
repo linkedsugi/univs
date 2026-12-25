@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>내가 먼저 정하고, 반론에 답하기</title>
+<style>
+  :root {
+    --page: #edf1f5;
+    --sheet: #ffffff;
+    --ink: #15222e;
+    --sub: #4b5b69;
+    --line: #c6d0d9;
+    --pen: #1d4f91;        /* 학생이 고르고 쓴 것 */
+    --pen-soft: #e3ecf8;
+    --counter: #ffe2a0;    /* 반론 */
+    --counter-ink: #3b2a05;
+    --warn: #9c2a1a;
+    --r: 10px;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--page);
+    color: var(--ink);
+    font: 17px/1.6 "Pretendard", "Apple SD Gothic Neo", "Noto Sans KR", "Noto Sans CJK KR", "Malgun Gothic", sans-serif;
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+  }
+  [hidden] { display: none !important; }
+  h1, h2, h3, p, dl, dd { margin: 0; }
+  button, textarea { font: inherit; color: inherit; }
+  button { cursor: pointer; touch-action: manipulation; }
+  button:disabled { cursor: default; }
+  :focus-visible { outline: 3px solid var(--pen); outline-offset: 2px; }
+  [tabindex="-1"]:focus { outline: none; }
+
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 16px 16px 48px; }
+
+  .notice {
+    background: var(--ink); color: #fff;
+    border-radius: var(--r); padding: 12px 16px;
+    font-size: 16px; line-height: 1.55;
+  }
+  .title { padding: 20px 0 16px; }
+  .title h1 { font-size: 25px; line-height: 1.3; letter-spacing: -.01em; }
+  .title p { color: var(--sub); font-size: 15px; margin-top: 4px; }
+
+  .cols { display: grid; gap: 16px; align-items: start; }
+  .stack { display: grid; gap: 16px; min-width: 0; }
+  .sheet { background: var(--sheet); border: 1px solid var(--line); border-radius: var(--r); padding: 18px 16px; min-width: 0; }
+
+  h2 { font-size: 18px; line-height: 1.45; }
+  h2 .n { color: var(--pen); margin-right: 6px; font-variant-numeric: tabular-nums; }
+  .hint { color: var(--sub); font-size: 15px; margin-top: 4px; }
+  .case { padding-bottom: 16px; margin-bottom: 16px; border-bottom: 1px solid var(--line); }
+  .case h2 { margin-bottom: 4px; }
+
+  /* 측정값 기록지 */
+  .vitals { margin-top: 10px; }
+  .vital {
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    width: 100%; min-height: 58px; padding: 4px 4px;
+    background: none; border: 0; border-top: 1px solid var(--line);
+    text-align: left;
+  }
+  .vital:first-child { border-top: 0; }
+  .vital .name small { display: block; font-size: 14px; line-height: 1.3; color: var(--sub); }
+  .vital .val {
+    position: relative; flex: none; padding: 7px 20px;
+    font-size: 21px; font-weight: 700; line-height: 1.4;
+    font-variant-numeric: tabular-nums; white-space: nowrap;
+  }
+  .vital .val small { font-size: 14px; font-weight: 500; margin-left: 2px; }
+  .vital svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; fill: none; pointer-events: none; }
+  .vital svg path { vector-effect: non-scaling-stroke; }
+  .vital .off { stroke: #93a3b1; stroke-width: 1.5; stroke-dasharray: 3 5; }
+  .vital .on { stroke: var(--pen); stroke-width: 3; stroke-linecap: round; clip-path: inset(-10% 110% -10% -10%); transition: clip-path .28s ease-out; }
+  .vital[aria-pressed="true"] .off { stroke: transparent; }
+  .vital[aria-pressed="true"] .on { clip-path: inset(-10% -10% -10% -10%); }
+  .vital[aria-pressed="true"] .val { color: var(--pen); }
+  .vital:disabled .off { stroke: transparent; }
+  @media (hover: hover) { .vital:not(:disabled):hover .off { stroke: var(--pen); } .vital[aria-pressed="true"]:hover .off { stroke: transparent !important; } }
+
+  /* 순위 고르기 */
+  .rank { margin-top: 10px; }
+  .rank .row {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    padding: 7px 0; border-top: 1px solid var(--line);
+  }
+  .rank .row:first-child { border-top: 0; }
+  .rank .btns { display: flex; gap: 6px; flex: none; }
+  .rank button {
+    min-width: 66px; min-height: 46px; padding: 0 8px;
+    background: #fff; border: 1.5px solid #93a3b1; border-radius: 8px;
+    font-size: 16px; color: var(--sub);
+  }
+  .rank button[aria-pressed="true"] { font-weight: 700; border-color: var(--pen); }
+  .rank button[data-r="0"][aria-pressed="true"] { background: var(--pen); color: #fff; }
+  .rank button[data-r="1"][aria-pressed="true"] { background: var(--pen-soft); color: var(--pen); border-width: 2px; }
+
+  textarea {
+    display: block; width: 100%; min-height: 92px; margin-top: 10px; padding: 11px 12px;
+    background: #fff; border: 1.5px solid #93a3b1; border-radius: 8px; resize: vertical;
+  }
+  .count { text-align: right; font-size: 14px; color: var(--sub); font-variant-numeric: tabular-nums; margin-top: 2px; }
+  .recap { margin-top: 8px; font-size: 15px; color: var(--sub); }
+  .recap span { white-space: nowrap; }
+
+  .go {
+    width: 100%; min-height: 54px; padding: 10px 20px;
+    background: var(--pen); color: #fff; border: 0; border-radius: var(--r);
+    font-size: 18px; font-weight: 700;
+  }
+  .go:hover { background: #173f75; }
+  .msg { color: var(--warn); font-weight: 600; font-size: 16px; }
+  .msg:not(:empty) { margin-bottom: 8px; }
+  .after { color: var(--sub); font-size: 15px; margin-top: 8px; text-align: center; }
+
+  .choice { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; }
+  .choice button { min-height: 52px; background: #fff; border: 1.5px solid #93a3b1; border-radius: 8px; padding: 6px; }
+  .choice button[aria-pressed="true"] { background: var(--pen); border-color: var(--pen); color: #fff; font-weight: 700; }
+
+  .counter { background: var(--counter); color: var(--counter-ink); border-radius: var(--r); padding: 18px 16px; min-width: 0; }
+  .counter h2 { font-size: 16px; }
+  .counter .say { font-size: 19px; line-height: 1.6; margin-top: 8px; }
+  .counter .ask { font-size: 19px; line-height: 1.55; font-weight: 700; margin-top: 12px; padding-top: 12px; border-top: 1px solid #c79a35; }
+
+  .ranks { display: flex; flex-wrap: wrap; gap: 2px 18px; margin-top: 6px; }
+  .ranks div { display: flex; gap: 6px; }
+  .ranks dt { color: var(--sub); }
+  .ranks dd { font-weight: 700; color: var(--pen); }
+  .why { margin-top: 4px; }
+
+  /* 결과: 한 화면에 모으기 */
+  .result { background: var(--sheet); border: 1px solid var(--line); border-radius: var(--r); padding: 14px; font-size: 15px; line-height: 1.5; }
+  .result h1 { font-size: 18px; line-height: 1.35; }
+  .result .meta { color: var(--sub); font-size: 14px; }
+  .result .picked { margin-top: 8px; }
+  .result .picked b { color: var(--pen); }
+  .result .three { display: grid; gap: 8px; margin-top: 10px; }
+  .result .box { border-radius: 8px; padding: 9px 12px; min-width: 0; }
+  .result .mine { background: var(--pen-soft); }
+  .result .last { background: #fff; border: 2px solid var(--pen); padding: 8px 11px; }
+  .result .vs { background: var(--counter); color: var(--counter-ink); }
+  .result h2 { font-size: 15px; }
+  .result .ranks { margin-top: 1px; }
+  .result .why { margin-top: 1px; }
+  .result .ask2 { font-weight: 700; margin-top: 3px; }
+  .submit { text-align: center; font-weight: 700; margin: 16px 0 10px; }
+  .acts { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .acts button { min-height: 50px; background: #fff; border: 1.5px solid #93a3b1; border-radius: 8px; padding: 6px; font-size: 16px; }
+
+  @media (max-width: 380px) {
+    .result { font-size: 14px; padding: 12px; }
+    .result h2, .result .meta { font-size: 14px; }
+    #done { margin-top: -8px; }
+  }
+  @media (min-width: 860px) {
+    .wrap { padding: 24px 28px 56px; }
+    .title h1 { font-size: 30px; }
+    .cols { grid-template-columns: minmax(330px, 5fr) 7fr; gap: 20px; }
+    .left { position: sticky; top: 16px; }
+    .sheet, .counter { padding: 20px 22px; }
+    .recap { display: none; }
+    .result { padding: 24px; font-size: 17px; line-height: 1.6; }
+    .result h1 { font-size: 24px; }
+    .result .meta, .result h2 { font-size: 16px; }
+    .result .three { grid-template-columns: 1fr 1fr 1fr; gap: 14px; margin-top: 16px; }
+    .result .box { padding: 16px 18px; }
+    .result .last { padding: 14px 16px; }
+    .result .ranks { display: grid; gap: 2px; margin-top: 8px; }
+    .result .why, .result .say2 { margin-top: 8px; }
+    .result .ask2 { margin-top: 10px; }
+    .acts { max-width: 480px; margin: 0 auto; }
+  }
+  @media (prefers-reduced-motion: reduce) { .vital .on { transition: none; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+
+  <div id="work">
+    <div class="notice">
+      <p>수업 연습용입니다.</p>
+      <p>이름, 연락처, 환자나 상담 대상자 정보를 입력하지 마세요.</p>
+      <p>결과 화면을 캡처해 과제함에 제출하세요.</p>
+    </div>
+
+    <header class="title">
+      <h1>내가 먼저 정하고, 반론에 답하기</h1>
+      <p>기본간호학실습 6주차 2차시</p>
+    </header>
+
+    <div class="cols">
+      <section class="sheet left">
+        <div class="case">
+          <h2>가상 사례</h2>
+          <p>68세 여성, 폐렴으로 입원 2일째입니다. 누런 가래가 나오고, 숨이 차서 말을 짧게 끊어 합니다.</p>
+        </div>
+        <h2 id="h1step"><span class="n">1</span><span id="h1text">정상 범위를 벗어난 값을 모두 누르세요.</span></h2>
+        <p class="hint" id="vitalHint">교재의 활력징후 정상 범위 표와 비교합니다. 다시 누르면 취소됩니다.</p>
+        <div class="vitals" id="vitals" role="group" aria-labelledby="h1step"></div>
+      </section>
+
+      <!-- 처음 답 -->
+      <div class="stack" id="first">
+        <section class="sheet">
+          <h2 id="h2step"><span class="n">2</span>1순위와 2순위 간호 문제를 고르세요.</h2>
+          <div class="rank" id="rank1" role="group" aria-labelledby="h2step"></div>
+        </section>
+        <section class="sheet">
+          <h2><label for="why1"><span class="n">3</span>1순위로 정한 이유를 수치를 넣어 한 문장으로 쓰세요.</label></h2>
+          <p class="recap"></p>
+          <textarea id="why1" maxlength="120" autocomplete="off"></textarea>
+          <p class="count" id="count1"></p>
+        </section>
+        <div>
+          <p class="msg" id="msg1" role="alert"></p>
+          <button class="go" id="toCounter" type="button">반론 보기</button>
+          <p class="after">반론을 본 뒤에는 처음 답을 고칠 수 없습니다.</p>
+        </div>
+      </div>
+
+      <!-- 반론과 최종 답 -->
+      <div class="stack" id="second" hidden>
+        <section class="sheet">
+          <h2>처음 답</h2>
+          <dl class="ranks" id="firstRanks"></dl>
+          <p class="why" id="firstWhy"></p>
+        </section>
+        <section class="counter" id="counterBox" tabindex="-1">
+          <h2 id="counterHead"></h2>
+          <p class="say" id="counterSay"></p>
+          <p class="ask" id="counterAsk"></p>
+        </section>
+        <section class="sheet">
+          <h2 id="h4step"><span class="n">4</span>순위를 유지할지 바꿀지 정하세요.</h2>
+          <div class="choice" id="choice" role="group" aria-labelledby="h4step">
+            <button type="button" data-c="keep" aria-pressed="false">유지합니다</button>
+            <button type="button" data-c="change" aria-pressed="false">바꿉니다</button>
+          </div>
+          <div class="rank" id="rank2" role="group" aria-label="바꾼 순위 고르기" hidden></div>
+        </section>
+        <section class="sheet">
+          <h2><label for="why2"><span class="n">5</span>반론과 질문에 답이 되도록 이유를 한 문장으로 다시 쓰세요.</label></h2>
+          <p class="recap"></p>
+          <textarea id="why2" maxlength="120" autocomplete="off"></textarea>
+          <p class="count" id="count2"></p>
+        </section>
+        <div>
+          <p class="msg" id="msg2" role="alert"></p>
+          <button class="go" id="toResult" type="button">결과 한 화면으로 보기</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 결과 -->
+  <div id="done" hidden>
+    <section class="result" id="result" tabindex="-1" aria-label="결과">
+      <h1>내가 먼저 정하고, 반론에 답하기</h1>
+      <p class="meta">가상 사례: 68세 여성, 폐렴으로 입원 2일째</p>
+      <p class="picked">벗어났다고 고른 값: <b id="rPicked"></b></p>
+      <div class="three">
+        <div class="box mine">
+          <h2>처음 답</h2>
+          <dl class="ranks" id="rFirst"></dl>
+          <p class="why" id="rFirstWhy"></p>
+        </div>
+        <div class="box vs">
+          <h2>반론</h2>
+          <p class="say2" id="rSay"></p>
+          <p class="ask2" id="rAsk"></p>
+        </div>
+        <div class="box last">
+          <h2 id="rLastHead"></h2>
+          <dl class="ranks" id="rLast"></dl>
+          <p class="why" id="rLastWhy"></p>
+        </div>
+      </div>
+    </section>
+    <p class="submit">이 화면을 캡처해 과제함에 제출하세요.</p>
+    <div class="acts">
+      <button type="button" id="back">최종 답 고치기</button>
+      <button type="button" id="reset">처음부터 다시 하기</button>
+    </div>
+  </div>
+</main>
+<p style="max-width:1100px;margin:24px auto;padding:0 20px;font-size:14px;color:#4b5563">AI로 만든 시험용 도구입니다. 내용은 담당 교수가 확인합니다. 문의: 기본간호학실습 담당 교수 (가상 예시)</p>
+
+<script>
+/* ============================================================
+   교수님이 확인하고 고칠 곳
+   아래 반론과 질문은 초안입니다. 교재와 대조한 뒤 따옴표 안의 문장만 바꾸세요.
+   학생이 고른 1순위에 해당하는 반론 1개와 질문 1개가 화면에 나옵니다.
+   ============================================================ */
+const COUNTERS = {
+  "가스교환 장애": {
+    say: "누런 가래가 기도에 남아 있으면 산소를 투여해도 폐포까지 충분히 가지 못할 수 있습니다. 그래서 가래를 먼저 해결해야 한다는 의견이 있습니다.",
+    ask: "가래보다 가스교환을 먼저 다뤄야 한다는 근거를 사례의 어떤 수치에서 찾았습니까?"
+  },
+  "비효과적 기도 청결": {
+    say: "이 대상자는 가래가 밖으로 나오고 있습니다. 가래를 스스로 뱉을 수 있다면 산소포화도 91%와 호흡 26회/분을 먼저 다뤄야 한다는 의견이 있습니다.",
+    ask: "가래가 나오고 있는데도 기도 청결이 효과적이지 않다고 본 근거는 무엇입니까?"
+  },
+  "고체온": {
+    say: "체온 38.6℃는 폐렴 때문에 나타난 반응일 수 있습니다. 같은 때에 산소포화도는 91%이고, 숨이 차서 말을 짧게 끊어 합니다. 그래서 호흡 문제를 먼저 다뤄야 한다는 의견이 있습니다.",
+    ask: "체온을 먼저 낮추면 호흡 26회/분과 산소포화도 91%는 어떻게 달라진다고 봅니까?"
+  },
+  "활동 지속성 장애": {
+    say: "이 사례에는 걷거나 움직일 때 잰 값이 없습니다. 말을 할 때에도 숨이 차므로, 활동보다 호흡 문제를 먼저 다뤄야 한다는 의견이 있습니다.",
+    ask: "활동을 줄이면 산소포화도 91%가 어떻게 달라진다고 봅니까?"
+  }
+};
+
+const VITALS = [
+  { name: "체온", num: "38.6", unit: "℃" },
+  { name: "맥박", num: "108", unit: "회/분" },
+  { name: "호흡", num: "26", unit: "회/분" },
+  { name: "혈압", num: "132/84", unit: "mmHg" },
+  { name: "산소포화도", num: "91", unit: "%", note: "산소 투여 없음" }
+];
+/* ============================================================ */
+
+const $ = id => document.getElementById(id);
+const PROBLEMS = Object.keys(COUNTERS);
+const blank = () => ({ picked: [], first: [null, null], choice: null, last: [null, null] });
+let s = blank();
+
+const el = (tag, cls, text) => {
+  const e = document.createElement(tag);
+  if (cls) e.className = cls;
+  if (text != null) e.textContent = text;
+  return e;
+};
+const oneLine = t => t.replace(/\s+/g, " ").trim();
+const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/* 측정값 */
+const OVAL = '<svg viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true">' +
+  '<path class="off" d="M50 2C80 2 98 9 98 20S80 38 50 38 2 31 2 20 20 2 50 2Z"/>' +
+  '<path class="on" d="M62 3C30-1 3 6 2 20 1 33 26 39 52 38 80 37 99 31 98 19 97 7 72 0 40 4"/></svg>';
+VITALS.forEach((v, i) => {
+  const b = el("button", "vital");
+  b.type = "button";
+  b.setAttribute("aria-pressed", "false");
+  const name = el("span", "name", v.name);
+  if (v.note) name.append(el("small", "", v.note));
+  const val = el("span", "val", v.num);
+  val.append(el("small", "", v.unit));
+  val.insertAdjacentHTML("beforeend", OVAL);
+  b.append(name, val);
+  b.onclick = () => {
+    s.picked = s.picked.includes(i) ? s.picked.filter(x => x !== i) : [...s.picked, i].sort();
+    b.setAttribute("aria-pressed", s.picked.includes(i));
+    $("msg1").textContent = "";
+  };
+  $("vitals").append(b);
+});
+document.querySelectorAll(".recap").forEach(p => {
+  VITALS.forEach((v, i) => {
+    if (i) p.append(", ");
+    p.append(el("span", "", v.name + " " + v.num + v.unit));
+  });
+});
+
+/* 순위 고르기: 같은 문제를 두 순위에 넣을 수 없고, 겹치면 서로 자리를 바꿉니다. */
+function buildRank(boxId, key, msgId) {
+  PROBLEMS.forEach(p => {
+    const row = el("div", "row");
+    const btns = el("div", "btns");
+    [0, 1].forEach(r => {
+      const b = el("button", "", (r + 1) + "순위");
+      b.type = "button";
+      b.dataset.r = r;
+      b.dataset.p = p;
+      b.setAttribute("aria-label", p + " " + (r + 1) + "순위");
+      b.onclick = () => {
+        const a = s[key];
+        if (a[r] === p) return;
+        if (a[1 - r] === p) a[1 - r] = a[r];
+        a[r] = p;
+        $(msgId).textContent = "";
+        drawRank(boxId, key);
+      };
+      btns.append(b);
+    });
+    row.append(el("span", "", p), btns);
+    $(boxId).append(row);
+  });
+  drawRank(boxId, key);
+}
+function drawRank(boxId, key) {
+  $(boxId).querySelectorAll("button").forEach(b =>
+    b.setAttribute("aria-pressed", s[key][+b.dataset.r] === b.dataset.p));
+}
+buildRank("rank1", "first", "msg1");
+buildRank("rank2", "last", "msg2");
+
+/* 글자 수 */
+[["why1", "count1", "msg1"], ["why2", "count2", "msg2"]].forEach(([t, c, m]) => {
+  const f = () => {
+    const box = $(t);
+    $(c).textContent = box.value.length + "/120자";
+    box.style.height = "auto";
+    if (box.scrollHeight) box.style.height = box.scrollHeight + 4 + "px";
+  };
+  $(t).addEventListener("input", () => { f(); $(m).textContent = ""; });
+  f();
+});
+
+function putRanks(id, a) {
+  $(id).replaceChildren(...a.map((p, i) => {
+    const d = el("div");
+    d.append(el("dt", "", (i + 1) + "순위"), el("dd", "", p));
+    return d;
+  }));
+}
+function show(target) {
+  target.focus({ preventScroll: true });
+  target.scrollIntoView({ block: "start", behavior: calm ? "auto" : "smooth" });
+}
+function stop(msgId, text, target) {
+  $(msgId).textContent = text;
+  if (target) target.focus();
+}
+
+/* 처음 답 → 반론 */
+$("toCounter").onclick = () => {
+  const why = oneLine($("why1").value);
+  if (!s.picked.length) return stop("msg1", "1번에서 벗어난 값을 하나 이상 누르세요.");
+  if (!s.first[0] || !s.first[1]) return stop("msg1", "2번에서 1순위와 2순위를 모두 고르세요.");
+  if (!why) return stop("msg1", "3번에 이유를 쓰세요.", $("why1"));
+  if (!/[0-9０-９]/.test(why)) return stop("msg1", "3번 이유에 사례의 수치를 하나 이상 넣으세요.", $("why1"));
+
+  const c = COUNTERS[s.first[0]];
+  putRanks("firstRanks", s.first);
+  $("firstWhy").textContent = why;
+  $("counterHead").textContent = "1순위 ‘" + s.first[0] + "’에 대한 반론";
+  $("counterSay").textContent = c.say;
+  $("counterAsk").textContent = c.ask;
+  $("vitals").querySelectorAll("button").forEach(b => b.disabled = true);
+  $("vitalHint").hidden = true;
+  $("h1text").textContent = "벗어났다고 고른 값";
+  $("first").hidden = true;
+  $("second").hidden = false;
+  show($("counterBox"));
+};
+
+/* 유지 / 바꿈 */
+$("choice").querySelectorAll("button").forEach(b => {
+  b.onclick = () => {
+    if (s.choice !== b.dataset.c) {
+      s.choice = b.dataset.c;
+      s.last = [...s.first];
+    }
+    $("choice").querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b));
+    $("rank2").hidden = s.choice !== "change";
+    drawRank("rank2", "last");
+    $("msg2").textContent = "";
+  };
+});
+
+/* 최종 답 → 결과 */
+$("toResult").onclick = () => {
+  const why = oneLine($("why2").value);
+  if (!s.choice) return stop("msg2", "4번에서 유지할지 바꿀지 고르세요.");
+  if (s.choice === "change" && s.last.join() === s.first.join())
+    return stop("msg2", "4번의 순위가 처음과 같습니다. 순위를 바꾸거나 ‘유지합니다’를 누르세요.");
+  if (!why) return stop("msg2", "5번에 이유를 쓰세요.", $("why2"));
+
+  $("rPicked").textContent = s.picked.map(i => VITALS[i].name + " " + VITALS[i].num + VITALS[i].unit).join(", ");
+  putRanks("rFirst", s.first);
+  $("rFirstWhy").textContent = "이유: " + $("firstWhy").textContent;
+  $("rSay").textContent = $("counterSay").textContent;
+  $("rAsk").textContent = $("counterAsk").textContent;
+  $("rLastHead").textContent = s.choice === "keep" ? "최종 답: 순위를 유지함" : "최종 답: 순위를 바꿈";
+  putRanks("rLast", s.last);
+  $("rLastWhy").textContent = "이유: " + why;
+  $("work").hidden = true;
+  $("done").hidden = false;
+  $("result").focus({ preventScroll: true });
+  scrollTo(0, 0);
+};
+
+$("back").onclick = () => {
+  $("done").hidden = true;
+  $("work").hidden = false;
+  show($("counterBox"));
+};
+
+$("reset").onclick = () => {
+  if (!confirm("쓴 내용이 모두 지워집니다. 처음부터 다시 할까요?")) return;
+  s = blank();
+  ["why1", "why2"].forEach(t => { $(t).value = ""; $(t).dispatchEvent(new Event("input")); });
+  $("vitals").querySelectorAll("button").forEach(b => { b.disabled = false; b.setAttribute("aria-pressed", "false"); });
+  $("choice").querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", "false"));
+  drawRank("rank1", "first");
+  drawRank("rank2", "last");
+  $("rank2").hidden = true;
+  $("vitalHint").hidden = false;
+  $("h1text").textContent = "정상 범위를 벗어난 값을 모두 누르세요.";
+  $("second").hidden = true;
+  $("first").hidden = false;
+  $("done").hidden = true;
+  $("work").hidden = false;
+  scrollTo(0, 0);
+};
+</script>
+</body>
+</html>

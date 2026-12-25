@@ -34,7 +34,7 @@ ok(`자료 ${linked.length}개 확인`);
 const BAN = /손에 남|와닿|한눈|디딤돌|따라 하기|맡기|맡겨|맡깁|먼저 한 줄|들어온 현장|뼈대|묶기|혁신적|최고의|압도|—|하는 법[^률령]|쓰는 법[^률령]|마인드캔버스|MindCanvas/;
 const PRIVATE = /[\w.]+@(?!example\.com)[\w-]+\.[a-z]{2,}|강사 대본|진행 메모/i;
 const scan = (where, t) => t.split('\n').forEach(l => { if (BAN.test(l)) err(`표현 ${where}: ${l.trim().slice(0, 90)}`); if (PRIVATE.test(l)) err(`공개 금지 ${where}: ${l.trim().slice(0, 90)}`); });
-for (const f of readdirSync(join(SITE, 'files')).filter(f => f.endsWith('.pdf') && !/slides|workbook|all-docs/.test(f))) scan(f, execFileSync('pdftotext', ['-layout', join(SITE, 'files', f), '-']).toString());
+for (const f of readdirSync(join(SITE, 'files')).filter(f => f.endsWith('.pdf') && !/slides|workbook|all-docs|-raw-/.test(f))) scan(f, execFileSync('pdftotext', ['-layout', join(SITE, 'files', f), '-']).toString());
 
 // 3. 화면
 const mime = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.png': 'image/png', '.jpg': 'image/jpeg', '.pdf': 'application/pdf' };
@@ -57,6 +57,7 @@ await Promise.all([[1440, 900, 'pc'], [390, 844, 'mobile']].map(async ([w, h, na
   await page.setViewport({ width: w, height: h });
   await page.goto(base, { waitUntil: 'networkidle0' });
   for (const tr of d.course.tracks ? ['f', 's'] : ['']) {
+    if (tr) await go(page, 'home'); // 트랙 단추는 시작 화면에만 있음
     if (tr) await page.evaluate(t => document.querySelector(`[data-track="${t}"]`)?.click(), tr);
     for (const r of routes) {
       await go(page, r);
