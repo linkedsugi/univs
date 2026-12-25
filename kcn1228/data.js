@@ -474,7 +474,8 @@ export const files = [
   ] },
   { group: '수업 노트', items: [
     { href: 'files/kcn1228-notes-day1.pdf', title: '1일차 수업 노트', desc: '교시별 핵심 설명, 결과 예시, 막힐 때 할 일', meta: 'PDF 8쪽' },
-    { href: 'files/kcn1228-notes-day2.pdf', title: '2일차 수업 노트', desc: '작업 지시서, 검수표, 스킬, 규칙의 핵심 설명과 예시', meta: 'PDF 6쪽' }
+    { href: 'files/kcn1228-notes-day2.pdf', title: '2일차 수업 노트', desc: '작업 지시서, 검수표, 스킬, 규칙의 핵심 설명과 예시', meta: 'PDF 6쪽' },
+    { href: 'files/kcn1228-class-memo.pdf', title: '강사 수업 메모 정리', desc: '최근 교육에서 받은 질문과 답, 강의계획서·평가, 가상 환자 자료, 웹앱 아이디어, 직원 업무 적용', meta: 'PDF 6쪽' }
   ] },
   { group: '수업 중 보는 참고자료', items: [
     { href: 'files/kcn1228-prompt-cards.pdf', title: '지시문 원문 카드 모음', desc: '교시마다 쓰는 지시문 원문 전체와 바꿀 곳', meta: 'PDF 3쪽' },
@@ -489,8 +490,8 @@ export const files = [
 ];
 
 export const bundle = [
-  { href: 'files/kcn1228-all-docs.pdf', title: '전체 문서 PDF 한 파일', meta: 'PDF 167쪽' },
-  { href: 'files/kcn1228-all-docs.zip', title: '전체 문서 묶음', meta: 'ZIP · 파일 13개' }
+  { href: 'files/kcn1228-all-docs.pdf', title: '전체 문서 PDF 한 파일', meta: 'PDF 173쪽' },
+  { href: 'files/kcn1228-all-docs.zip', title: '전체 문서 묶음', meta: 'ZIP · 파일 14개' }
 ];
 
 export const links = [

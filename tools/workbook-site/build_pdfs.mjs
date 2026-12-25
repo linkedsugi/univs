@@ -25,7 +25,7 @@ const css = G.css(font), logo = img('assets/cocc-logo.png');
 const when = c.dates.split(' · ')[0];
 
 const docs = [
-  ...d.notes.map(n => [n.pdf.href, n.title, `${n.day}일차 일곱 교시의 핵심 설명과 결과 예시`, () => G.notePrint(n, f => img(`assets/slides/${f}`))]),
+  ...d.notes.map(n => [n.pdf.href, n.title, n.pdf.sub || `${n.day}일차 일곱 교시의 핵심 설명과 결과 예시`, () => G.notePrint(n, f => img(`assets/slides/${f}`))]),
   ['prompt-cards', '지시문 원문 카드 모음', '14개 교시의 지시문 원문과 바꿀 곳', () => G.promptCards(d)],
   ['tool-guide', '도구별 시작 순서', `Google 도구 다섯 가지를 여는 순서와 막힐 때 할 일 · ${d.guide.toolsAsOf} 확인`, () => G.toolGuide(d)],
   ['checklists', '점검표 모음', '위임 판단, 공유 전 점검, 검수표, 스킬, 6대 가치', () => G.checklists(d)],

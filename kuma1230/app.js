@@ -1,9 +1,9 @@
 // 대학 교육 웹 워크북 공용 엔진
 // 학교마다 다른 값은 data.js · notes.js · gemini.js 에만 씁니다. 이 파일은 tools/workbook-site/engine/ 에서 고치고 sync.mjs 로 각 사이트에 복사합니다.
-import { APP_ID, VERSION, STORAGE_KEY, course, outputs, rules, sessions, submitRows, chain, glossary, tools, toolNotes, files, bundle, links } from './data.js?v=20261226a';
-import { notes } from './notes.js?v=20261226a';
-import { gemini } from './gemini.js?v=20261226a';
-import { noteHTML } from './notes-render.js?v=20261226a';
+import { APP_ID, VERSION, STORAGE_KEY, course, outputs, rules, sessions, submitRows, chain, glossary, tools, toolNotes, files, bundle, links } from './data.js?v=20261226b';
+import { notes } from './notes.js?v=20261226b';
+import { gemini } from './gemini.js?v=20261226b';
+import { noteHTML } from './notes-render.js?v=20261226b';
 
 const $ = s => document.querySelector(s);
 const $$ = s => [...document.querySelectorAll(s)];
@@ -293,7 +293,7 @@ function sidebar(route) {
     <a class="nav-link home${route === 'home' ? ' active' : ''}" href="#home">시작하기 · 내 정보</a>
     ${course.days.map((d, i) => `<div class="nav-label">${i + 1}일차 · ${esc(d.label)} · ${esc(d.theme)}${d.date === todayKST ? ' <span class="today">오늘</span>' : ''}</div>${day(i + 1)}${notes.filter(n => n.day === i + 1).map(n => link(n.id, n.nav, 'N')).join('')}`).join('')}
     <div class="nav-label">추가 자료</div>
-    ${gemini ? link('gemini', gemini.title) : ''}
+    ${notes.filter(n => !n.day).map(n => link(n.id, n.nav)).join('')}${gemini ? link('gemini', gemini.title) : ''}
     <a class="nav-link" href="${esc(course.ref.href)}" target="_blank" rel="noopener"><span class="nt">${esc(course.ref.title)} ↗</span></a>
     <div class="nav-label">모아 보기</div>
     ${link('all', '내 기록 전체 · 인쇄·저장')}${link('files', '수업 자료·참고자료')}${link('tools', '도구 조건 · 용어집')}`;
@@ -329,8 +329,9 @@ function sessionPage(s, print = false) {
   const prev = sessions[idx - 1], next = sessions[idx + 1];
   const wb = s.wb.map(n => `<a href="files/${course.slug}-workbook.pdf#page=${n + course.wbOffset}" target="_blank" rel="noopener">워크북 ${n}쪽</a>`).join(' · ');
   const note = notes.find(n => n.sections.some(x => x.id === s.id));
+  const memos = notes.filter(n => !n.day).flatMap(n => n.sections.filter(x => x.at?.includes(s.id)).map(x => `<a href="#${n.id}/${x.id}">${esc(x.h.replace(/^\d+\. /, ''))}</a>`));
   const head = `<header class="ph"><div class="eyebrow">${s.day}일차 · ${s.period}교시 · ${esc(s.time)}</div><h1>${esc(s.title)}</h1>
-    ${print ? '' : `<div class="ph-links">${wb} · <a href="files/${course.slug}-slides-day${s.day}.pdf#page=${s.slide}" target="_blank" rel="noopener">슬라이드 ${s.slide}쪽부터</a>${note ? ` · <a href="#${note.id}/${s.id}">수업 노트</a>` : ''}</div>
+    ${print ? '' : `<div class="ph-links">${wb} · <a href="files/${course.slug}-slides-day${s.day}.pdf#page=${s.slide}" target="_blank" rel="noopener">슬라이드 ${s.slide}쪽부터</a>${note ? ` · <a href="#${note.id}/${s.id}">수업 노트</a>` : ''}${memos.length ? `<br>강사 메모: ${memos.join(' · ')}` : ''}</div>
     <div class="gmo"><div><span>목표</span>${esc(s.goal)}</div><div><span>핵심 메시지</span>${esc(s.message)}</div><div><span>이번 결과물</span>${esc(s.output)}</div></div>`}</header>`;
   const body = s.blocks.map(b => blockHTML(b, s.id, print)).join('');
   if (print) return `<article class="print-session">${head}${body}</article>`;
@@ -371,8 +372,8 @@ function docsPage() {
 }
 
 function notePage(n) {
-  return `<header class="ph"><div class="eyebrow">${n.day}일차 · ${esc(dayOf(n.day).full)}</div><h1>${esc(n.title)}</h1><p>${esc(n.lead)}</p><p class="hint">${esc(n.basis)}</p></header>
-  <div class="pg-dl"><span>이 노트 PDF</span><a class="btn small" href="${n.pdf.href}" target="_blank" rel="noopener">보기</a><a class="btn small primary" href="${n.pdf.href}" download="${esc(saveName(n.pdf))}">받기 <small>${esc(n.pdf.meta)}</small></a><a class="btn small" href="#docs">모든 문서</a></div>
+  return `<header class="ph"><div class="eyebrow">${n.day ? `${n.day}일차 · ${esc(dayOf(n.day).full)}` : '추가 자료'}</div><h1>${esc(n.title)}</h1><p>${esc(n.lead)}</p><p class="hint">${esc(n.basis)}</p></header>
+  <div class="pg-dl"><span>이 자료 PDF</span><a class="btn small" href="${n.pdf.href}" target="_blank" rel="noopener">보기</a><a class="btn small primary" href="${n.pdf.href}" download="${esc(saveName(n.pdf))}">받기 <small>${esc(n.pdf.meta)}</small></a><a class="btn small" href="#docs">모든 문서</a></div>
   ${noteHTML(n)}`;
 }
 

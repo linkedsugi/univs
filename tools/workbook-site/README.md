@@ -16,7 +16,7 @@
 
 ## 사이트 폴더
 - `data.js` 과정 정보, 교시별 워크북 양식, 자료 목록, PDF에 넣을 예시(`guide`)
-- `notes.js` 1·2일차 수업 노트. 수업 뒤 보완할 때도 이 파일만 고칩니다.
+- `notes.js` 1·2일차 수업 노트(`day: 1`, `day: 2`)와 강사 수업 메모 정리(`day: 0`, 「추가 자료」에 표시). 수업 뒤 보완할 때도 이 파일만 고칩니다.
 - `gemini.js` Gemini 에이전트 안내. 쓰지 않으면 `export const gemini = null;`
 - `assets/`(로고, slides/ 노트용 슬라이드 그림), `files/`(슬라이드·워크북 원본, 만든 PDF)
 - app.js, notes-render.js, style.css, index.html은 `sync.mjs`가 복사하므로 직접 고치지 않습니다.
