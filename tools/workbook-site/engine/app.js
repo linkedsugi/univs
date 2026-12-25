@@ -272,8 +272,8 @@ function filled(s) {
   let total = 0, n = 0;
   for (const b of s.blocks) {
     if (!visible(b)) continue;
-    if (b.k === 'form') b.items.forEach((_, i) => { total++; if (v(`${b.id}.${i}`)) n++; });
-    if (b.k === 'table') b.rows.forEach((_, r) => b.cols.forEach((c, ci) => { if (c.t === 'ro' || c.t === 'check') return; if (ci === 0) { total++; if (v(`${b.id}.${r}.${ci}`)) n++; } }));
+    if (b.k === 'form') b.items.forEach((_, i) => { total++; const x = v(`${b.id}.${i}`); if (x && x !== b.defaults?.[i]) n++; }); // 미리 채워 둔 예시는 세지 않음
+    if (b.k === 'table') b.rows.forEach((_, r) => b.cols.forEach((c, ci) => { if (c.t === 'ro' || c.t === 'check') return; if (ci === 0) { total++; const x = v(`${b.id}.${r}.${ci}`); if (x && x !== b.defaults?.[`${r}.${ci}`]) n++; } }));
   }
   return { n, total };
 }
