@@ -1,10 +1,10 @@
 // 대학 교육 웹 워크북 공용 엔진
 // 학교마다 다른 값은 data.js · notes.js · gemini.js 에만 씁니다. 이 파일은 tools/workbook-site/engine/ 에서 고치고 sync.mjs 로 각 사이트에 복사합니다.
-import { APP_ID, VERSION, STORAGE_KEY, course, outputs, rules, sessions, submitRows, chain, glossary, tools, toolNotes, files, bundle, links } from './data.js?v=20261227m';
-import * as data from './data.js?v=20261227m';                // 없어도 되는 값(intro)은 여기서 읽습니다
-import { notes } from './notes.js?v=20261227m';
-import { gemini } from './gemini.js?v=20261227m';
-import { noteHTML } from './notes-render.js?v=20261227m';
+import { APP_ID, VERSION, STORAGE_KEY, course, outputs, rules, sessions, submitRows, chain, glossary, tools, toolNotes, files, bundle, links } from './data.js?v=20261228a';
+import * as data from './data.js?v=20261228a';                // 없어도 되는 값(intro)은 여기서 읽습니다
+import { notes } from './notes.js?v=20261228a';
+import { gemini } from './gemini.js?v=20261228a';
+import { noteHTML } from './notes-render.js?v=20261228a';
 
 const $ = s => document.querySelector(s);
 const $$ = s => [...document.querySelectorAll(s)];
@@ -292,14 +292,13 @@ function sidebar(route) {
   }).join('');
   $('#sidebar').innerHTML = `<button class="icon-btn mobile-only close" data-act="menu" aria-label="목차 닫기">×</button>
     <a class="brand" href="#home"><span>${esc(course.school)}<br><b>${esc(course.shortTitle)}</b></span></a>
-    <a class="nav-dl${route === 'docs' ? ' active' : ''}" href="#docs">⇩ 주요 문서 보기·받기</a>
+    <a class="nav-dl${['docs', 'files'].includes(route) ? ' active' : ''}" href="#docs">⇩ 자료실 · 보기와 받기</a>
     <a class="nav-link home${route === 'home' ? ' active' : ''}" href="#home">시작하기 · 내 정보</a>
     ${course.days.map((d, i) => `<div class="nav-label">${i + 1}일차 · ${esc(d.label)} · ${esc(d.theme)}${d.date === todayKST ? ' <span class="today">오늘</span>' : ''}</div>${day(i + 1)}${notes.filter(n => n.day === i + 1).map(n => link(n.id, n.nav, 'N')).join('')}`).join('')}
     <div class="nav-label">추가 자료</div>
     ${videos ? link('refs', videos.title) : ''}${notes.filter(n => !n.day).map(n => link(n.id, n.nav)).join('')}${gemini ? link('gemini', gemini.title) : ''}
-    <a class="nav-link" href="${esc(course.ref.href)}" target="_blank" rel="noopener"><span class="nt">${esc(course.ref.title)} ↗</span></a>
     <div class="nav-label">모아 보기</div>
-    ${link('all', '내 기록 전체 · 인쇄·저장')}${link('files', '수업 자료·참고자료')}${link('tools', '도구 조건 · 용어집')}`;
+    ${link('all', '내 기록 전체 · 인쇄·저장')}${link('tools', '도구 조건 · 용어집')}`;
 }
 
 function home() {
@@ -314,7 +313,7 @@ function home() {
     ${TRACKS ? `<div class="track-pick" role="radiogroup" aria-label="트랙"><span>트랙</span>
       ${keys.map(k => `<button class="pill${t === k ? ' on' : ''}" data-track="${k}" role="radio" aria-checked="${t === k}">${esc(trackName[k])}</button>`).join('')}</div>
     <p class="hint">트랙을 고르면 내 트랙의 칸만 보입니다. 공통 칸은 모두 씁니다. ${esc(accountNote)}</p>` : `<p class="hint">${esc(accountNote)}</p>`}
-    <div class="actions"><a class="btn primary" href="#d1p1">1일차 1교시부터 시작 →</a><a class="btn" href="#docs">⇩ 슬라이드·워크북·노트 받기</a></div></section>
+    <div class="actions"><a class="btn primary" href="#d1p1">1일차 1교시부터 시작 →</a><a class="btn" href="#docs">⇩ 자료실에서 슬라이드·워크북 받기</a></div></section>
   ${intro ? `<section class="card"><h3>${esc(intro.title)}</h3><div class="tw"><table class="ro-table"><tr>${intro.cols.map(c => `<th>${esc(c)}</th>`).join('')}</tr>${intro.rows.map(r => `<tr>${r.map((c, i) => `<td>${i ? esc(c) : `<b>${esc(c)}</b>`}</td>`).join('')}</tr>`).join('')}</table></div></section>` : ''}
   <section class="card"><h3>이틀 동안 만드는 결과물 ${esc(course.outputsLabel || '다섯 가지')}</h3><div class="tw"><table class="ro-table"><tr><th>번호</th><th>결과물</th>${keys.map(k => `<th>${esc(TRACKS ? trackName[k] : '내용')}</th>`).join('')}<th>교시</th></tr>
     ${outputs.map(o => { const s = sessions.find(x => x.id === o.at); return `<tr><td>${o.no}</td><td><b>${esc(o.name)}</b></td>${keys.map(k => `<td>${esc(outputCell(o, k))}</td>`).join('')}<td><a href="#${o.at}">${s.day}일차 ${s.period}교시</a></td></tr>`; }).join('')}</table></div>
@@ -361,14 +360,6 @@ function printDoc() {
   return `<div class="print-cover"><h1>${esc(course.school)} ${esc(course.title)} · 나의 워크북</h1><p>${who}</p><p>${esc(course.dates)}</p></div>${sessions.map(s => sessionPage(s, true)).join('')}`;
 }
 
-const fcard = f => `<a class="fcard" href="${f.href}" target="_blank" rel="noopener"><span class="fmeta">${esc(f.meta)}</span><b>${esc(f.title)}</b><span>${esc(f.desc)}</span></a>`;
-function filesPage() {
-  return `<header class="ph"><div class="eyebrow">모아 보기</div><h1>수업 자료 · 참고자료</h1><p>PDF는 새 탭에서 열립니다. 한꺼번에 받으려면 「주요 문서 보기·받기」를 씁니다.</p>
-    <div class="actions"><a class="btn primary" href="#docs">⇩ 주요 문서 보기·받기</a>${videos ? `<a class="btn" href="#refs">▶ ${esc(videos.title)}</a>` : ''}<a class="btn" href="${esc(course.ref.href)}" target="_blank" rel="noopener">${esc(course.ref.title)} ↗</a></div></header>
-  ${files.map(g => `<section class="files"><h2>${esc(g.group)}</h2><div class="fgrid">${g.items.map(fcard).join('')}</div></section>`).join('')}
-  <section class="files"><h2>공식 사이트</h2><div class="fgrid">${links.map(l => `<a class="fcard link" href="${l.href}" target="_blank" rel="noopener"><span class="fmeta">외부 링크</span><b>${esc(l.title)}</b><span>${esc(l.desc)}</span></a>`).join('')}</div></section>`;
-}
-
 // 참고 영상: 교시별 영상과 주제별 재생목록. slide 는 그 영상을 안내한 슬라이드 쪽입니다(없으면 더 볼 영상).
 const videoCard = v => `<a class="fcard vid" href="https://youtu.be/${esc(v.id)}" target="_blank" rel="noopener"><span class="fmeta">▶ 영상 ${esc(v.len)} · ${v.slide ? `슬라이드 ${v.slide}쪽` : '더 볼 영상'}</span><b>${esc(v.title)}</b></a>`;
 function refsPage() {
@@ -377,18 +368,30 @@ function refsPage() {
   <section class="files" id="n-lists"><h2>주제별로 이어 보기</h2><div class="fgrid">${videos.lists.map(l => `<a class="fcard link" href="https://www.youtube.com/playlist?list=${esc(l.id)}" target="_blank" rel="noopener"><span class="fmeta">재생목록</span><b>${esc(l.title)}</b><span>${esc(l.desc)}</span></a>`).join('')}</div></section>`;
 }
 
-// 주요 문서: 같은 화면에서 보기 + 개별 받기 + 전체 묶음
+// 자료실: 같은 화면에서 보기 + 개별 받기 + 전체 묶음 + 공식 사이트. 예전 주소 #files 도 이 화면을 엽니다.
 const saveName = f => `${course.filePrefix}_${f.title.replace(/[\\/:*?"<>|]/g, '').replace(/\s+/g, '_')}.${f.href.split('.').pop()}`;
+// 같은 문서의 PDF와 Word는 한 줄에 둡니다(파일 이름이 같고 확장자만 다른 경우).
+function fileRows(items) {
+  const base = f => f.href.replace(/\.\w+$/, ''), isWord = f => f.href.endsWith('.docx');
+  const pdfs = new Set(items.filter(f => f.href.endsWith('.pdf')).map(base));
+  return items.filter(f => !(isWord(f) && pdfs.has(base(f)))).map(f => ({ ...f, word: f.href.endsWith('.pdf') && items.find(x => isWord(x) && base(x) === base(f)) }));
+}
+const fileRow = f => `<div class="dl-row"><div><b>${esc(f.title)}</b><span class="fmeta">${esc(f.meta)}${f.word ? ' · Word' : ''}</span><p>${esc(f.desc)}</p></div><div class="dl-btns">${f.href.endsWith('.pdf') ? `<button class="btn small" data-act="view" data-href="${f.href}" data-title="${esc(f.title)}">보기</button><a class="btn small" href="${f.href}" target="_blank" rel="noopener">새 탭</a>` : ''}<a class="btn small primary" href="${f.href}" download="${esc(saveName(f))}">${f.word ? 'PDF 받기' : '받기'}</a>${f.word ? `<a class="btn small primary" href="${f.word.href}" download="${esc(saveName(f.word))}">Word 받기</a>` : ''}</div></div>`;
+// 교시 화면의 참고 자료에 넣은 실습용 웹앱(practice/*.html)도 자료실에 모읍니다.
+const practiceApps = sessions.flatMap(s => s.blocks.filter(b => b.k === 'refs').flatMap(b => b.items)).filter(x => /^practice\/.+\.html$/.test(x.href)).filter((x, i, a) => a.findIndex(y => y.href === x.href) === i);
+const appRow = x => `<div class="dl-row"><div><b>${esc(x.title)}</b><span class="fmeta">${esc(x.meta)}</span><p>${esc(x.desc)}</p></div><div class="dl-btns"><a class="btn small primary" href="${x.href}" target="_blank" rel="noopener">열기</a></div></div>`;
 function docsPage() {
-  return `<header class="ph"><div class="eyebrow">주요 문서</div><h1>주요 문서 보기·받기</h1><p>「보기」는 이 화면 아래에서 열리고, 「받기」는 파일로 저장합니다.</p></header>
+  return `<header class="ph"><div class="eyebrow">자료실</div><h1>자료실 · 보기와 받기</h1><p>「보기」는 이 화면에서 열리고, 「받기」는 파일로 저장합니다. Word 파일은 내 컴퓨터에서 고쳐 쓸 때 받습니다.</p></header>
   <section class="card dl-all"><h3>전체 묶음</h3><div class="actions">${bundle.map(b => `<a class="btn primary" href="${b.href}" download="${esc(saveName(b))}">⇩ ${esc(b.title)} <small>${esc(b.meta)}</small></a>`).join('')}</div></section>
   <section class="card" id="viewer" hidden><div class="dyn-head"><strong id="viewTitle"></strong><button class="btn small" data-act="closeView">닫기</button></div><iframe id="viewFrame" title="문서 보기"></iframe><p class="hint">휴대폰에서 문서가 보이지 않으면 「새 탭」으로 엽니다.</p></section>
-  ${files.map(g => `<section class="files"><h2>${esc(g.group)}</h2><div class="dl-list">${g.items.map(f => `<div class="dl-row"><div><b>${esc(f.title)}</b><span class="fmeta">${esc(f.meta)}</span><p>${esc(f.desc)}</p></div><div class="dl-btns">${f.href.endsWith('.pdf') ? `<button class="btn small" data-act="view" data-href="${f.href}" data-title="${esc(f.title)}">보기</button><a class="btn small" href="${f.href}" target="_blank" rel="noopener">새 탭</a>` : ''}<a class="btn small primary" href="${f.href}" download="${esc(saveName(f))}">받기</a></div></div>`).join('')}</div></section>`).join('')}`;
+  ${files.map(g => `<section class="files"><h2>${esc(g.group)}</h2><div class="dl-list">${fileRows(g.items).map(fileRow).join('')}</div></section>`).join('')}
+  ${practiceApps.length ? `<section class="files"><h2>실습용 웹앱</h2><div class="dl-list">${practiceApps.map(appRow).join('')}</div></section>` : ''}
+  <section class="files"><h2>공식 사이트</h2><div class="fgrid">${links.map(l => `<a class="fcard link" href="${l.href}" target="_blank" rel="noopener"><span class="fmeta">외부 링크</span><b>${esc(l.title)}</b><span>${esc(l.desc)}</span></a>`).join('')}</div></section>`;
 }
 
 function notePage(n) {
   return `<header class="ph"><div class="eyebrow">${n.day ? `${n.day}일차 · ${esc(dayOf(n.day).full)}` : '추가 자료'}</div><h1>${esc(n.title)}</h1><p>${esc(n.lead)}</p><p class="hint">${esc(n.basis)}</p></header>
-  <div class="pg-dl"><span>이 자료 PDF</span><a class="btn small" href="${n.pdf.href}" target="_blank" rel="noopener">보기</a><a class="btn small primary" href="${n.pdf.href}" download="${esc(saveName(n.pdf))}">받기 <small>${esc(n.pdf.meta)}</small></a><a class="btn small" href="#docs">모든 문서</a></div>
+  <div class="pg-dl"><span>이 자료 PDF</span><a class="btn small" href="${n.pdf.href}" target="_blank" rel="noopener">보기</a><a class="btn small primary" href="${n.pdf.href}" download="${esc(saveName(n.pdf))}">받기 <small>${esc(n.pdf.meta)}</small></a><a class="btn small" href="#docs">자료실</a></div>
   ${noteHTML(n)}`;
 }
 
@@ -429,10 +432,10 @@ function render() {
   const r = route();
   sidebar(r);
   const s = sessions.find(x => x.id === r), n = notes.find(x => x.id === r);
-  const pages = { all: allPage, files: filesPage, docs: docsPage, tools: toolsPage, ...(videos ? { refs: refsPage } : {}), ...(gemini ? { gemini: geminiPage } : {}) };
+  const pages = { all: allPage, files: docsPage, docs: docsPage, tools: toolsPage, ...(videos ? { refs: refsPage } : {}), ...(gemini ? { gemini: geminiPage } : {}) };
   $('#main').innerHTML = s ? sessionPage(s) : n ? notePage(n) : (pages[r] || home)();
   $('#trackBadge').textContent = !TRACKS ? '' : state.info.track ? `· ${trackName[state.info.track]}` : '· 트랙 미선택';
-  document.title = `${s ? `${s.day}일차 ${s.period}교시 · ` : n ? `${n.title} · ` : r === 'gemini' ? `${gemini.title} · ` : r === 'refs' && videos ? `${videos.title} · ` : ''}${course.shortTitle} · ${course.school}`;
+  document.title = `${s ? `${s.day}일차 ${s.period}교시 · ` : n ? `${n.title} · ` : pages[r] === docsPage ? '자료실 · ' : r === 'gemini' ? `${gemini.title} · ` : r === 'refs' && videos ? `${videos.title} · ` : ''}${course.shortTitle} · ${course.school}`;
   refreshDyn();
   $$('table.in textarea').forEach(grow);
 }
