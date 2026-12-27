@@ -629,23 +629,23 @@ export const videos = {
     d1p1: [
       { id: 'x1U7xNE_rl4', title: '컨텍스트 엔지니어링: AI에게 자료를 많이 줄수록 좋을까', len: '3분 38초', slide: 5 },
       { id: 'T37tWZ64rho', title: '하네스: 같은 AI 모델인데 앱마다 결과가 다른 이유', len: '3분 45초', slide: 6 },
-      { id: '6RuxD3ckSvw', title: '대규모 언어 모델(LLM): 다음에 올 말을 고르는 것만으로 글이 되는 이유', len: '3분 51초', slide: 8 },
-      { id: 'DVVQl4LKrh4', title: '사전학습과 후학습: 인터넷 글을 읽은 AI가 비서처럼 답하게 되기까지', len: '3분 49초', slide: 9 },
-      { id: 'cICNEULY1tA', title: '추론 모델: 오래 생각하는 AI를 언제 써야 할까', len: '3분 37초', slide: 10 }
+      { id: 'xkdgol_eB1Y', title: '대규모 언어 모델(LLM): 다음에 올 말을 고르는 것만으로 글이 되는 이유', len: '3분 51초', slide: 8 },
+      { id: 'yFtZyOOU3UU', title: '사전학습과 후학습: 인터넷 글을 읽은 AI가 비서처럼 답하게 되기까지', len: '3분 49초', slide: 9 },
+      { id: 'eQdLg8WFKYw', title: '추론 모델: 오래 생각하는 AI를 언제 써야 할까', len: '3분 37초', slide: 10 }
     ],
     d1p2: [
-      { id: 'Ys61f1V0f5I', title: '들쭉날쭉한 능력: 어려운 문제는 맞히고 쉬운 문제는 틀리는 AI', len: '3분 50초', slide: 15 },
-      { id: 'sDhFGpTCiAM', title: '토큰: AI가 글자 수를 잘못 세는 이유', len: '3분 58초', slide: 16 },
-      { id: 'hz64Rft6jq4', title: 'AI 아첨: 내 말이 맞다고 해 주는 AI를 믿어도 될까', len: '3분 49초', slide: 18 },
-      { id: 'wDWcB2Dy3ow', title: 'AI 편향: 이름만 바꿨는데 평가가 달라진다면', len: '4분 12초', slide: 21 },
-      { id: '7eA4detJDTw', title: 'AI 벤치마크: 1위 모델이 내 과제에서도 1위일까', len: '3분 34초', slide: 22 }
+      { id: '2gWtL0b97aM', title: '들쭉날쭉한 능력: 어려운 문제는 맞히고 쉬운 문제는 틀리는 AI', len: '3분 50초', slide: 15 },
+      { id: '9_wjpGU7k0s', title: '토큰: AI가 글자 수를 잘못 세는 이유', len: '3분 58초', slide: 16 },
+      { id: '8CaY8V8ZwyU', title: 'AI 아첨: 내 말이 맞다고 해 주는 AI를 믿어도 될까', len: '3분 49초', slide: 18 },
+      { id: 'rSH-0Mo4y10', title: 'AI 편향: 이름만 바꿨는데 평가가 달라진다면', len: '4분 12초', slide: 21 },
+      { id: '7FIuFT0CNqQ', title: 'AI 벤치마크: 1위 모델이 내 과제에서도 1위일까', len: '3분 34초', slide: 22 }
     ],
     d1p3: [
       { id: 'X_hV_Ba-6j4', title: '디퓨전 모델: 잡음을 걷어 내면 그림이 나오는 이유', len: '5분 12초', slide: 26 },
       { id: 'Y-0X_nYaZWc', title: '잠재 공간과 VAE: 큰 그림을 작게 줄여 놓고 그리는 AI', len: '4분 42초', slide: 28 },
       { id: '4xtvslE4Zho', title: '디퓨전 트랜스포머(DiT): 그림과 영상을 조각내어 만드는 방법', len: '5분 7초', slide: 29 },
       { id: 'gIahP2SFnWA', title: '신경 오디오 코덱: 목소리를 토큰으로 바꾸는 방법', len: '5분 44초', slide: 30 },
-      { id: 'q0vyEDLLn7U', title: 'AI 기본법: AI로 만든 과제와 영상에 표시를 해야 할까', len: '3분 56초', slide: 32 },
+      { id: 'bWjh5STaNs8', title: 'AI 기본법: AI로 만든 과제와 영상에 표시를 해야 할까', len: '3분 56초', slide: 32 },
       { id: 'durb1-lzCi4', title: '인격권: 내 얼굴과 목소리를 AI가 따라 해도 될까', len: '4분 47초' },
       { id: 'w4K3z3dyDmM', title: '플로 매칭: 잡음에서 그림까지 가는 길을 배우는 방법', len: '5분 27초' }
     ],
@@ -666,7 +666,7 @@ export const videos = {
     ],
     d2p1: [
       { id: 'FLlF5tawqhI', title: 'RAG와 에이전틱 검색: 한 번 찾는 AI와 찾을 때까지 다시 찾는 AI', len: '3분 56초', slide: 5 },
-      { id: 'CAuugIhtOJo', title: '임베딩: 뜻이 비슷한 말을 숫자로 찾는 방법', len: '3분 35초', slide: 6 },
+      { id: 'igo14CrB-cE', title: '임베딩: 뜻이 비슷한 말을 숫자로 찾는 방법', len: '3분 35초', slide: 6 },
       { id: 'nPgkUSb0o-Q', title: 'API: 채팅창 없이 AI를 부르는 방법', len: '3분 55초', slide: 8 }
     ],
     d2p2: [
@@ -690,8 +690,8 @@ export const videos = {
       { id: 'Wlio1uVZklM', title: '샌드박스: AI 에이전트가 실수해도 원본이 남는 구조', len: '3분 37초' }
     ],
     d2p6: [
-      { id: 'KLiWClEU3wY', title: '인지적 외주화: AI로 공부하면 실력이 늘까, 줄까', len: '3분 32초', slide: 49 },
-      { id: '3kAyJ2FgbdA', title: 'AI 탐지기와 출처 증명: AI가 만든 것을 어떻게 알아볼까', len: '4분 4초', slide: 51 },
+      { id: 'qtQ24VRHwfY', title: '인지적 외주화: AI로 공부하면 실력이 늘까, 줄까', len: '3분 32초', slide: 49 },
+      { id: 'ULRHHYjwT2s', title: 'AI 탐지기와 출처 증명: AI가 만든 것을 어떻게 알아볼까', len: '4분 4초', slide: 51 },
       { id: 'EcymfOKb48Y', title: '투명성: AI를 썼다고 밝히면 손해일까', len: '3분 57초', slide: 52 },
       { id: 'rGk36iLK1hk', title: '과제별 AI 사용 3단계: 같은 학과, 정반대 규칙 정리하기', len: '3분 36초', slide: 53 },
       { id: 'VUaMr_zu614', title: '학문적 진실성: AI로 쓴 과제, 어디까지 내 과제일까', len: '3분 49초' }
