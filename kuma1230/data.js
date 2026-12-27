@@ -581,7 +581,7 @@ export const videos = {
   sessions: {
     d1p1: [
       { id: 'jHmOkqSlccM', title: 'AI 에이전트의 종류: 어디서 일하고 얼마나 혼자 할까', len: '3분 52초', slide: 7 },
-      { id: 'X_hV_Ba-6j4', title: '디퓨전 모델: 잡음을 걷어 내면 그림이 나오는 이유', len: '5분 12초', slide: 10 }
+      { id: 'X_hV_Ba-6j4', title: '디퓨전 모델: 잡음을 걷어 내면 그림이 나오는 이유', len: '5분 12초' }
     ],
     d1p2: [
       { id: 'x1U7xNE_rl4', title: '컨텍스트 엔지니어링: AI에게 자료를 많이 줄수록 좋을까', len: '3분 38초', slide: 15 },
