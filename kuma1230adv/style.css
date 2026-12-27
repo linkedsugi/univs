@@ -76,7 +76,7 @@ table.in td.c{text-align:center;vertical-align:middle;width:70px}
 table.in td.ro{background:#fafbfd;font-size:13.5px;padding:7px 9px}
 table.in textarea{border-color:transparent;background:transparent;min-height:34px}
 table.in textarea:focus{border-color:var(--navy);background:#fff}
-table.in select{border-color:transparent;background:transparent}
+table.in select{border-color:transparent;background:transparent;min-width:76px}
 tr.tr-f th{color:var(--f)}tr.tr-s th{color:var(--s)}
 .prompt{border:1px solid #b9c5dc;background:#f6f8fc}
 .prompt.tr-f{border-left:4px solid var(--f)}.prompt.tr-s{border-left:4px solid var(--s)}
@@ -111,6 +111,7 @@ tr.tr-f th{color:var(--f)}tr.tr-s th{color:var(--s)}
 .fcard{display:flex;flex-direction:column;gap:4px;border:1px solid var(--line);border-top:3px solid var(--navy);border-radius:0 0 10px 10px;padding:12px 14px;text-decoration:none;color:var(--ink);font-size:14px}
 .fcard:hover{background:#f6f8fc}.fcard b{font-size:15.5px;color:var(--navy)}.fmeta{font-size:12px;color:var(--gray);font-weight:600}
 .fcard.link{border-top-color:var(--gray)}
+.fcard.vid{border-top-color:#C0392B}.files h2 a{color:inherit}.vids{margin-top:18px}.vids .note{margin:-6px 0 12px}
 .progress{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin:10px 0 18px}
 .pg{position:relative;display:block;height:34px;border:1px solid var(--line);border-radius:8px;background:#fff;overflow:hidden;text-decoration:none;color:var(--navy);font-size:12.5px;font-weight:700}
 .pg span{position:relative;z-index:1;display:grid;place-items:center;height:100%}.pg i{position:absolute;inset:0 auto 0 0;background:var(--sky)}.pg.ok{border-color:var(--ok)}.pg.ok i{background:#d4ecdf}

@@ -28,12 +28,24 @@ for (const x of linked) {
 }
 // 교시 화면의 카드(연습 앱, 실습 자료)
 for (const f of d.sessions.flatMap(s => s.blocks.filter(b => b.k === 'refs').flatMap(b => b.items))) if (!/^https?:/.test(f.href) && !existsSync(join(SITE, f.href))) err(`파일 없음 ${f.href}`);
+// 참고 영상(선택): 주소 형식, 교시 이름, 슬라이드 쪽에 적힌 주소
+const videoList = Object.entries(d.videos?.sessions || {}).flatMap(([sid, l]) => l.map(v => ({ ...v, sid })));
+const slideText = {};
+for (const v of videoList) {
+  const s = d.sessions.find(x => x.id === v.sid);
+  if (!s || !/^[\w-]{11}$/.test(v.id) || !v.title || !v.len) { err(`참고 영상 값 확인 ${v.sid} ${v.id}`); continue; }
+  if (!v.slide) continue;
+  const t = slideText[s.day] ??= execFileSync('pdftotext', [join(SITE, `files/${slug}-slides-day${s.day}.pdf`), '-'], { maxBuffer: 1e8 }).toString().split('\f').map(p => p.replace(/[\u2010\u2011]/g, '-').replace(/\s/g, ''));
+  if (!t[v.slide - 1]?.includes(`youtu.be/${v.id}`)) err(`슬라이드 ${s.day}일차 ${v.slide}쪽에 참고 영상 주소가 없음 ${v.id}`);
+}
+if (videoList.length) ok(`참고 영상 ${videoList.length}개 확인`);
 ok(`자료 ${linked.length}개 확인`);
 
 // 2. 쓰지 않는 표현 (화면 문구와 새로 만든 PDF)
 const BAN = /손에 남|와닿|한눈|디딤돌|따라 하기|맡기|맡겨|맡깁|먼저 한 줄|들어온 현장|뼈대|묶기|혁신적|최고의|압도|—|하는 법[^률령]|쓰는 법[^률령]|마인드캔버스|MindCanvas/;
 const PRIVATE = /[\w.]+@(?!example\.com)[\w-]+\.[a-z]{2,}|강사 대본|진행 메모/i;
-const scan = (where, t) => t.split('\n').forEach(l => { if (BAN.test(l)) err(`표현 ${where}: ${l.trim().slice(0, 90)}`); if (PRIVATE.test(l)) err(`공개 금지 ${where}: ${l.trim().slice(0, 90)}`); });
+const videoTitles = [...videoList, ...(d.videos?.lists || [])].map(v => v.title); // 영상과 재생목록의 이름은 고유한 제목이므로 표현 점검에서 뺍니다
+const scan = (where, t) => videoTitles.reduce((a, x) => a.replaceAll(x, ''), t).split('\n').forEach(l => { if (BAN.test(l)) err(`표현 ${where}: ${l.trim().slice(0, 90)}`); if (PRIVATE.test(l)) err(`공개 금지 ${where}: ${l.trim().slice(0, 90)}`); });
 for (const f of readdirSync(join(SITE, 'files')).filter(f => f.endsWith('.pdf') && !/slides|workbook|all-docs|-raw-/.test(f))) scan(f, execFileSync('pdftotext', ['-layout', join(SITE, 'files', f), '-']).toString());
 
 // 3. 화면
@@ -50,7 +62,7 @@ const open = async () => {
   return pg;
 };
 const go = async (page, h) => { await page.evaluate(x => { location.hash = x; }, h); await new Promise(r => setTimeout(r, 60)); };
-const routes = ['home', ...d.sessions.map(s => s.id), 'all', 'files', 'docs', 'tools', ...d.notes.map(n => n.id), ...(d.gemini ? ['gemini'] : [])];
+const routes = ['home', ...d.sessions.map(s => s.id), 'all', 'files', 'docs', 'tools', ...(d.videos ? ['refs'] : []), ...d.notes.map(n => n.id), ...(d.gemini ? ['gemini'] : [])];
 if (shotDir) mkdirSync(shotDir, { recursive: true });
 await Promise.all([[1440, 900, 'pc'], [390, 844, 'mobile']].map(async ([w, h, name]) => {
   const page = await open();
@@ -68,7 +80,7 @@ await Promise.all([[1440, 900, 'pc'], [390, 844, 'mobile']].map(async ([w, h, na
       if (x.broken.length) err(`그림 ${r}: ${x.broken}`);
       if (x.copy) err(`복사 단추 대상 없음 ${r}`);
       if (name === 'pc') scan(`화면 ${r}`, x.t);
-      if (shotDir && tr !== 's' && (name === 'pc' || ['home', 'd1p4', 'notes1'].includes(r))) await page.screenshot({ path: join(shotDir, `${name}-${r}.png`), fullPage: false });
+      if (shotDir && tr !== 's' && (name === 'pc' || ['home', 'd1p4', 'notes1', 'refs'].includes(r))) await page.screenshot({ path: join(shotDir, `${name}-${r}.png`), fullPage: false });
     }
   }
 }));

@@ -22,6 +22,8 @@
 - `assets/`(로고, slides/ 노트용 슬라이드 그림), `files/`(슬라이드·워크북 원본, 만든 PDF)
 - app.js, notes-render.js, style.css, index.html은 `sync.mjs`가 복사하므로 직접 고치지 않습니다.
 
+참고 영상(선택): `data.js`에 `videos`(교시별 `sessions`, 재생목록 `lists`)를 적으면 `#refs` 「참고 영상 모음」 화면과 교시 화면 끝의 「참고 영상」이 생깁니다. `slide`를 적은 영상은 그 슬라이드 하단에도 주소를 넣고, 교시마다 마지막 슬라이드 하단에 `#refs` 주소를 안내합니다. `check.mjs`가 슬라이드 PDF와 맞는지 확인합니다. 교육 자료마다 넣습니다(2026. 12. 27. 규칙). 링크는 마인드캔버스 채널의 개념 영상만 쓰고, 학교 납품 영상은 쓰지 않습니다.
+
 `course`의 선택 값: `outputsLabel`(결과물 개수), `accountNote`(계정 안내), `composeNote`(자동 정리 안내), `submitNote`(제출 안내). 과정의 범위를 표로 보여 주려면 `intro`를 내보냅니다.
 같은 날짜의 다른 과정은 슬러그 뒤에 영문을 붙입니다(예: `kuma1230adv`).
 

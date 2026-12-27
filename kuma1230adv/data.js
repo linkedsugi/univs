@@ -619,3 +619,97 @@ export const guide = {
     ['과제 안내 문답 앱', '과제 안내문을 근거로 제출 형식과 기한을 답함', '경량']
   ]
 };
+
+// 참고 영상(YouTube). 화면 #refs 와 교시 화면 끝에 나옵니다. slide 는 그 영상을 하단에 안내한 슬라이드 쪽(없으면 더 볼 영상).
+export const videos = {
+  title: '참고 영상 모음',
+  lead: '교시마다 다루는 개념을 3~6분 영상으로 다시 볼 수 있습니다. 영상을 누르면 새 탭에서 열립니다.',
+  note: '슬라이드 쪽 번호가 적힌 영상은 그 슬라이드 하단에도 같은 주소가 있습니다. 더 볼 영상은 교육이 끝난 뒤에 봅니다.',
+  sessions: {
+    d1p1: [
+      { id: 'x1U7xNE_rl4', title: '컨텍스트 엔지니어링: AI에게 자료를 많이 줄수록 좋을까', len: '3분 38초', slide: 5 },
+      { id: 'T37tWZ64rho', title: '하네스: 같은 AI 모델인데 앱마다 결과가 다른 이유', len: '3분 45초', slide: 6 },
+      { id: '6RuxD3ckSvw', title: '대규모 언어 모델(LLM): 다음에 올 말을 고르는 것만으로 글이 되는 이유', len: '3분 51초', slide: 8 },
+      { id: 'DVVQl4LKrh4', title: '사전학습과 후학습: 인터넷 글을 읽은 AI가 비서처럼 답하게 되기까지', len: '3분 49초', slide: 9 },
+      { id: 'cICNEULY1tA', title: '추론 모델: 오래 생각하는 AI를 언제 써야 할까', len: '3분 37초', slide: 10 }
+    ],
+    d1p2: [
+      { id: 'Ys61f1V0f5I', title: '들쭉날쭉한 능력: 어려운 문제는 맞히고 쉬운 문제는 틀리는 AI', len: '3분 50초', slide: 15 },
+      { id: 'sDhFGpTCiAM', title: '토큰: AI가 글자 수를 잘못 세는 이유', len: '3분 58초', slide: 16 },
+      { id: 'hz64Rft6jq4', title: 'AI 아첨: 내 말이 맞다고 해 주는 AI를 믿어도 될까', len: '3분 49초', slide: 18 },
+      { id: 'wDWcB2Dy3ow', title: 'AI 편향: 이름만 바꿨는데 평가가 달라진다면', len: '4분 12초', slide: 21 },
+      { id: '7eA4detJDTw', title: 'AI 벤치마크: 1위 모델이 내 과제에서도 1위일까', len: '3분 34초', slide: 22 }
+    ],
+    d1p3: [
+      { id: 'X_hV_Ba-6j4', title: '디퓨전 모델: 잡음을 걷어 내면 그림이 나오는 이유', len: '5분 12초', slide: 26 },
+      { id: 'Y-0X_nYaZWc', title: '잠재 공간과 VAE: 큰 그림을 작게 줄여 놓고 그리는 AI', len: '4분 42초', slide: 28 },
+      { id: '4xtvslE4Zho', title: '디퓨전 트랜스포머(DiT): 그림과 영상을 조각내어 만드는 방법', len: '5분 7초', slide: 29 },
+      { id: 'gIahP2SFnWA', title: '신경 오디오 코덱: 목소리를 토큰으로 바꾸는 방법', len: '5분 44초', slide: 30 },
+      { id: 'q0vyEDLLn7U', title: 'AI 기본법: AI로 만든 과제와 영상에 표시를 해야 할까', len: '3분 56초', slide: 32 },
+      { id: 'durb1-lzCi4', title: '인격권: 내 얼굴과 목소리를 AI가 따라 해도 될까', len: '4분 47초' },
+      { id: 'w4K3z3dyDmM', title: '플로 매칭: 잡음에서 그림까지 가는 길을 배우는 방법', len: '5분 27초' }
+    ],
+    d1p4: [
+      { id: 'vAnxY2BpN7E', title: '오픈소스 라이선스: MIT라고 적힌 코드, 그냥 써도 될까', len: '3분 38초' }
+    ],
+    d1p5: [
+      { id: 'dj8hg-CMhtc', title: '패스키: 인증번호까지 입력했는데 계정을 빼앗기는 이유', len: '3분 22초' }
+    ],
+    d1p6: [
+      { id: 'R4pCvBI3kN4', title: '인가: 로그인한 사람에게 남의 정보까지 보인 이유', len: '3분 26초', slide: 55 }
+    ],
+    d1p7: [
+      { id: 'IysI-iUseag', title: 'API 키: 발급부터 보관까지, 유출되면 요금은 내가 냅니다', len: '4분 21초', slide: 64 },
+      { id: 'wielMk1hIZ4', title: '암호화와 키 관리: 암호화한 정보가 그대로 읽힌 이유', len: '3분 51초' },
+      { id: 'Q6KjPZ561ZU', title: '위협 모델링: 보안 프로그램부터 설치하면 안전할까', len: '3분 37초' },
+      { id: 'LOR1owdJIaM', title: '취약점과 보안 패치: 업데이트를 내일로 미루면 생기는 일', len: '3분 24초' }
+    ],
+    d2p1: [
+      { id: 'FLlF5tawqhI', title: 'RAG와 에이전틱 검색: 한 번 찾는 AI와 찾을 때까지 다시 찾는 AI', len: '3분 56초', slide: 5 },
+      { id: 'CAuugIhtOJo', title: '임베딩: 뜻이 비슷한 말을 숫자로 찾는 방법', len: '3분 35초', slide: 6 },
+      { id: 'nPgkUSb0o-Q', title: 'API: 채팅창 없이 AI를 부르는 방법', len: '3분 55초', slide: 8 }
+    ],
+    d2p2: [
+      { id: 'sSxcMqrEL7o', title: '책임성: AI가 잘못 안내하면 누가 책임질까', len: '4분 17초', slide: 16 },
+      { id: 'OVhd3DwjwRM', title: 'AI 모델 고르기: 40배 비싼 모델은 40배 나을까', len: '3분 44초', slide: 18 },
+      { id: 'tvhJmRGnKPU', title: 'API 요금: 1달러로 글·소리·그림·영상을 얼마나 만들 수 있을까', len: '4분 19초' }
+    ],
+    d2p3: [
+      { id: 'G7PYYCgOL0A', title: '도구 호출과 MCP: 말만 하던 AI가 일정표를 여는 방법', len: '3분 41초', slide: 24 },
+      { id: 'HdYVIVaopbQ', title: '커넥터·스킬·MCP: AI 에이전트는 어떤 도구부터 꺼내 쓸까', len: '4분 45초' }
+    ],
+    d2p4: [
+      { id: '_DcuaTT9tCA', title: 'AI 에이전트 위임 설계: 어떤 일을 어디까지 맡길까', len: '5분 11초', slide: 32 },
+      { id: 'P6c_nIQ7hUk', title: '루프 엔지니어링: AI가 맞을 때까지 스스로 고치게 하는 방법', len: '3분 33초', slide: 33 }
+    ],
+    d2p5: [
+      { id: 'QGX8JfEBIm0', title: '프롬프트 인젝션: 메일 한 통이 내 AI 에이전트를 조종한다면', len: '4분 26초', slide: 40 },
+      { id: 'zPsD0FtGpMU', title: 'AI 에이전트 권한과 승인: ‘허용’을 누르기 전에 볼 세 가지', len: '4분 57초', slide: 42 },
+      { id: 'TVlIxzKs40g', title: '에이전트 평가(Evals): AI가 \'다 했습니다\'라고 하면 끝난 걸까', len: '3분 15초', slide: 44 },
+      { id: 'Fh0HShurTCU', title: 'AI 결과물의 권리: 요금을 냈다면 내 것일까', len: '3분 50초', slide: 45 },
+      { id: 'Wlio1uVZklM', title: '샌드박스: AI 에이전트가 실수해도 원본이 남는 구조', len: '3분 37초' }
+    ],
+    d2p6: [
+      { id: 'KLiWClEU3wY', title: '인지적 외주화: AI로 공부하면 실력이 늘까, 줄까', len: '3분 32초', slide: 49 },
+      { id: '3kAyJ2FgbdA', title: 'AI 탐지기와 출처 증명: AI가 만든 것을 어떻게 알아볼까', len: '4분 4초', slide: 51 },
+      { id: 'EcymfOKb48Y', title: '투명성: AI를 썼다고 밝히면 손해일까', len: '3분 57초', slide: 52 },
+      { id: 'rGk36iLK1hk', title: '과제별 AI 사용 3단계: 같은 학과, 정반대 규칙 정리하기', len: '3분 36초', slide: 53 },
+      { id: 'VUaMr_zu614', title: '학문적 진실성: AI로 쓴 과제, 어디까지 내 과제일까', len: '3분 49초' }
+    ],
+    d2p7: [
+      { id: 'ti--aPXtWkg', title: '침해사고 대응: 유출을 알게 된 뒤 72시간', len: '3분 46초', slide: 60 },
+      { id: '1HxeVcUYs7w', title: 'AI 영향평가: 쓰기 전에 누가 피해를 볼지 알 수 있을까', len: '4분 40초' }
+    ]
+  },
+  lists: [
+    { id: 'PLXr56chC7S8I', title: 'AI가 답을 만드는 원리 (기본 1)', desc: '다음 말 예측, 토큰, 학습, 환각' },
+    { id: 'PLQ7xQAZB_tJo', title: 'AI에게 일을 맡기는 원리 (기본 2)', desc: '프롬프트, 컨텍스트, 도구, 에이전트' },
+    { id: 'PLVgvzMj-N6LA', title: 'AI의 답을 검증하는 방법 (기본 3)', desc: '답 확인, 편향, 아첨, 탐지기' },
+    { id: 'PLa69J5SywT2Y', title: '모델 활용하기', desc: '모델 고르기, 추론 모델, API와 요금' },
+    { id: 'PLZb2exOUOQKk', title: '이미지·영상·소리를 만드는 이론 (심화 3)', desc: '디퓨전, 잠재 공간, 오디오 코덱' },
+    { id: 'PLYKYkwqNemqY', title: 'AI 에이전트 활용하기', desc: '종류 고르기, 위임 설계, 권한과 승인' },
+    { id: 'PLDHqFLzIAscQ', title: 'AI 시대의 보안: 내 계정부터 사고 대응까지', desc: '패스키, 접근 권한, 백업, 사고 대응' },
+    { id: 'PLZOULWGRN0oA', title: 'AI 윤리: 내가 쓸 때부터 사회까지', desc: '학문적 진실성, 투명성, 프라이버시, 책임' },
+    { id: 'PLGL8KfKJquxY', title: '저작권 심화: 라이선스부터 AI 결과물까지', desc: '이용 허락 조건, 오픈소스, AI 결과물의 권리' }
+  ]
+};
