@@ -692,7 +692,7 @@ export const videos = {
       { id: 'qtQ24VRHwfY', title: '인지적 외주화: AI로 공부하면 실력이 늘까, 줄까', len: '3분 32초', slide: 49 },
       { id: 'ULRHHYjwT2s', title: 'AI 탐지기와 출처 증명: AI가 만든 것을 어떻게 알아볼까', len: '4분 4초', slide: 51 },
       { id: 'EcymfOKb48Y', title: '투명성: AI를 썼다고 밝히면 손해일까', len: '3분 57초', slide: 52 },
-      { id: 'rGk36iLK1hk', title: '과제별 AI 사용 3단계: 같은 학과, 정반대 규칙 정리하기', len: '3분 36초', slide: 53 },
+      { id: 'u9csDHWe4Fs', title: '과제별 AI 사용 3단계: 같은 학과, 정반대 규칙 정리하기', len: '3분 36초', slide: 53 },
       { id: 'VUaMr_zu614', title: '학문적 진실성: AI로 쓴 과제, 어디까지 내 과제일까', len: '3분 49초' }
     ],
     d2p7: [

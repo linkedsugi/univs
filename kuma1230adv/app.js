@@ -1,10 +1,10 @@
 // 대학 교육 웹 워크북 공용 엔진
 // 학교마다 다른 값은 data.js · notes.js · gemini.js 에만 씁니다. 이 파일은 tools/workbook-site/engine/ 에서 고치고 sync.mjs 로 각 사이트에 복사합니다.
-import { APP_ID, VERSION, STORAGE_KEY, course, outputs, rules, sessions, submitRows, chain, glossary, tools, toolNotes, files, bundle, links } from './data.js?v=20261227n';
-import * as data from './data.js?v=20261227n';                // 없어도 되는 값(intro)은 여기서 읽습니다
-import { notes } from './notes.js?v=20261227n';
-import { gemini } from './gemini.js?v=20261227n';
-import { noteHTML } from './notes-render.js?v=20261227n';
+import { APP_ID, VERSION, STORAGE_KEY, course, outputs, rules, sessions, submitRows, chain, glossary, tools, toolNotes, files, bundle, links } from './data.js?v=20261228a';
+import * as data from './data.js?v=20261228a';                // 없어도 되는 값(intro)은 여기서 읽습니다
+import { notes } from './notes.js?v=20261228a';
+import { gemini } from './gemini.js?v=20261228a';
+import { noteHTML } from './notes-render.js?v=20261228a';
 
 const $ = s => document.querySelector(s);
 const $$ = s => [...document.querySelectorAll(s)];

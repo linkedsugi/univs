@@ -2602,11 +2602,11 @@ export const videos = {
     d2p2: [
       { id: 'T37tWZ64rho', title: '하네스: 같은 AI 모델인데 앱마다 결과가 다른 이유', len: '3분 45초', slide: 17 },
       { id: 'MSIa8JMyKgI', title: 'AI 에이전트: 스스로 판단하고, 실행하고, 확인하는 AI', len: '3분 39초', slide: 21 },
-      { id: 'K3fVuyvDCCI', title: 'AI 에이전트의 위험성: 일하는 AI는 실수도 실행한다', len: '4분 31초', slide: 22 },
-      { id: 's8wUN7Kqr8k', title: 'AI 에이전트의 종류: 어디서 일하고 얼마나 혼자 할까', len: '3분 52초', slide: 23 }
+      { id: 'JPVJlNuosaQ', title: 'AI 에이전트의 위험성: 일하는 AI는 실수도 실행한다', len: '4분 31초', slide: 22 },
+      { id: 'jHmOkqSlccM', title: 'AI 에이전트의 종류: 어디서 일하고 얼마나 혼자 할까', len: '3분 52초', slide: 23 }
     ],
     d2p3: [
-      { id: 'mWfXqiEtmgo', title: 'AI 답 확인: AI가 알려 준 논문이 없다고요?', len: '3분 52초', slide: 32 }
+      { id: 'XXwOS-JrEBo', title: 'AI 답 확인: AI가 알려 준 논문이 없다고요?', len: '3분 52초', slide: 32 }
     ],
     d2p4: [
       { id: 'rSH-0Mo4y10', title: 'AI 편향: 이름만 바꿨는데 평가가 달라진다면', len: '4분 12초', slide: 42 },
@@ -2619,7 +2619,7 @@ export const videos = {
       { id: 'LaosJFO4N1o', title: '공급망 공격: 믿고 설치한 AI 스킬이 악성코드였다면', len: '3분 42초' }
     ],
     d2p6: [
-      { id: 'rGk36iLK1hk', title: '과제별 AI 사용 3단계: 같은 학과, 정반대 규칙 정리하기', len: '3분 36초', slide: 66 },
+      { id: 'u9csDHWe4Fs', title: '과제별 AI 사용 3단계: 같은 학과, 정반대 규칙 정리하기', len: '3분 36초', slide: 66 },
       { id: 'kpCJdD9oje4', title: '섀도 AI: 회사가 모르는 AI에 회사 자료가 들어간다면', len: '3분 34초', slide: 68 },
       { id: 'EcymfOKb48Y', title: '투명성: AI를 썼다고 밝히면 손해일까', len: '3분 57초', slide: 69 },
       { id: 'ULRHHYjwT2s', title: 'AI 탐지기와 출처 증명: AI가 만든 것을 어떻게 알아볼까', len: '4분 4초', slide: 70 },
