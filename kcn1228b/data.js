@@ -47,8 +47,8 @@ export const course = {
   "href": "https://univs.mindcanvas.co.kr/ref/",
   "title": "참고자료 모음(안내서)"
  },
- "org": "(주)COCC",
- "contact": "교육 운영 (주)COCC · 강사 김준호",
+ "org": "마인드캔버스",
+ "contact": "강사 김준호",
  "basis": "도구 조건은 2026. 12. 25.에 확인했습니다. 화면과 조건은 바뀔 수 있으니 수업 당일 강사 안내를 따릅니다."
 };
 

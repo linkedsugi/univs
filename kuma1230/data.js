@@ -1,5 +1,5 @@
 // 한국영상대학교 교원심화 AI 교육 1차(2일) 워크북 데이터
-// 원본: 참가자 워크북과 1·2일차 교육 슬라이드 COCC판(자료 기준일 2026. 12. 14.)
+// 원본: 참가자 워크북과 1·2일차 교육 슬라이드(자료 기준일 2026. 12. 14.)
 export const APP_ID = 'kuma1230-workbook';
 export const VERSION = 1;
 export const STORAGE_KEY = 'cocc:kuma1230:v1';
@@ -24,8 +24,8 @@ export const course = {
   zeroStage: '작품 평가·성적 입력·학생 발송·작품 공개',
   w4: { doc: '4W 문제 캔버스', labels: ['누가', '무엇이', '어디서', '왜', '문제 진술문'], feedback: '동료 교수에게 받은 의견' },
   ref: { href: 'https://univs.mindcanvas.co.kr/ref/', title: '참고자료 모음(영상·안내서)' },
-  org: '(주)COCC',
-  contact: '교육 운영 (주)COCC · 강사 김준호',
+  org: '마인드캔버스',
+  contact: '강사 김준호',
   basis: '교재 자료 기준일은 2026. 12. 14.이고, 도구 조건은 2026. 12. 25.에 다시 확인했습니다. 도구 화면과 조건은 바뀔 수 있으니 수업 당일 강사 안내를 따릅니다.'
 };
 

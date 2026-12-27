@@ -23,7 +23,7 @@ const extra = existsSync(join(SITE, 'docs.js')) ? (await load('docs.js')).extraD
 const b64 = (p, type) => `data:${type};base64,${readFileSync(p).toString('base64')}`;
 const font = n => b64(join(MODS, `pretendard/dist/web/static/woff2/Pretendard-${n}.woff2`), 'font/woff2');
 const img = p => b64(join(SITE, p), p.endsWith('.png') ? 'image/png' : 'image/jpeg');
-const css = G.css(font), logo = img('assets/cocc-logo.png');
+const css = G.css(font), logo = b64(join(dirname(fileURLToPath(import.meta.url)), 'engine/assets/mindcanvas-logo.svg'), 'image/svg+xml');
 const when = c.dates.split(' · ')[0];
 
 // 공통 참고자료. data.js 에 baseDocs(이름 목록)가 있으면 적은 것만 만듭니다.
@@ -43,13 +43,13 @@ const docs = [
   ...extra.map(x => [x.name, x.title, x.sub, () => G.notePrint({ id: x.name, ...x }, slide)])
 ].map(([n, ...r]) => [n.startsWith('files/') ? n : `files/${slug}-${n}.pdf`, ...r]);
 
-const foot = `<div style="font-family:Pretendard,sans-serif;font-size:7.5pt;color:#6b7280;width:100%;padding:0 14mm;display:flex;justify-content:space-between"><span>${c.school} ${c.title} · 교육 운영 (주)COCC</span><span><span class="pageNumber"></span> / <span class="totalPages"></span></span></div>`;
+const foot = `<div style="font-family:Pretendard,sans-serif;font-size:7.5pt;color:#6b7280;width:100%;padding:0 14mm;display:flex;justify-content:space-between"><span>${c.school} ${c.title} · © ${String(c.month).match(/\d{4}/)[0]} MindCanvas. All rights reserved.</span><span><span class="pageNumber"></span> / <span class="totalPages"></span></span></div>`;
 const only = process.argv[3];
 const browser = await puppeteer.launch({ executablePath: process.env.CHROME || '/usr/bin/google-chrome', args: ['--no-sandbox'] });
 for (const [href, title, sub, body] of docs) {
   if (only && !href.includes(only)) continue;
   const p = await browser.newPage();
-  await p.setContent(`<!doctype html><html lang="ko"><head><meta charset="utf-8"><title>${G.esc(title)} · ${c.school}</title><style>${css}</style></head><body><div class="cover"><img src="${logo}"><div class="ey">${c.school} ${c.title} · ${when}</div><h1>${G.esc(title)}</h1><p>${G.esc(sub)}</p></div>${body()}</body></html>`, { waitUntil: 'load' });
+  await p.setContent(`<!doctype html><html lang="ko"><head><meta charset="utf-8"><title>${G.esc(title)} · ${c.school}</title><style>${css}</style></head><body><div class="cover"><div class="ey">${c.school} ${c.title} · ${when}</div><h1>${G.esc(title)}</h1><p>${G.esc(sub)}</p></div>${body()}<p class="made"><img src="${logo}" alt="MindCanvas"></p></body></html>`, { waitUntil: 'load' });
   await p.evaluate(() => document.fonts.ready.then(() => 1));
   await p.pdf({ path: join(SITE, href), format: 'A4', printBackground: true, displayHeaderFooter: true, headerTemplate: '<span></span>', footerTemplate: foot, margin: { top: '14mm', bottom: '16mm', left: '14mm', right: '14mm' } });
   await p.close();

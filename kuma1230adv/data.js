@@ -26,8 +26,8 @@ export const course = {
   submitNote: '완성하지 못한 결과물은 ⑧ 학기 실행 계획에 날짜와 함께 적습니다. 제출 방법은 수업 중 강사 안내를 따릅니다.',
   composeNote: '칸을 채우면 아래에 내용을 정리한 글이 만들어집니다. 복사해서 AI에 붙여 넣거나 제출 자료에 씁니다.',
   ref: { href: 'https://univs.mindcanvas.co.kr/ref/', title: '참고자료 모음(영상·안내서)' },
-  org: '(주)COCC',
-  contact: '교육 운영 (주)COCC · 강사 김준호',
+  org: '마인드캔버스',
+  contact: '강사 김준호',
   basis: '도구 조건과 요금은 2026. 12. 25.에 확인했습니다. 화면과 조건은 바뀔 수 있으니 수업 당일 강사 안내를 따릅니다.'
 };
 

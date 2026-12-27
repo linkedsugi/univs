@@ -1,10 +1,10 @@
 // 대학 교육 웹 워크북 공용 엔진
 // 학교마다 다른 값은 data.js · notes.js · gemini.js 에만 씁니다. 이 파일은 tools/workbook-site/engine/ 에서 고치고 sync.mjs 로 각 사이트에 복사합니다.
-import { APP_ID, VERSION, STORAGE_KEY, course, outputs, rules, sessions, submitRows, chain, glossary, tools, toolNotes, files, bundle, links } from './data.js?v=20261227d';
-import * as data from './data.js?v=20261227d';                // 없어도 되는 값(intro)은 여기서 읽습니다
-import { notes } from './notes.js?v=20261227d';
-import { gemini } from './gemini.js?v=20261227d';
-import { noteHTML } from './notes-render.js?v=20261227d';
+import { APP_ID, VERSION, STORAGE_KEY, course, outputs, rules, sessions, submitRows, chain, glossary, tools, toolNotes, files, bundle, links } from './data.js?v=20261227m';
+import * as data from './data.js?v=20261227m';                // 없어도 되는 값(intro)은 여기서 읽습니다
+import { notes } from './notes.js?v=20261227m';
+import { gemini } from './gemini.js?v=20261227m';
+import { noteHTML } from './notes-render.js?v=20261227m';
 
 const $ = s => document.querySelector(s);
 const $$ = s => [...document.querySelectorAll(s)];
@@ -291,7 +291,7 @@ function sidebar(route) {
     return `<a class="nav-link${route === s.id ? ' active' : ''}" href="#${s.id}"><span class="pn">${s.period}</span><span class="nt">${esc(s.title)}</span>${state.done[s.id] ? '<span class="ok" title="완료">✓</span>' : f.n ? `<span class="cnt">${f.n}</span>` : ''}</a>`;
   }).join('');
   $('#sidebar').innerHTML = `<button class="icon-btn mobile-only close" data-act="menu" aria-label="목차 닫기">×</button>
-    <a class="brand" href="#home"><img src="assets/cocc-logo.png" alt="COCC"><span>${esc(course.school)}<br><b>${esc(course.shortTitle)}</b></span></a>
+    <a class="brand" href="#home"><span>${esc(course.school)}<br><b>${esc(course.shortTitle)}</b></span></a>
     <a class="nav-dl${route === 'docs' ? ' active' : ''}" href="#docs">⇩ 주요 문서 보기·받기</a>
     <a class="nav-link home${route === 'home' ? ' active' : ''}" href="#home">시작하기 · 내 정보</a>
     ${course.days.map((d, i) => `<div class="nav-label">${i + 1}일차 · ${esc(d.label)} · ${esc(d.theme)}${d.date === todayKST ? ' <span class="today">오늘</span>' : ''}</div>${day(i + 1)}${notes.filter(n => n.day === i + 1).map(n => link(n.id, n.nav, 'N')).join('')}`).join('')}
@@ -358,7 +358,7 @@ function allPage() {
 }
 function printDoc() {
   const who = `${esc(state.info.org)} ${esc(state.info.name)}${TRACKS && state.info.track ? ' · ' + trackName[state.info.track] : ''}`;
-  return `<div class="print-cover"><img src="assets/cocc-logo.png" alt="COCC" width="140"><h1>${esc(course.school)} ${esc(course.title)} · 나의 워크북</h1><p>${who}</p><p>${esc(course.dates)}</p></div>${sessions.map(s => sessionPage(s, true)).join('')}`;
+  return `<div class="print-cover"><h1>${esc(course.school)} ${esc(course.title)} · 나의 워크북</h1><p>${who}</p><p>${esc(course.dates)}</p></div>${sessions.map(s => sessionPage(s, true)).join('')}`;
 }
 
 const fcard = f => `<a class="fcard" href="${f.href}" target="_blank" rel="noopener"><span class="fmeta">${esc(f.meta)}</span><b>${esc(f.title)}</b><span>${esc(f.desc)}</span></a>`;

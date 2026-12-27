@@ -1,4 +1,4 @@
-// 군산간호대학교 1·2일차 수업 노트. 원본: 교육 슬라이드 COCC판(2026. 12. 16.)과 참가자 워크북
+// 군산간호대학교 1·2일차 수업 노트. 원본: 교육 슬라이드(2026. 12. 16.)과 참가자 워크북
 // 블록 형식은 notes-render.js 맨 위 설명을 봅니다. 수업 뒤 보완할 때도 이 파일만 고칩니다.
 const Q = {
   rgc: '당신은 군산간호대학교 기본간호학 담당 교수입니다. 정상 범위만 배운 1학년이 풀 활력징후 이상 사례 문제 5개와 해설을 만들어 주세요. 표로 문제·정답·해설 열을 두고, 실제 환자 정보는 쓰지 마세요.'
@@ -6,7 +6,7 @@ const Q = {
 const sources = [
   { title: 'Gemini 앱 이용 한도와 요금제별 컨텍스트 창 · Google 도움말', href: 'https://support.google.com/gemini/answer/16275805' },
   { title: 'Gemini 출시 노트 · Google', href: 'https://gemini.google/release-notes/' },
-  { title: '참가자 워크북(자료 기준일 2026. 12. 13.)과 1·2일차 교육 슬라이드 · (주)COCC' }
+  { title: '참가자 워크북(자료 기준일 2026. 12. 13.)과 1·2일차 교육 슬라이드 · 마인드캔버스' }
 ];
 
 export const notes = [
@@ -409,7 +409,7 @@ export const notes = [
       { title: '간호사 국가시험 개편 계획 · 뉴시스(2026. 7. 13.)', href: 'https://mobile.newsis.com/view/NISX20260713_0003706954' },
       { title: '「교육부 정보보안 기본지침」(교육부예규 제82호) 제41조 · 국가법령정보센터' },
       { title: 'AI Studio 무료 게시 10개 조건 · Data Studios(2026. 12.)', href: 'https://www.datastudios.org/post/google-ai-studio-publish-10-apps-free-starter-tier-cloud-run' },
-      { title: '강사 수업 메모(2026. 12. 9.~23.) · (주)COCC' }
+      { title: '강사 수업 메모(2026. 12. 9.~23.) · 마인드캔버스' }
     ]
   }
 ];

@@ -15,7 +15,7 @@ const sources = [
   { title: 'AI 탐지기 시험 결과 · 플로리다대학교(2026. 5.)', href: 'https://news.ufl.edu/2026/05/traynor-ai-detector-study/' },
   { title: '교육부 「교육분야 인공지능 윤리원칙(2026)」 개정 시안 · 전자신문(2026. 12. 16.)', href: 'https://etnews.com/20261216000109' },
   { title: 'AI 기본법 시행과 표시 의무 · 뉴시스(2026. 1. 28.)', href: 'https://mobile.newsis.com/view/NISX20260128_0003493963' },
-  { title: '참가자 워크북과 1·2일차 교육 슬라이드 · (주)COCC' }
+  { title: '참가자 워크북과 1·2일차 교육 슬라이드 · 마인드캔버스' }
 ];
 const RUN = '화면의 AI 답은 2026. 12. 23.에 교육용 가상 규정과 가상 문의로 실행한 원문입니다.';
 
@@ -487,7 +487,7 @@ export const notes = [
       { title: 'Qwen4-35B-A3B 모델 페이지 · Hugging Face', href: 'https://huggingface.co/Qwen/Qwen4-35B-A3B' },
       { title: 'AI가 작성한 코드의 보안 시험 · Veracode(2026. 10. 29.)' },
       { title: '기업의 AI 활용 능력 평가 조사 · 사람인(2026. 12. 21. 보도)' },
-      { title: '강사 수업 메모(2026. 12. 9.~23.) · (주)COCC' }
+      { title: '강사 수업 메모(2026. 12. 9.~23.) · 마인드캔버스' }
     ]
   }
 ];

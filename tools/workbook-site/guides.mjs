@@ -200,9 +200,9 @@ export const notePrint = (n, imgSrc) => `<p class="lead">${esc(n.lead)}</p>${not
 
 export const css = font => `${[['Regular', 400], ['SemiBold', 600], ['Bold', 700]].map(([n, w]) => `@font-face{font-family:P;src:url(${font(n)});font-weight:${w}}`).join('')}
 body{font-family:P,sans-serif;color:#1d2433;font-size:10pt;line-height:1.6;margin:0;word-break:keep-all;overflow-wrap:break-word}
-.cover{background:#1B2C54;color:#fff;padding:20px 132px 20px 24px;border-radius:4px;margin-bottom:14px;position:relative}
+.cover{background:#1B2C54;color:#fff;padding:20px 24px;border-radius:4px;margin-bottom:14px;position:relative}
 .cover h1{margin:4px 0;font-size:19pt;line-height:1.3}.cover p{margin:0;color:#c9d2e4;font-size:9.5pt}.cover .ey{font-size:9pt;color:#b8c4dc;font-weight:600}
-.cover img{position:absolute;right:20px;top:18px;width:88px;background:#fff;border-radius:4px;padding:4px 6px}
+.made{margin-top:18px;text-align:right}.made img{width:110px}
 h2,.nt-sec>h3{color:#1B2C54;font-size:12.5pt;margin:16px 0 6px;padding-bottom:3px;border-bottom:1.5px solid #1B2C54;break-after:avoid}
 h3,h4{color:#1B2C54;font-size:10.5pt;margin:10px 0 4px;break-after:avoid}
 p{margin:4px 0 8px}.kn{break-after:avoid}.dim{font-weight:400;color:#6b7280;font-size:8.5pt}

@@ -1,11 +1,11 @@
-// 한국영상대학교 1·2일차 수업 노트. 원본: 교육 슬라이드 COCC판과 참가자 워크북(자료 기준일 2026. 12. 14.)
+// 한국영상대학교 1·2일차 수업 노트. 원본: 교육 슬라이드과 참가자 워크북(자료 기준일 2026. 12. 14.)
 // 블록 형식은 notes-render.js 맨 위 설명을 봅니다. 수업 뒤 보완할 때도 이 파일만 고칩니다.
 const sources = [
   { title: 'Gemini 앱 이용 한도와 요금제별 컨텍스트 창 · Google 도움말', href: 'https://support.google.com/gemini/answer/16275805' },
   { title: 'Gemini 출시 노트 · Google', href: 'https://gemini.google/release-notes/' },
   { title: 'Gemini 동영상 만들기 안내 · Google', href: 'https://gemini.google/kr/overview/video-generation/?hl=ko' },
   { title: '저작권 등록 때 AI 활용 밝히도록…정부, 제도 개선 추진 · ZDNet Korea(2026. 11. 12.)', href: 'https://zdnet.co.kr/view/?no=20261112160345' },
-  { title: '참가자 워크북(자료 기준일 2026. 12. 14.)과 1·2일차 교육 슬라이드 · (주)COCC' }
+  { title: '참가자 워크북(자료 기준일 2026. 12. 14.)과 1·2일차 교육 슬라이드 · 마인드캔버스' }
 ];
 
 export const notes = [
@@ -451,7 +451,7 @@ export const notes = [
       { title: 'Lyria 4와 Google Flow Music · Google 블로그', href: 'https://blog.google/innovation-and-ai/models-and-research/google-labs/introducing-lyria-4/' },
       { title: 'AI Studio 무료 게시 10개 조건 · Data Studios(2026. 12.)', href: 'https://www.datastudios.org/post/google-ai-studio-publish-10-apps-free-starter-tier-cloud-run' },
       { title: '「교육부 정보보안 기본지침」(교육부예규 제82호) 제41조 · 국가법령정보센터' },
-      { title: '강사 수업 메모(2026. 12. 9.~23.) · (주)COCC' }
+      { title: '강사 수업 메모(2026. 12. 9.~23.) · 마인드캔버스' }
     ]
   }
 ];

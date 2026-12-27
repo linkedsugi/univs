@@ -1,5 +1,5 @@
 // 군산간호대학교 교원·직원 AI TTT 기초교육 2일 워크북 데이터
-// 원본: 참가자 워크북(자료 기준일 2026. 12. 13.), 1·2일차 교육 슬라이드 COCC판(2026. 12. 16.)
+// 원본: 참가자 워크북(자료 기준일 2026. 12. 13.), 1·2일차 교육 슬라이드(2026. 12. 16.)
 export const APP_ID = 'kcn1228-workbook';
 export const VERSION = 1;
 export const STORAGE_KEY = 'cocc:kcn1228:v1';
@@ -24,8 +24,8 @@ export const course = {
   zeroStage: '성적·결재·발송',
   w4: { doc: '4W 기획서', labels: ['누가', '언제', '무엇이', '왜'], feedback: '짝에게 받은 의견' },
   ref: { href: 'https://univs.mindcanvas.co.kr/ref/', title: '참고자료 모음(영상·안내서)' },
-  org: '(주)COCC',
-  contact: '교육 운영 (주)COCC · 강사 김준호',
+  org: '마인드캔버스',
+  contact: '강사 김준호',
   basis: '교재 자료 기준일은 2026. 12. 13.이고, 도구 조건은 2026. 12. 25.에 다시 확인했습니다. 도구 화면과 조건은 바뀔 수 있으니 수업 당일 강사 안내를 따릅니다.'
 };
 

@@ -954,7 +954,7 @@ export const notes = [
    "href": "https://support.google.com/gemini/answer/17094296"
   },
   {
-   "title": "참가자 워크북과 1·2일차 교육 슬라이드 · (주)COCC"
+   "title": "참가자 워크북과 1·2일차 교육 슬라이드 · 마인드캔버스"
   }
  ],
  "pdf": { href: 'files/kcn1228b-notes-day2.pdf', title: '2일차 수업 노트', sub: '웹앱 확인과 공유, 조사 요청, 출처 확인, 스킬, AI 사용 규칙', meta: 'PDF 5쪽' }
@@ -1648,7 +1648,7 @@ export const notes = [
    "href": "https://www.datastudios.org/post/google-ai-studio-publish-10-apps-free-starter-tier-cloud-run"
   },
   {
-   "title": "강사 수업 메모(2026. 12. 9.~23.) · (주)COCC"
+   "title": "강사 수업 메모(2026. 12. 9.~23.) · 마인드캔버스"
   }
  ],
  "pdf": { href: 'files/kcn1228b-class-memo.pdf', title: '강사 수업 메모 정리', sub: '최근 교육에서 나온 질문과 답, 추천 순서, 짧은 지시문', meta: 'PDF 6쪽' }

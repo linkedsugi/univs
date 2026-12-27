@@ -42,14 +42,17 @@ if (videoList.length) ok(`참고 영상 ${videoList.length}개 확인`);
 ok(`자료 ${linked.length}개 확인`);
 
 // 2. 쓰지 않는 표현 (화면 문구와 새로 만든 PDF)
-const BAN = /손에 남|와닿|한눈|디딤돌|따라 하기|맡기|맡겨|맡깁|먼저 한 줄|들어온 현장|뼈대|묶기|혁신적|최고의|압도|—|하는 법[^률령]|쓰는 법[^률령]|마인드캔버스|MindCanvas/;
+const BAN = /손에 남|와닿|한눈|디딤돌|따라 하기|맡기|맡겨|맡깁|먼저 한 줄|들어온 현장|뼈대|묶기|혁신적|최고의|압도|—|하는 법[^률령]|쓰는 법[^률령]/;
 const PRIVATE = /[\w.]+@(?!example\.com)[\w-]+\.[a-z]{2,}|강사 대본|진행 메모/i;
 const videoTitles = [...videoList, ...(d.videos?.lists || [])].map(v => v.title); // 영상과 재생목록의 이름은 고유한 제목이므로 표현 점검에서 뺍니다
 const scan = (where, t) => videoTitles.reduce((a, x) => a.replaceAll(x, ''), t).split('\n').forEach(l => { if (BAN.test(l)) err(`표현 ${where}: ${l.trim().slice(0, 90)}`); if (PRIVATE.test(l)) err(`공개 금지 ${where}: ${l.trim().slice(0, 90)}`); });
+// 내려받는 PDF에 이전 브랜드가 남아 있으면 이름만 알립니다(그림으로 들어간 로고는 찾지 못함).
+const oldBrand = readdirSync(join(SITE, 'files')).filter(f => f.endsWith('.pdf') && !f.includes('all-docs') && /COCC/i.test(execFileSync('pdftotext', [join(SITE, 'files', f), '-']).toString()));
+if (oldBrand.length) console.log(`! COCC 글자가 남은 PDF ${oldBrand.length}개: ${oldBrand.join(', ')}`);
 for (const f of readdirSync(join(SITE, 'files')).filter(f => f.endsWith('.pdf') && !/slides|workbook|all-docs|-raw-/.test(f))) scan(f, execFileSync('pdftotext', ['-layout', join(SITE, 'files', f), '-']).toString());
 
 // 3. 화면
-const mime = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.png': 'image/png', '.jpg': 'image/jpeg', '.pdf': 'application/pdf' };
+const mime = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.png': 'image/png', '.svg': 'image/svg+xml', '.jpg': 'image/jpeg', '.pdf': 'application/pdf' };
 const srv = createServer((q, r) => { const p = join(ROOT, decodeURIComponent(q.url.split('?')[0]).replace(/\/$/, '/index.html')); if (!p.startsWith(ROOT) || !existsSync(p) || statSync(p).isDirectory()) { r.writeHead(404); return r.end(); } r.writeHead(200, { 'content-type': mime[extname(p)] || 'application/octet-stream' }); r.end(readFileSync(p)); }).listen(0);
 await new Promise(r => srv.once('listening', r));
 const base = `http://127.0.0.1:${srv.address().port}/${slug}/`;
@@ -80,6 +83,9 @@ await Promise.all([[1440, 900, 'pc'], [390, 844, 'mobile']].map(async ([w, h, na
       if (x.broken.length) err(`그림 ${r}: ${x.broken}`);
       if (x.copy) err(`복사 단추 대상 없음 ${r}`);
       if (name === 'pc') scan(`화면 ${r}`, x.t);
+      const brand = await page.evaluate(() => { const f = document.querySelector('.site-footer'), i = f?.querySelector('img'); return { old: /cocc(?!:)/i.test(document.documentElement.outerHTML), ok: !!i?.naturalWidth && /© \d{4} MindCanvas/.test(f.textContent), top: !!document.querySelector('#sidebar .brand img, .topbar img') }; });
+      if (brand.old) err(`화면 ${r}: COCC 표시가 남아 있음`);
+      if (!brand.ok || brand.top) err(`화면 ${r}: MindCanvas 로고와 저작권은 하단에만 표시`);
       if (shotDir && tr !== 's' && (name === 'pc' || ['home', 'd1p4', 'notes1', 'refs'].includes(r))) await page.screenshot({ path: join(shotDir, `${name}-${r}.png`), fullPage: false });
     }
   }
