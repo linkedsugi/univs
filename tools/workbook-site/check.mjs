@@ -65,7 +65,7 @@ const open = async () => {
   return pg;
 };
 const go = async (page, h) => { await page.evaluate(x => { location.hash = x; }, h); await new Promise(r => setTimeout(r, 60)); };
-const routes = ['home', ...d.sessions.map(s => s.id), 'all', 'files', 'docs', 'tools', ...(d.videos ? ['refs'] : []), ...d.notes.map(n => n.id), ...(d.gemini ? ['gemini'] : [])];
+const routes = ['home', ...d.sessions.map(s => s.id), 'all', 'files', 'docs', 'tools', ...(d.prep ? ['prep'] : []), ...(d.videos ? ['refs'] : []), ...d.notes.map(n => n.id), ...(d.gemini ? ['gemini'] : [])];
 if (shotDir) mkdirSync(shotDir, { recursive: true });
 await Promise.all([[1440, 900, 'pc'], [390, 844, 'mobile']].map(async ([w, h, name]) => {
   const page = await open();
@@ -86,7 +86,7 @@ await Promise.all([[1440, 900, 'pc'], [390, 844, 'mobile']].map(async ([w, h, na
       const brand = await page.evaluate(() => { const f = document.querySelector('.site-footer'), i = f?.querySelector('img'); return { old: /cocc(?!:)/i.test(document.documentElement.outerHTML), ok: !!i?.naturalWidth && /© \d{4} MindCanvas/.test(f.textContent), top: !!document.querySelector('#sidebar .brand img, .topbar img') }; });
       if (brand.old) err(`화면 ${r}: COCC 표시가 남아 있음`);
       if (!brand.ok || brand.top) err(`화면 ${r}: MindCanvas 로고와 저작권은 하단에만 표시`);
-      if (shotDir && tr !== 's' && (name === 'pc' || ['home', 'd1p4', 'notes1', 'refs'].includes(r))) await page.screenshot({ path: join(shotDir, `${name}-${r}.png`), fullPage: false });
+      if (shotDir && tr !== 's' && (name === 'pc' || ['home', 'prep', 'd1p4', 'notes1', 'refs'].includes(r))) await page.screenshot({ path: join(shotDir, `${name}-${r}.png`), fullPage: false });
     }
   }
 }));

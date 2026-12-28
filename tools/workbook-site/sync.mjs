@@ -9,7 +9,7 @@ if (!/^[a-z]+\d{4}[a-z]*$/.test(slug || '') || !/^\d{8}[a-z0-9]*$/.test(ver || '
 const site = resolve(here, '../..', slug);
 for (const f of ['data.js', 'notes.js', 'gemini.js']) if (!existsSync(join(site, f))) { console.error(`${slug}/${f} 가 없습니다.`); process.exit(1); }
 const { course } = await import(pathToFileURL(join(site, 'data.js')));
-const values = { ...course, year: (String(course.month).match(/\d{4}/) || [])[0] }; // 하단 저작권 표시의 연도
+const values = { desc: '교시별 실습 양식, 지시문 원문, 수업 노트, 결과물 기록과 수업 자료.', ogDesc: '교시별 실습 양식, 수업 노트, 수업 자료', ...course, year: (String(course.month).match(/\d{4}/) || [])[0] }; // 하단 저작권 표시의 연도
 if (course.slug !== slug) { console.error(`data.js 의 course.slug(${course.slug})가 폴더 이름과 다릅니다.`); process.exit(1); }
 for (const f of ['app.js', 'notes-render.js', 'style.css', 'index.html']) {
   const out = readFileSync(join(here, 'engine', f), 'utf8').replaceAll('__V__', ver)

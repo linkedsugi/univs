@@ -29,6 +29,8 @@
 브랜드(2026. 12. 27. 규칙): 모든 워크북 사이트는 MindCanvas 로고, 이름, 저작권 표시를 화면 하단에만 둡니다. 상단과 메뉴에는 학교명과 과정명만 적습니다. COCC 로고와 이름은 쓰지 않습니다. 노트용 슬라이드 그림에도 COCC 로고가 없어야 합니다.
 
 `course`의 선택 값: `outputsLabel`(결과물 개수), `accountNote`(계정 안내), `composeNote`(자동 정리 안내), `submitNote`(제출 안내). 과정의 범위를 표로 보여 주려면 `intro`를 내보냅니다.
+화면에 쓰는 말은 `course.labels`로 바꿉니다(선택: `prompt`, `swap`, `message`, `output`, `outputsTitle`, `outputsCol`, `outputsNote`). 적지 않으면 기존 말을 씁니다. 검색 설명은 `course.desc`, `course.ogDesc`로 바꿉니다.
+교육 전 사전준비 화면(선택): `data.js`에 `prep`(제목, 안내, 준비할 항목 표, 블록)을 적으면 `#prep` 화면과 메뉴, 시작 화면의 단추가 생깁니다. 완성 예: `kuma1230video`.
 같은 날짜의 다른 과정은 슬러그 뒤에 영문을 붙입니다(예: `kuma1230adv`).
 
 ## 순서

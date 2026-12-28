@@ -50,6 +50,9 @@ const trackName = TRACKS || {};
 const trackShort = t => (trackName[t] || '').replace(/ 트랙$/, '');
 const videos = data.videos || null;                   // 참고 영상(선택): data.js 의 videos
 const videosOf = id => videos?.sessions[id] || [];
+const prep = data.prep || null;                       // 교육 전 사전준비 화면(선택): data.js 의 prep
+// 화면에 쓰는 말(선택): course.labels 에 적은 것만 바뀝니다
+const L = { prompt: '지시문 원문', swap: '바꿀 곳', message: '핵심 메시지', output: '이번 결과물', outputsTitle: `이틀 동안 만드는 결과물 ${course.outputsLabel || '다섯 가지'}`, outputsCol: '결과물', outputsNote: '앞 교시의 결과물이 다음 교시의 재료가 됩니다. 결과물을 못 만들었으면 강사 예시 자료로 다음 단계를 진행합니다.', ...course.labels };
 const dayOf = d => course.days[d - 1];                // { label, full, theme }
 function visible(b) { if (!b.tr) return true; if (state.showAll || !state.info.track) return true; return b.tr === state.info.track; }
 
@@ -71,9 +74,9 @@ function blockHTML(b, sid, print = false) {
   switch (b.k) {
     case 'prompt': {
       const pid = `${sid}-${++promptNo}`;
-      return `<section class="prompt${b.tr ? ' tr-' + b.tr : ''}"><div class="prompt-head">${trTag(b)}<span class="badge">지시문 원문</span><span class="tool">${esc(b.tool)}</span></div>
+      return `<section class="prompt${b.tr ? ' tr-' + b.tr : ''}"><div class="prompt-head">${trTag(b)}<span class="badge">${esc(L.prompt)}</span><span class="tool">${esc(b.tool)}</span></div>
         <pre class="prompt-text" id="p-${esc(pid)}">${esc(b.text)}</pre>
-        <div class="prompt-foot"><span>바꿀 곳: <b>${esc(b.swap)}</b></span>${print ? '' : `<button class="btn small" data-copy-el="p-${esc(pid)}">원문 복사</button>`}</div></section>`;
+        <div class="prompt-foot"><span>${esc(L.swap)}: <b>${esc(b.swap)}</b></span>${print ? '' : `<button class="btn small" data-copy-el="p-${esc(pid)}">원문 복사</button>`}</div></section>`;
     }
     case 'form': {
       const items = b.items.map((it, i) => {
@@ -86,10 +89,10 @@ function blockHTML(b, sid, print = false) {
       return `<section class="card${b.tr ? ' tr-' + b.tr : ''}${b.compact ? ' compact' : ''}"><h3>${trTag(b)}${esc(b.title)}</h3><div class="rows">${items}${sels}</div>${checks ? `<div class="chks">${checks}</div>` : ''}${print ? '' : b.cards ? `<div data-dyn="rgc" data-arg="${esc(b.id)}"></div>` : NOSUM.has(b.id) ? '' : `<div data-dyn="frm" data-arg="${esc(b.id)}"></div>`}</section>`;
     }
     case 'table': {
-      const head = `<tr><th scope="col">${/^\d+$/.test(b.rows[0]) ? '번호' : /주$/.test(b.rows[0]) ? '주차' : '항목'}</th>${b.cols.map(c => `<th scope="col">${esc(c.h)}</th>`).join('')}</tr>`;
+      const head = `<tr><th scope="col">${b.head ? esc(b.head) : /^\d+$/.test(b.rows[0]) ? '번호' : /주$/.test(b.rows[0]) ? '주차' : '항목'}</th>${b.cols.map(c => `<th scope="col">${esc(c.h)}</th>`).join('')}</tr>`;
       const body = b.rows.map((r, ri) => `<tr><th scope="row">${bold(r)}</th>${b.cols.map((c, ci) => {
         const id = `${b.id}.${ri}.${ci}`;
-        if (c.t === 'ro') return `<td class="ro">${esc(b.ro[ri])}</td>`;
+        if (c.t === 'ro') return `<td class="ro">${esc((c.ro || b.ro)[ri])}</td>`;
         if (c.t === 'check') return `<td class="c">${print ? checkPrint(id) : input(id, `${plain(r)} ${c.h}`, { type: 'check' })}</td>`;
         if (c.t === 'sel') return `<td>${print ? `<div class="pv">${esc(val(id) || ' ')}</div>` : input(id, `${plain(r)} ${c.h}`, { type: 'sel', o: c.o })}</td>`;
         return `<td>${input(id, `${plain(r)} ${c.h}`, { type: c.t === 'area' ? 'area' : 'area', rows: c.t === 'area' ? 2 : 1, print })}</td>`;
@@ -104,6 +107,9 @@ function blockHTML(b, sid, print = false) {
     case 'steps':
       if (print) return '';
       return `<section class="steps"><h3>${esc(b.title)}</h3><ol>${b.items.map(x => `<li>${esc(x)}</li>`).join('')}</ol></section>`;
+    case 'list':
+      if (print) return '';
+      return `<section class="steps"><h3>${esc(b.title)}</h3><ul>${b.items.map(x => `<li>${esc(x)}</li>`).join('')}</ul></section>`;
     case 'guide':
       if (print) return '';
       return `<section class="guide"><h3>실습 안내 <span>${esc(b.time)}</span></h3><p>${esc(b.how)}</p><div class="tw"><table class="ro-table"><tr>${TRACKS ? '<th>트랙</th>' : ''}<th>택1 · 고를 소재</th><th>완료 기준</th></tr>
@@ -191,7 +197,7 @@ function genericText(id) {
   const fmt = (c, x) => c.t === 'check' ? (x ? '예' : '아니요') : x;
   if (b.k === 'table') {
     const out = b.rows.map((r, ri) => {
-      const cells = b.cols.map((c, ci) => [c, c.t === 'ro' ? b.ro[ri] : state.v[`${b.id}.${ri}.${ci}`]]);
+      const cells = b.cols.map((c, ci) => [c, c.t === 'ro' ? (c.ro || b.ro)[ri] : state.v[`${b.id}.${ri}.${ci}`]]);
       const has = cells.some(([c, x]) => c.t !== 'ro' && c.t !== 'check' && String(x || '').trim()) || cells.some(([c, x]) => c.t === 'check' && x);
       if (!has) return null;
       const head = /^\d+$/.test(plain(r)) ? `${r}.` : `• ${plain(r)}`;
@@ -293,7 +299,8 @@ function sidebar(route) {
   $('#sidebar').innerHTML = `<button class="icon-btn mobile-only close" data-act="menu" aria-label="목차 닫기">×</button>
     <a class="brand" href="#home"><span>${esc(course.school)}<br><b>${esc(course.shortTitle)}</b></span></a>
     <a class="nav-dl${['docs', 'files'].includes(route) ? ' active' : ''}" href="#docs">⇩ 자료실 · 보기와 받기</a>
-    <a class="nav-link home${route === 'home' ? ' active' : ''}" href="#home">시작하기 · 내 정보</a>
+    <a class="nav-link home${route === 'home' ? ' active' : ''}" href="#home">시작하기 · 내 정보</a>${prep ? `
+    ${link('prep', prep.title)}` : ''}
     ${course.days.map((d, i) => `<div class="nav-label">${i + 1}일차 · ${esc(d.label)} · ${esc(d.theme)}${d.date === todayKST ? ' <span class="today">오늘</span>' : ''}</div>${day(i + 1)}${notes.filter(n => n.day === i + 1).map(n => link(n.id, n.nav, 'N')).join('')}`).join('')}
     <div class="nav-label">추가 자료</div>
     ${videos ? link('refs', videos.title) : ''}${notes.filter(n => !n.day).map(n => link(n.id, n.nav)).join('')}${gemini ? link('gemini', gemini.title) : ''}
@@ -313,18 +320,18 @@ function home() {
     ${TRACKS ? `<div class="track-pick" role="radiogroup" aria-label="트랙"><span>트랙</span>
       ${keys.map(k => `<button class="pill${t === k ? ' on' : ''}" data-track="${k}" role="radio" aria-checked="${t === k}">${esc(trackName[k])}</button>`).join('')}</div>
     <p class="hint">트랙을 고르면 내 트랙의 칸만 보입니다. 공통 칸은 모두 씁니다. ${esc(accountNote)}</p>` : `<p class="hint">${esc(accountNote)}</p>`}
-    <div class="actions"><a class="btn primary" href="#d1p1">1일차 1교시부터 시작 →</a><a class="btn" href="#docs">⇩ 자료실에서 슬라이드·워크북 받기</a></div></section>
+    <div class="actions">${prep ? `<a class="btn primary" href="#prep">${esc(prep.title)} 확인 →</a>` : ''}<a class="btn${prep ? '' : ' primary'}" href="#d1p1">1일차 1교시부터 시작 →</a><a class="btn" href="#docs">⇩ 자료실에서 슬라이드·워크북 받기</a></div></section>
   ${intro ? `<section class="card"><h3>${esc(intro.title)}</h3><div class="tw"><table class="ro-table"><tr>${intro.cols.map(c => `<th>${esc(c)}</th>`).join('')}</tr>${intro.rows.map(r => `<tr>${r.map((c, i) => `<td>${i ? esc(c) : `<b>${esc(c)}</b>`}</td>`).join('')}</tr>`).join('')}</table></div></section>` : ''}
-  <section class="card"><h3>이틀 동안 만드는 결과물 ${esc(course.outputsLabel || '다섯 가지')}</h3><div class="tw"><table class="ro-table"><tr><th>번호</th><th>결과물</th>${keys.map(k => `<th>${esc(TRACKS ? trackName[k] : '내용')}</th>`).join('')}<th>교시</th></tr>
+  <section class="card"><h3>${esc(L.outputsTitle)}</h3><div class="tw"><table class="ro-table"><tr><th>번호</th><th>${esc(L.outputsCol)}</th>${keys.map(k => `<th>${esc(TRACKS ? trackName[k] : '내용')}</th>`).join('')}<th>교시</th></tr>
     ${outputs.map(o => { const s = sessions.find(x => x.id === o.at); return `<tr><td>${o.no}</td><td><b>${esc(o.name)}</b></td>${keys.map(k => `<td>${esc(outputCell(o, k))}</td>`).join('')}<td><a href="#${o.at}">${s.day}일차 ${s.period}교시</a></td></tr>`; }).join('')}</table></div>
-    <p class="note">앞 교시의 결과물이 다음 교시의 재료가 됩니다. 결과물을 못 만들었으면 강사 예시 자료로 다음 단계를 진행합니다.</p></section>
+    <p class="note">${esc(L.outputsNote)}</p></section>
   <section class="card"><h3>시간표 · 교시마다 50분 수업, 10분 휴식 · 점심 12:00~13:00</h3><div class="sched">${course.days.map((d, i) => `<div><h4>${i + 1}일차 · ${esc(d.full)}</h4><ol>${sessions.filter(s => s.day === i + 1).map(s => `<li><a href="#${s.id}"><span class="tm">${s.time.split('~')[0]}</span>${esc(s.title)}</a></li>`).join('')}</ol></div>`).join('')}</div></section>
   <section class="card"><h3>실습 규칙</h3><ul class="rules">${rules.map(r => `<li>${esc(r)}</li>`).join('')}</ul></section>
   <section class="card"><h3>이 웹 워크북 사용 방법</h3><ul class="rules">
     <li>쓰는 내용은 서버로 보내지 않고 <b>이 브라우저에만</b> 자동 저장됩니다. 다른 컴퓨터로 옮길 때는 위의 「저장 · 관리」에서 백업 파일을 내려받아 불러옵니다.</li>
-    <li>교시 화면의 「지시문 원문」은 복사 버튼으로 그대로 붙여 넣고 <b>[ ]</b>만 바꿉니다.</li>
+    <li>교시 화면의 「${esc(L.prompt)}」은 복사 버튼으로 그대로 붙여 넣고 <b>[ ]</b>만 바꿉니다.</li>
     <li>${course.composeNote ? esc(course.composeNote) : '칸을 채우면 아래에 <b>붙여 넣을 완성 문장</b>(지시문 카드, 작업 지시서, 스킬 지시문 등)이 자동으로 만들어집니다.'}</li>
-    <li>수업 내용을 다시 볼 때는 날짜별 <b>수업 노트</b>를 엽니다.</li>
+    ${notes.length ? '<li>수업 내용을 다시 볼 때는 날짜별 <b>수업 노트</b>를 엽니다.</li>' : ''}
     <li>마지막에 「내 기록 전체」에서 PDF로 저장하거나 Word 파일로 받아 제출 자료에 씁니다.</li>
     <li>공용 PC에서는 수업이 끝나면 「저장 · 관리 › 모두 지우기」를 누릅니다.</li></ul></section>`;
 }
@@ -337,7 +344,7 @@ function sessionPage(s, print = false) {
   const memos = notes.filter(n => !n.day).flatMap(n => n.sections.filter(x => x.at?.includes(s.id)).map(x => `<a href="#${n.id}/${x.id}">${esc(x.h.replace(/^\d+\. /, ''))}</a>`));
   const head = `<header class="ph"><div class="eyebrow">${s.day}일차 · ${s.period}교시 · ${esc(s.time)}</div><h1>${esc(s.title)}</h1>
     ${print ? '' : `<div class="ph-links">${wb} · <a href="files/${course.slug}-slides-day${s.day}.pdf#page=${s.slide}" target="_blank" rel="noopener">슬라이드 ${s.slide}쪽부터</a>${note ? ` · <a href="#${note.id}/${s.id}">수업 노트</a>` : ''}${videosOf(s.id).length ? ` · <a href="#refs/${s.id}">참고 영상 ${videosOf(s.id).length}편</a>` : ''}${memos.length ? `<br>강사 메모: ${memos.join(' · ')}` : ''}</div>
-    <div class="gmo"><div><span>목표</span>${esc(s.goal)}</div><div><span>핵심 메시지</span>${esc(s.message)}</div><div><span>이번 결과물</span>${esc(s.output)}</div></div>`}</header>`;
+    <div class="gmo"><div><span>목표</span>${esc(s.goal)}</div><div><span>${esc(L.message)}</span>${esc(s.message)}</div><div><span>${esc(L.output)}</span>${esc(s.output)}</div></div>`}</header>`;
   const body = s.blocks.map(b => blockHTML(b, s.id, print)).join('');
   if (print) return `<article class="print-session">${head}${body}</article>`;
   const showTog = s.blocks.some(b => b.tr) && state.info.track ? `<label class="chk tog"><input type="checkbox" data-act="showAll" ${state.showAll ? 'checked' : ''}> 다른 트랙 칸도 보기</label>` : '';
@@ -358,6 +365,14 @@ function allPage() {
 function printDoc() {
   const who = `${esc(state.info.org)} ${esc(state.info.name)}${TRACKS && state.info.track ? ' · ' + trackName[state.info.track] : ''}`;
   return `<div class="print-cover"><h1>${esc(course.school)} ${esc(course.title)} · 나의 워크북</h1><p>${who}</p><p>${esc(course.dates)}</p></div>${sessions.map(s => sessionPage(s, true)).join('')}`;
+}
+
+// 교육 전 사전준비: 준비할 항목(확인 칸은 이 브라우저에 저장), 준비 순서, 준비하지 못했을 때 할 일
+function prepPage() {
+  return `<header class="ph"><div class="eyebrow">교육 전</div><h1>${esc(prep.title)}</h1><p>${esc(prep.lead)}</p></header>
+  ${prep.alert ? `<p class="note warn">${esc(prep.alert)}</p>` : ''}
+  <section class="card"><h3>준비할 항목</h3><div class="tw"><table class="ro-table"><tr><th>완료</th>${prep.cols.map(c => `<th>${esc(c)}</th>`).join('')}</tr>${prep.rows.map((r, i) => `<tr><td class="c">${input(`prep.${i}`, `${r[0]} 준비 완료`, { type: 'check' })}</td>${r.map((c, j) => `<td>${j ? esc(c) : `<b>${esc(c)}</b>`}</td>`).join('')}</tr>`).join('')}</table></div>${prep.note ? `<p class="note">${esc(prep.note)}</p>` : ''}</section>
+  <div class="blocks">${prep.blocks.map(b => blockHTML(b, 'prep')).join('')}</div>`;
 }
 
 // 참고 영상: 교시별 영상과 주제별 재생목록. slide 는 그 영상을 안내한 슬라이드 쪽입니다(없으면 더 볼 영상).
@@ -432,10 +447,10 @@ function render() {
   const r = route();
   sidebar(r);
   const s = sessions.find(x => x.id === r), n = notes.find(x => x.id === r);
-  const pages = { all: allPage, files: docsPage, docs: docsPage, tools: toolsPage, ...(videos ? { refs: refsPage } : {}), ...(gemini ? { gemini: geminiPage } : {}) };
+  const pages = { all: allPage, files: docsPage, docs: docsPage, tools: toolsPage, ...(prep ? { prep: prepPage } : {}), ...(videos ? { refs: refsPage } : {}), ...(gemini ? { gemini: geminiPage } : {}) };
   $('#main').innerHTML = s ? sessionPage(s) : n ? notePage(n) : (pages[r] || home)();
   $('#trackBadge').textContent = !TRACKS ? '' : state.info.track ? `· ${trackName[state.info.track]}` : '· 트랙 미선택';
-  document.title = `${s ? `${s.day}일차 ${s.period}교시 · ` : n ? `${n.title} · ` : pages[r] === docsPage ? '자료실 · ' : r === 'gemini' ? `${gemini.title} · ` : r === 'refs' && videos ? `${videos.title} · ` : ''}${course.shortTitle} · ${course.school}`;
+  document.title = `${s ? `${s.day}일차 ${s.period}교시 · ` : n ? `${n.title} · ` : pages[r] === docsPage ? '자료실 · ' : r === 'prep' && prep ? `${prep.title} · ` : r === 'gemini' ? `${gemini.title} · ` : r === 'refs' && videos ? `${videos.title} · ` : ''}${course.shortTitle} · ${course.school}`;
   refreshDyn();
   $$('table.in textarea').forEach(grow);
 }

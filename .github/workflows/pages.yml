@@ -117,6 +117,11 @@ jobs:
           for f in app data notes gemini notes-render; do node --check kuma1230adv/$f.js; done
           mkdir -p _site/kuma1230adv
           cp -r kuma1230adv/. _site/kuma1230adv/
+      - name: Add Korea University of Media Arts faculty workbook site, video course (kuma1230video)
+        run: |
+          for f in app data notes gemini notes-render; do node --check kuma1230video/$f.js; done
+          mkdir -p _site/kuma1230video
+          cp -r kuma1230video/. _site/kuma1230video/
       - name: Add Kunsan nursing AI basic course workbook site, new plan (kcn1228b)
         run: |
           for f in app data notes gemini notes-render; do node --check kcn1228b/$f.js; done
