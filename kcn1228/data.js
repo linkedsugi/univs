@@ -484,13 +484,19 @@ export const files = [
   ] },
   { group: '추가 자료 (선택)', items: [
     { href: 'files/kcn1228-gemini-agent.pdf', title: 'Gemini 에이전트 소개와 실습', desc: '2026. 12. 14. 발표된 Gemini 에이전트의 기능·이용 조건과 실습 4개', meta: 'PDF 5쪽' },
+    { href: 'files/kcn1228-agent-map.pdf', title: '2026 최신 AI 에이전트 지도', desc: '에이전트의 기준, 다섯 종류, 제품 비교, 승인과 권한, 실습과 용어', meta: 'PDF 11쪽' },
     F.deploy, F.api
   ] }
 ];
 
+// 따로 만든 설명 페이지 · 메뉴 「추가 자료」와 자료실에 나옵니다
+export const pages = [
+  { href: 'agent-map.html', title: '2026 최신 AI 에이전트 지도', desc: '에이전트의 기준, 다섯 종류, 제품 비교, 승인과 권한, 실습과 용어. 본문에 관련 영상 링크 포함', meta: '웹페이지' }
+];
+
 export const bundle = [
-  { href: 'files/kcn1228-all-docs.pdf', title: '전체 문서 PDF 한 파일', meta: 'PDF 173쪽' },
-  { href: 'files/kcn1228-all-docs.zip', title: '전체 문서 묶음', meta: 'ZIP · 파일 14개' }
+  { href: 'files/kcn1228-all-docs.pdf', title: '전체 문서 PDF 한 파일', meta: 'PDF 184쪽' },
+  { href: 'files/kcn1228-all-docs.zip', title: '전체 문서 묶음', meta: 'ZIP · 파일 15개' }
 ];
 
 export const links = [

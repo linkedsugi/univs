@@ -303,7 +303,7 @@ function sidebar(route) {
     ${link('prep', prep.title)}` : ''}
     ${course.days.map((d, i) => `<div class="nav-label">${i + 1}일차 · ${esc(d.label)} · ${esc(d.theme)}${d.date === todayKST ? ' <span class="today">오늘</span>' : ''}</div>${day(i + 1)}${notes.filter(n => n.day === i + 1).map(n => link(n.id, n.nav, 'N')).join('')}`).join('')}
     <div class="nav-label">추가 자료</div>
-    ${videos ? link('refs', videos.title) : ''}${notes.filter(n => !n.day).map(n => link(n.id, n.nav)).join('')}${gemini ? link('gemini', gemini.title) : ''}
+    ${videos ? link('refs', videos.title) : ''}${notes.filter(n => !n.day).map(n => link(n.id, n.nav)).join('')}${gemini ? link('gemini', gemini.title) : ''}${webPages.map(p => `<a class="nav-link" href="${p.href}"><span class="nt">${esc(p.title)}</span></a>`).join('')}
     <div class="nav-label">모아 보기</div>
     ${link('all', '내 기록 전체 · 인쇄·저장')}${link('tools', '도구 조건 · 용어집')}`;
 }
@@ -394,12 +394,14 @@ function fileRows(items) {
 const fileRow = f => `<div class="dl-row"><div><b>${esc(f.title)}</b><span class="fmeta">${esc(f.meta)}${f.word ? ' · Word' : ''}</span><p>${esc(f.desc)}</p></div><div class="dl-btns">${f.href.endsWith('.pdf') ? `<button class="btn small" data-act="view" data-href="${f.href}" data-title="${esc(f.title)}">보기</button><a class="btn small" href="${f.href}" target="_blank" rel="noopener">새 탭</a>` : ''}<a class="btn small primary" href="${f.href}" download="${esc(saveName(f))}">${f.word ? 'PDF 받기' : '받기'}</a>${f.word ? `<a class="btn small primary" href="${f.word.href}" download="${esc(saveName(f.word))}">Word 받기</a>` : ''}</div></div>`;
 // 교시 화면의 참고 자료에 넣은 실습용 웹앱(practice/*.html)도 자료실에 모읍니다.
 const practiceApps = sessions.flatMap(s => s.blocks.filter(b => b.k === 'refs').flatMap(b => b.items)).filter(x => /^practice\/.+\.html$/.test(x.href)).filter((x, i, a) => a.findIndex(y => y.href === x.href) === i);
+const webPages = data.pages || [];                         // 따로 만든 설명 페이지(선택)
 const appRow = x => `<div class="dl-row"><div><b>${esc(x.title)}</b><span class="fmeta">${esc(x.meta)}</span><p>${esc(x.desc)}</p></div><div class="dl-btns"><a class="btn small primary" href="${x.href}" target="_blank" rel="noopener">열기</a></div></div>`;
 function docsPage() {
   return `<header class="ph"><div class="eyebrow">자료실</div><h1>자료실 · 보기와 받기</h1><p>「보기」는 이 화면에서 열리고, 「받기」는 파일로 저장합니다. Word 파일은 내 컴퓨터에서 고쳐 쓸 때 받습니다.</p></header>
   <section class="card dl-all"><h3>전체 묶음</h3><div class="actions">${bundle.map(b => `<a class="btn primary" href="${b.href}" download="${esc(saveName(b))}">⇩ ${esc(b.title)} <small>${esc(b.meta)}</small></a>`).join('')}</div></section>
   <section class="card" id="viewer" hidden><div class="dyn-head"><strong id="viewTitle"></strong><button class="btn small" data-act="closeView">닫기</button></div><iframe id="viewFrame" title="문서 보기"></iframe><p class="hint">휴대폰에서 문서가 보이지 않으면 「새 탭」으로 엽니다.</p></section>
   ${files.map(g => `<section class="files"><h2>${esc(g.group)}</h2><div class="dl-list">${fileRows(g.items).map(fileRow).join('')}</div></section>`).join('')}
+  ${webPages.length ? `<section class="files"><h2>화면으로 보는 설명자료</h2><div class="dl-list">${webPages.map(appRow).join('')}</div></section>` : ''}
   ${practiceApps.length ? `<section class="files"><h2>실습용 웹앱</h2><div class="dl-list">${practiceApps.map(appRow).join('')}</div></section>` : ''}
   <section class="files"><h2>공식 사이트</h2><div class="fgrid">${links.map(l => `<a class="fcard link" href="${l.href}" target="_blank" rel="noopener"><span class="fmeta">외부 링크</span><b>${esc(l.title)}</b><span>${esc(l.desc)}</span></a>`).join('')}</div></section>`;
 }

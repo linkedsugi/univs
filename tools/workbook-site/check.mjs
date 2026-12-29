@@ -26,6 +26,8 @@ for (const x of linked) {
   const m = /^PDF (\d+)쪽/.exec(x.meta || '');
   if (m) { const n = execFileSync('pdfinfo', [p]).toString().match(/Pages:\s+(\d+)/)[1]; if (n !== m[1]) err(`쪽수 다름 ${x.href}: 표기 ${m[1]}, 실제 ${n}`); }
 }
+// 따로 만든 설명 페이지(data.js의 pages)
+for (const x of d.pages || []) if (!existsSync(join(SITE, x.href))) err(`파일 없음 ${x.href}`);
 // 교시 화면의 카드(연습 앱, 실습 자료)
 for (const f of d.sessions.flatMap(s => s.blocks.filter(b => b.k === 'refs').flatMap(b => b.items))) if (!/^https?:/.test(f.href) && !existsSync(join(SITE, f.href))) err(`파일 없음 ${f.href}`);
 // 참고 영상(선택): 주소 형식, 교시 이름, 슬라이드 쪽에 적힌 주소
@@ -49,6 +51,7 @@ const scan = (where, t) => videoTitles.reduce((a, x) => a.replaceAll(x, ''), t).
 // 내려받는 PDF에 이전 브랜드가 남아 있으면 이름만 알립니다(그림으로 들어간 로고는 찾지 못함).
 const oldBrand = readdirSync(join(SITE, 'files')).filter(f => f.endsWith('.pdf') && !f.includes('all-docs') && /COCC/i.test(execFileSync('pdftotext', [join(SITE, 'files', f), '-']).toString()));
 if (oldBrand.length) console.log(`! COCC 글자가 남은 PDF ${oldBrand.length}개: ${oldBrand.join(', ')}`);
+for (const x of d.pages || []) if (existsSync(join(SITE, x.href))) scan(x.href, readFileSync(join(SITE, x.href), 'utf8').replace(/<(style|script)[\s\S]*?<\/\1>/g, '').replace(/<[^>]+>/g, '\n'));
 for (const f of readdirSync(join(SITE, 'files')).filter(f => f.endsWith('.pdf') && !/slides|workbook|all-docs|-raw-/.test(f))) scan(f, execFileSync('pdftotext', ['-layout', join(SITE, 'files', f), '-']).toString());
 
 // 3. 화면
