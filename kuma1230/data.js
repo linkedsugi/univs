@@ -6,6 +6,7 @@ export const STORAGE_KEY = 'cocc:kuma1230:v1';
 
 export const course = {
   slug: 'kuma1230',
+  menu: 'short', // 짧은 메뉴(README 참고)
   school: '한국영상대학교',
   title: '교원심화 AI 교육',
   shortTitle: '교원심화 AI 교육 워크북',
@@ -495,25 +496,30 @@ export const files = [
     { href: 'files/kuma1230-workbook.docx', title: '참가자 워크북 (Word)', desc: '내 컴퓨터에서 직접 고쳐 쓸 때', meta: 'Word' }
   ] },
   { group: '수업 노트', items: [
-    { href: 'files/kuma1230-notes-day1.pdf', title: '1일차 수업 노트', desc: '교시별 핵심 설명, 결과 예시, 막힐 때 할 일', meta: 'PDF 8쪽' },
-    { href: 'files/kuma1230-notes-day2.pdf', title: '2일차 수업 노트', desc: '작업 지시서, 검수표, 스킬, 학생 규칙과 활용 수준의 핵심 설명과 예시', meta: 'PDF 7쪽' },
-    { href: 'files/kuma1230-class-memo.pdf', title: '강사 수업 메모 정리', desc: '최근 교육에서 받은 질문과 답, 강의계획서·평가, 영상·음악 지시문, 웹앱 확장, 에이전트와 스킬', meta: 'PDF 7쪽' }
+    { href: 'files/kuma1230-notes-day1.pdf', title: '1일차 수업 노트', desc: '교시별 핵심 설명, 결과 예시, 막힐 때 할 일', meta: 'PDF 8쪽', page: '#notes1' },
+    { href: 'files/kuma1230-notes-day2.pdf', title: '2일차 수업 노트', desc: '작업 지시서, 검수표, 스킬, 학생 규칙과 활용 수준의 핵심 설명과 예시', meta: 'PDF 7쪽', page: '#notes2' },
+    { href: 'files/kuma1230-class-memo.pdf', title: '강사 수업 메모 정리', desc: '최근 교육에서 받은 질문과 답, 강의계획서·평가, 영상·음악 지시문, 웹앱 확장, 에이전트와 스킬', meta: 'PDF 7쪽', page: '#memo' },
+    { href: 'files/kuma1230-class-notes.pdf', title: '12월 말 교원 수업 메모 정리', desc: '음악, 모델 비교, 노트북, 기획서와 앱, API, Skill과 Plug-in, 평가, MD, 윤리와 보안', meta: 'PDF 12쪽', page: '#classmemo' }
   ] },
-  { group: '수업 중 보는 참고자료', items: [
+  { group: '참고자료', items: [
+    { href: 'files/kuma1230-agent-map.pdf', title: '2026 최신 AI 에이전트 지도', desc: '에이전트의 기준, 다섯 종류, 제품 비교, 승인과 권한, 실습과 용어', meta: 'PDF 11쪽', page: 'agent-map.html' },
+    { href: 'files/kuma1230-skill-plugin.pdf', title: 'Skill과 Plug-in 이해하기', desc: '뜻과 차이, Skill 만드는 순서와 예시, 제품별 이용 방법, 설치 전 확인표', meta: 'PDF 7쪽', page: 'skill-plugin.html' },
+    { href: 'files/kuma1230-ai-app-compare.pdf', title: '국내외 AI 에이전트 비교표', desc: 'AI 비서 앱 9개(국내 5개, 해외 4개)의 기능, 요금, 승인 방식, 한계 비교. 2026. 12. 28. 기준', meta: 'PDF 9쪽', page: 'ai-app-compare.html' },
+    { href: 'files/kuma1230-gemini-agent.pdf', title: 'Gemini 에이전트 소개와 실습', desc: '2026. 12. 14. 발표된 Gemini 에이전트의 기능·이용 조건과 실습', meta: 'PDF 5쪽', page: '#gemini' },
+    { href: 'files/kuma1230-regbot.pdf', title: '규정 챗봇 만들기 실습 안내서', desc: '학교 규정으로 답하는 챗봇을 Google AI Studio에서 만드는 순서와 화면. 로그인과 관리자 설정 포함', meta: 'PDF 14쪽', page: '#regbot' },
+    F.deploy, F.api
+  ] },
+  { group: '실습할 때 보는 자료', items: [
     { href: 'files/kuma1230-prompt-cards.pdf', title: '지시문 원문 카드 모음', desc: '교시마다 쓰는 지시문 원문 전체와 바꿀 곳', meta: 'PDF 3쪽' },
     { href: 'files/kuma1230-tool-guide.pdf', title: '도구별 시작 순서', desc: 'Gemini 앱, 노트북, AI Studio 빌드(Plan 모드), 태스크, 스킬을 여는 순서와 막힐 때 할 일', meta: 'PDF 3쪽' },
     { href: 'files/kuma1230-checklists.pdf', title: '점검표 모음', desc: '위임 판단 기준, 공유 전 점검, 검수표 판정, 6대 가치 점검, 지시문 정리 기준', meta: 'PDF 3쪽' },
     { href: 'files/kuma1230-rule-examples.pdf', title: '학생 AI 사용 규칙·활용 수준 예시', desc: '학생 AI 사용 규칙(허용·공개·검증), 과제별 AI 활용 수준과 루브릭, 생성물과 권리, 웹앱 이용 규칙 예시 문장', meta: 'PDF 3쪽' }
-  ] },
-  { group: '추가 자료 (선택)', items: [
-    { href: 'files/kuma1230-gemini-agent.pdf', title: 'Gemini 에이전트 소개와 실습', desc: '2026. 12. 14. 발표된 Gemini 에이전트의 기능·이용 조건과 실습', meta: 'PDF 5쪽' },
-    F.deploy, F.api
   ] }
 ];
 
 export const bundle = [
-  { href: 'files/kuma1230-all-docs.pdf', title: '전체 문서 PDF 한 파일', meta: 'PDF 175쪽' },
-  { href: 'files/kuma1230-all-docs.zip', title: '전체 문서 묶음', meta: 'ZIP · 파일 14개' }
+  { href: 'files/kuma1230-all-docs.pdf', title: '전체 문서 PDF 한 파일', meta: 'PDF 228쪽' },
+  { href: 'files/kuma1230-all-docs.zip', title: '전체 문서 묶음', meta: 'ZIP · 파일 19개' }
 ];
 
 export const links = [
@@ -667,3 +673,28 @@ export const videos = {
     { id: 'PLGL8KfKJquxY', title: '저작권 심화: 라이선스부터 AI 결과물까지', desc: '이용 허락 조건, 오픈소스, AI 결과물의 권리' }
   ]
 };
+
+// 짧은 메뉴에 쓰는 교시 이름
+export const navTitles = {
+  d1p1: 'AI 활용 방식의 변화',
+  d1p2: 'AI 원리와 지시문',
+  d1p3: '강의자료로 답하는 AI',
+  d1p4: '위임 판단과 기획서',
+  d1p5: '첫 웹앱 만들기',
+  d1p6: '웹앱 시험과 공유',
+  d1p7: '상호 사용과 시연',
+  d2p1: '작업 지시서',
+  d2p2: '에이전트 위임 실습',
+  d2p3: '결과 검토와 검수표',
+  d2p4: '모델·비용과 수업 스킬',
+  d2p5: '문제 캔버스와 웹앱 개선',
+  d2p6: '학생 AI 규칙과 활용 수준',
+  d2p7: '발표와 전달 계획'
+};
+
+// 화면으로 보는 설명 페이지. at 은 아래에 링크를 넣을 교시
+export const pages = [
+  { href: 'agent-map.html', title: '2026 최신 AI 에이전트 지도', desc: '에이전트의 기준과 종류', meta: '웹페이지', at: ['d1p1','d2p1','d2p2'] },
+  { href: 'skill-plugin.html', title: 'Skill과 Plug-in 이해하기', desc: '뜻과 차이, 만드는 순서', meta: '웹페이지', at: ['d2p4'] },
+  { href: 'ai-app-compare.html', title: '국내외 AI 에이전트 비교표', desc: 'AI 비서 앱 9개 비교', meta: '웹페이지', at: ['d2p1'] }
+];

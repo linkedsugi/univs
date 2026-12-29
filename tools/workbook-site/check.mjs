@@ -28,6 +28,8 @@ for (const x of linked) {
 }
 // 따로 만든 설명 페이지(data.js의 pages)
 for (const x of d.pages || []) if (!existsSync(join(SITE, x.href))) err(`파일 없음 ${x.href}`);
+// 자료 목록의 page(화면으로 보기): 파일이나 이 사이트의 화면
+for (const f of d.files.flatMap(g => g.items).filter(f => f.page)) if (f.page.startsWith('#') ? !['#gemini', '#tools', ...d.notes.map(n => `#${n.id}`)].includes(f.page) : !existsSync(join(SITE, f.page))) err(`화면 없음 ${f.page}`);
 // 교시 화면의 카드(연습 앱, 실습 자료)
 for (const f of d.sessions.flatMap(s => s.blocks.filter(b => b.k === 'refs').flatMap(b => b.items))) if (!/^https?:/.test(f.href) && !existsSync(join(SITE, f.href))) err(`파일 없음 ${f.href}`);
 // 참고 영상(선택): 주소 형식, 교시 이름, 슬라이드 쪽에 적힌 주소
@@ -75,10 +77,12 @@ const open = async () => {
   pg.on('pageerror', e => err(`스크립트 오류 ${e.message}`));
   pg.on('response', r => { if (r.status() >= 400 && !r.url().includes('favicon')) err(`${r.status()} ${r.url()}`); });
   pg.on('dialog', x => x.accept());
+  await pg.setRequestInterception(true); // 유튜브 미리보기 그림은 외부에서 불러오므로 빈 그림으로 대신합니다
+  pg.on('request', q => q.url().startsWith('https://i.ytimg.com/') ? q.respond({ contentType: 'image/svg+xml', body: '<svg xmlns="http://www.w3.org/2000/svg" width="480" height="360"><rect width="480" height="360" fill="#9fb0cc"/></svg>' }) : q.continue());
   return pg;
 };
 const go = async (page, h) => { await page.evaluate(x => { location.hash = x; }, h); await new Promise(r => setTimeout(r, 60)); };
-const routes = ['home', ...d.sessions.map(s => s.id), 'all', 'files', 'docs', 'tools', ...(d.prep ? ['prep'] : []), ...(d.videos ? ['refs'] : []), ...d.notes.map(n => n.id), ...(d.gemini ? ['gemini'] : [])];
+const routes = ['home', ...d.sessions.map(s => s.id), 'all', 'files', 'docs', 'tools', ...(d.prep ? ['prep'] : []), ...(d.videos ? ['refs', 'refs/day2', 'refs/lists'] : []), ...d.notes.map(n => n.id), ...(d.gemini ? ['gemini'] : [])];
 if (shotDir) mkdirSync(shotDir, { recursive: true });
 await Promise.all([[1440, 900, 'pc'], [390, 844, 'mobile']].map(async ([w, h, name]) => {
   const page = await open();
@@ -99,7 +103,7 @@ await Promise.all([[1440, 900, 'pc'], [390, 844, 'mobile']].map(async ([w, h, na
       const brand = await page.evaluate(() => { const f = document.querySelector('.site-footer'), i = f?.querySelector('img'); return { old: /cocc(?!:)/i.test(document.documentElement.outerHTML), ok: !!i?.naturalWidth && /© \d{4} MindCanvas/.test(f.textContent), top: !!document.querySelector('#sidebar .brand img, .topbar img') }; });
       if (brand.old) err(`화면 ${r}: COCC 표시가 남아 있음`);
       if (!brand.ok || brand.top) err(`화면 ${r}: MindCanvas 로고와 저작권은 하단에만 표시`);
-      if (shotDir && tr !== 's' && (name === 'pc' || ['home', 'prep', 'd1p4', 'notes1', 'refs'].includes(r))) await page.screenshot({ path: join(shotDir, `${name}-${r}.png`), fullPage: false });
+      if (shotDir && tr !== 's' && (name === 'pc' || ['home', 'prep', 'd1p4', 'notes1', 'refs'].includes(r))) await page.screenshot({ path: join(shotDir, `${name}-${r.replace('/', '-')}.png`), fullPage: false });
     }
   }
 }));

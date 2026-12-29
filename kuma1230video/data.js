@@ -6,6 +6,7 @@ export const STORAGE_KEY = 'mindcanvas:kuma1230video:v1';
 
 export const course = {
   "slug": "kuma1230video",
+  "menu": 'short', // 짧은 메뉴(README 참고)
   "school": "한국영상대학교",
   "title": "교원심화 AI 교육 영상집중 과정",
   "shortTitle": "교원심화 AI 교육 영상집중 워크북",
@@ -2869,6 +2870,14 @@ export const files = [
     { href: 'files/kuma1230video-workbook.docx', title: '참가자 워크북 (Word)', desc: '내 컴퓨터에서 직접 고쳐 쓸 때', meta: 'Word' },
     { href: 'files/kuma1230video-prompts.pdf', title: '프롬프트 모음', desc: '교시별 프롬프트와 학과별 장면 예시', meta: 'PDF 5쪽' }
   ] },
+  { group: '참고자료', items: [
+    { href: 'files/kuma1230video-class-notes.pdf', title: '12월 말 교원 수업 메모 정리', desc: '음악, 모델 비교, 노트북, Skill과 Plug-in, 법령 연결, 평가, MD, 윤리와 보안', meta: 'PDF 10쪽', page: '#classmemo' },
+    { href: 'files/kuma1230video-class-memo.pdf', title: '강사 수업 메모', desc: '영상 프롬프트, 음악과 영상을 만드는 순서, 자주 받은 질문, 강의계획서 작성 예', meta: 'PDF 4쪽', page: '#memo' },
+    { href: 'files/kuma1230video-agent-map.pdf', title: '2026 최신 AI 에이전트 지도', desc: '에이전트의 기준, 다섯 종류, 제품 비교, 승인과 권한, 실습과 용어', meta: 'PDF 11쪽', page: 'agent-map.html' },
+    { href: 'files/kuma1230video-skill-plugin.pdf', title: 'Skill과 Plug-in 이해하기', desc: '뜻과 차이, Skill 만드는 순서와 예시, 제품별 이용 방법, 설치 전 확인표', meta: 'PDF 7쪽', page: 'skill-plugin.html' },
+    { href: 'files/kuma1230video-ai-app-compare.pdf', title: '국내외 AI 에이전트 비교표', desc: 'AI 비서 앱 9개(국내 5개, 해외 4개)의 기능, 요금, 승인 방식, 한계 비교. 2026. 12. 28. 기준', meta: 'PDF 9쪽', page: 'ai-app-compare.html' },
+    { href: 'files/kuma1230video-gemini-agent.pdf', title: 'Gemini 에이전트 소개와 실습', desc: '2026. 12. 14. 발표된 Gemini 에이전트의 기능·이용 조건과 실습', meta: 'PDF 5쪽', page: '#gemini' }
+  ] },
   { group: '실습 자료', items: [
     { href: 'files/kuma1230video-practice-1.zip', title: '실습 자료 1: 프롬프트, 작성 양식, 예비 이미지와 컷', desc: '엑셀 작성 양식, 예비 이미지, 예비 컷 영상, 예비 내레이션', meta: '압축 파일 4.7MB' },
     { href: 'files/kuma1230video-practice-2.zip', title: '실습 자료 2: 예시 영상', desc: '예시 영상 「첫 조명」, 가편집과 촬영본 수정 결과', meta: '압축 파일 4.4MB' },
@@ -2876,8 +2885,8 @@ export const files = [
   ] }
 ];
 export const bundle = [
-  { href: 'files/kuma1230video-all-docs.pdf', title: '전체 문서 PDF 한 파일', meta: 'PDF 169쪽' },
-  { href: 'files/kuma1230video-all-docs.zip', title: '전체 자료 묶음', meta: 'ZIP · 파일 10개' }
+  { href: 'files/kuma1230video-all-docs.pdf', title: '전체 문서 PDF 한 파일', meta: 'PDF 215쪽' },
+  { href: 'files/kuma1230video-all-docs.zip', title: '전체 자료 묶음', meta: 'ZIP · 파일 16개' }
 ];
 export const links = [
   {"href": "https://flow.google.com", "title": "Google Flow", "desc": "영상과 이미지 생성 · 1일차 1~4교시, 2일차 1교시"},
@@ -2886,7 +2895,7 @@ export const links = [
   {"href": "https://www.capcut.com/ko-kr/", "title": "캡컷", "desc": "웹에서 쓰는 편집 프로그램 · 1일차 6~7교시"},
   {"href": "https://gongu.copyright.or.kr", "title": "공유마당", "desc": "이용 조건을 확인할 수 있는 음원 · 1일차 5교시"}
 ];
-export const baseDocs = []; // 공통 참고자료 PDF는 만들지 않음
+export const baseDocs = ['gemini-agent']; // 공통 참고자료 가운데 이 PDF만 만듭니다
 export const guide = { toolsAsOf: '2026. 12. 29.' };
 
 // 참고 영상(YouTube). 슬라이드에는 안내하지 않아 slide 를 적지 않습니다.
@@ -3043,3 +3052,28 @@ export const videos = {
   }
  ]
 };
+
+// 짧은 메뉴에 쓰는 교시 이름
+export const navTitles = {
+  d1p1: '영상 공정과 첫 영상',
+  d1p2: '영상 프롬프트',
+  d1p3: '콘티와 참조 이미지',
+  d1p4: '컷 영상',
+  d1p5: '내레이션·효과음·음악',
+  d1p6: '편집, 자막, 색',
+  d1p7: '영상 검수와 상영',
+  d2p1: '촬영본 수정',
+  d2p2: '촬영본 기록표와 녹취록',
+  d2p3: '편집 작업 지시서',
+  d2p4: '저작자와 제작 기록',
+  d2p5: 'AI 허용 범위와 과제',
+  d2p6: '작품 평가',
+  d2p7: '학기 적용 계획'
+};
+
+// 화면으로 보는 설명 페이지. at 은 아래에 링크를 넣을 교시
+export const pages = [
+  { href: 'agent-map.html', title: '2026 최신 AI 에이전트 지도', desc: '에이전트의 기준과 종류', meta: '웹페이지', at: ['d1p1','d2p3'] },
+  { href: 'skill-plugin.html', title: 'Skill과 Plug-in 이해하기', desc: '뜻과 차이, 만드는 순서', meta: '웹페이지', at: ['d2p3'] },
+  { href: 'ai-app-compare.html', title: '국내외 AI 에이전트 비교표', desc: 'AI 비서 앱 9개 비교', meta: '웹페이지', at: ['d1p1'] }
+];

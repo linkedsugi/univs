@@ -196,3 +196,16 @@ dialog h2{margin:0 0 8px;font-size:19px}
 @media (max-width:900px){#qnaBtn{right:12px;bottom:12px}#qnaBox{inset:auto 0 0 0;width:100%;height:88dvh;border-radius:14px 14px 0 0}}
 @media print{#qnaBtn,#qnaBox{display:none!important}}
 .qna-admin main{max-width:760px}.qna-admin input[type=password],.qna-admin input[type=number]{width:100%;border:1px solid #c9d0dc;border-radius:8px;padding:7px 10px;background:#fbfcfe;font-size:15px}.qna-admin .actions{display:flex;gap:8px;margin-top:12px}
+/* 유튜브 미리보기 카드 */
+.vgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px 14px;margin:10px 0 2px}
+.vcard{display:block;color:var(--ink);text-decoration:none;font-size:14px;line-height:1.45}.vcard b{display:block;margin-top:7px;font-weight:600}.vcard:hover b{text-decoration:underline}.vcard .fmeta{display:block;margin-top:2px}
+.vthumb{position:relative;display:block;aspect-ratio:16/9;border-radius:10px;overflow:hidden;background:var(--navy)}.vthumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.vthumb i{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:grid;place-items:center;width:46px;height:32px;border-radius:9px;background:rgba(20,24,34,.78);color:#fff;font-style:normal;font-size:14px}.vcard:hover .vthumb i{background:#c4302b}
+.vthumb em{position:absolute;right:6px;bottom:6px;background:rgba(20,24,34,.85);color:#fff;font-style:normal;font-size:12px;line-height:1;border-radius:4px;padding:4px 6px}
+.vmore{margin-top:14px}.vmore summary{cursor:pointer;font-size:14px;font-weight:600;color:var(--navy2)}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}.tabs .pill{text-decoration:none}
+.nt-v{margin:14px 0 4px}.nt-v strong{font-size:14px;color:var(--navy)}
+/* 짧은 메뉴(course.menu: 'short') */
+.nav-day{display:flex;align-items:center;gap:8px;width:100%;margin-top:6px;padding:9px 10px;border:0;border-radius:8px;background:rgba(255,255,255,.08);color:#fff;font-size:14px;text-align:left;cursor:pointer}.nav-day:hover{background:rgba(255,255,255,.14)}.nav-day span{color:#c5cfe2;font-size:13px}.nav-day .today{color:#1B2C54;font-size:12px}.nav-day::after{content:'';margin-left:auto;width:7px;height:7px;border:solid #c5cfe2;border-width:0 2px 2px 0;transform:rotate(45deg) translate(-2px,-2px)}.nav-day[aria-expanded=true]::after{transform:rotate(-135deg) translate(-2px,-2px)}
+.nav-group{padding:4px 0 2px 6px}.nav-group[hidden]{display:none}.nav-group+.nav-link,.nav-group[hidden]+.nav-link{margin-top:6px}
+@media (max-width:900px){.vgrid{grid-template-columns:1fr 1fr;gap:14px 10px}.vcard{font-size:13px}}
