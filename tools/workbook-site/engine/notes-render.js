@@ -2,15 +2,15 @@
 // 절 { id: 'd1p1', h: '1교시 · …', b: [블록…] }
 // 절에 at: ['d1p4', …]를 적으면 관련 교시를 표시하고, 그 교시 화면에도 이 절의 링크가 나옵니다.
 // 블록: ['p', 글] ['ul', [글…]] ['ol', [글…]] ['t', [머리칸…], [[칸…]…]] ['fig', 파일, 설명] ['pr', 제목, 지시문] ['c', 글] ['h', 작은 제목]
-// 글에서 **굵게**만 표시할 수 있습니다.
+// ['h', 작은 제목, 표시]에서 표시(예: '메모', '보강')는 선택입니다. 글에서는 **굵게**와 [글](https://주소) 링크를 쓸 수 있습니다.
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const rich = s => esc(s).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
+const rich = s => esc(s).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>').replace(/\[([^\]]+)\]\((https:[^)\s]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>').replace(/\n/g, '<br>');
 
 export function noteHTML(note, { print = false, imgSrc = f => `assets/slides/${f}` } = {}) {
   let k = 0;
   const block = ([t, a, b]) => {
     if (t === 'p') return `<p>${rich(a)}</p>`;
-    if (t === 'h') return `<h4>${esc(a)}</h4>`;
+    if (t === 'h') return `<h4>${esc(a)}${b ? ` <span class="nt-tag${b === '보강' ? ' add' : ''}">${esc(b)}</span>` : ''}</h4>`;
     if (t === 'ul' || t === 'ol') return `<${t}>${a.map(x => `<li>${rich(x)}</li>`).join('')}</${t}>`;
     if (t === 't') return `<div class="tw"><table class="ro-table"><tr>${a.map(x => `<th>${esc(x)}</th>`).join('')}</tr>${b.map(r => `<tr>${r.map(c => `<td>${rich(c)}</td>`).join('')}</tr>`).join('')}</table></div>`;
     if (t === 'fig') return `<figure class="nt-fig"><img src="${imgSrc(a)}" alt="${esc(b)}"${print ? '' : ' loading="lazy"'}><figcaption>${esc(b)}</figcaption></figure>`;
