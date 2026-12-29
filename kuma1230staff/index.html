@@ -1,0 +1,2232 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>한국영상대학교 직원 AI 교육 · 워크북</title>
+<style>
+:root {
+color-scheme: light;
+--navy: #233455;
+--blue: #C0DAE2;
+--bg: #F7F6F2;
+--ink: #1E2127;
+--paper: #fff;
+--line: #d9dfe2;
+--muted: #505b69;
+--soft: #eef4f5;
+--link: #233455;
+--focus: #326780;
+}
+
+@media (prefers-color-scheme: dark) {
+:root {
+color-scheme: dark;
+--bg: #141a24;
+--ink: #eef1f4;
+--paper: #1e2939;
+--line: #46566b;
+--muted: #c0cbd8;
+--soft: #28394b;
+--link: #C0DAE2;
+--focus: #C0DAE2;
+}
+}
+
+* {
+box-sizing: border-box;
+}
+
+html {
+scroll-padding-top: 76px;
+}
+
+body {
+margin: 0;
+background: var(--bg);
+color: var(--ink);
+font-family: Pretendard, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+font-size: 16px;
+line-height: 1.75;
+overflow-wrap: anywhere;
+}
+
+button, input, summary {
+font: inherit;
+}
+
+button, summary {
+cursor: pointer;
+}
+
+button {
+color: inherit;
+}
+
+a {
+color: var(--link);
+text-underline-offset: 3px;
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+summary:focus-visible {
+outline: 3px solid var(--focus);
+outline-offset: 3px;
+}
+
+/* 상단 과정 제목 */
+
+header {
+background: #233455;
+color: #fff;
+padding: 36px 20px 32px;
+}
+
+header .inner {
+max-width: 1120px;
+margin: auto;
+}
+
+header p {
+margin: 0;
+color: #C0DAE2;
+font-size: .95rem;
+font-weight: 650;
+}
+
+h1 {
+font-size: clamp(1.65rem, 4vw, 2.65rem);
+line-height: 1.3;
+margin: 10px 0 0;
+letter-spacing: 0;
+}
+
+/* 섹션 바로가기 */
+
+nav {
+position: sticky;
+top: 0;
+z-index: 10;
+background: var(--paper);
+border-bottom: 1px solid var(--line);
+}
+
+.nav-inner {
+max-width: 1160px;
+margin: auto;
+padding: 8px 16px;
+}
+
+.nav-wide {
+display: flex;
+justify-content: space-between;
+gap: 8px;
+align-items: center;
+white-space: nowrap;
+}
+
+.nav-wide a,
+.nav-small a {
+padding: 8px 3px;
+text-decoration: none;
+font-size: .9rem;
+font-weight: 650;
+}
+
+.nav-wide a:hover,
+.nav-small a:hover {
+text-decoration: underline;
+}
+
+.nav-small {
+display: none;
+}
+
+.nav-small summary {
+font-weight: 700;
+min-height: 40px;
+}
+
+.nav-small .nav-links {
+position: absolute;
+top: 100%;
+left: 0;
+right: 0;
+max-height: 65vh;
+overflow: auto;
+padding: 12px 20px;
+background: var(--paper);
+border-bottom: 1px solid var(--line);
+display: grid;
+grid-template-columns: repeat(2, minmax(0, 1fr));
+gap: 4px 16px;
+}
+
+/* 본문 */
+
+main {
+max-width: 1160px;
+margin: auto;
+padding: 0 20px 42px;
+}
+
+section {
+margin: 30px 0;
+padding: 26px;
+background: var(--paper);
+border: 1px solid var(--line);
+border-radius: 14px;
+min-width: 0;
+}
+
+h2 {
+font-size: 1.35rem;
+line-height: 1.45;
+margin: 0 0 20px;
+color: var(--link);
+padding-left: 12px;
+border-left: 4px solid #C0DAE2;
+}
+
+h3 {
+font-size: 1.08rem;
+line-height: 1.5;
+margin: 24px 0 12px;
+color: var(--link);
+}
+
+p {
+margin: 10px 0;
+}
+
+ul, ol {
+padding-left: 1.45em;
+margin: 10px 0;
+}
+
+li {
+margin: 5px 0;
+}
+
+li > ul,
+li > ol {
+margin: 4px 0;
+}
+
+/* 표 */
+
+table {
+width: 100%;
+border-collapse: collapse;
+table-layout: fixed;
+margin: 12px 0;
+font-size: .92rem;
+}
+
+th, td {
+border: 1px solid var(--line);
+padding: 12px 10px;
+text-align: left;
+vertical-align: top;
+overflow-wrap: anywhere;
+}
+
+th {
+background: var(--soft);
+color: var(--link);
+font-weight: 700;
+}
+
+tbody tr:nth-child(even) {
+background: var(--soft);
+}
+
+/* 교시표 탭 */
+
+.tabbar {
+display: flex;
+gap: 8px;
+margin-bottom: 16px;
+}
+
+.tabbar button {
+flex: 1;
+border: 1px solid var(--line);
+border-radius: 8px;
+background: var(--paper);
+padding: 10px;
+font-weight: 700;
+}
+
+.tabbar button[aria-selected=true] {
+background: #233455;
+color: white;
+border-color: #233455;
+}
+
+/* 교시별 실습 카드 */
+
+.lesson {
+border: 1px solid var(--line);
+border-radius: 10px;
+margin: 10px 0;
+background: var(--paper);
+}
+
+.lesson summary {
+display: flex;
+align-items: center;
+gap: 10px;
+padding: 15px 16px;
+font-weight: 700;
+color: var(--link);
+list-style: none;
+}
+
+.lesson summary::-webkit-details-marker {
+display: none;
+}
+
+.lesson summary::after {
+content: '+';
+font-size: 1.3rem;
+margin-left: auto;
+flex: none;
+}
+
+.lesson[open] summary::after {
+content: '−';
+}
+
+.lesson[open] summary {
+border-bottom: 1px solid var(--line);
+background: var(--soft);
+border-radius: 10px 10px 0 0;
+}
+
+.lesson-body {
+padding: 16px;
+}
+
+.field {
+font-weight: 700;
+color: var(--link);
+}
+
+/* 지시문 원문과 복사 버튼 */
+
+.prompt {
+margin: 12px 0 18px;
+border: 1px solid var(--line);
+border-radius: 9px;
+background: var(--soft);
+overflow: hidden;
+}
+
+.prompt-bar {
+display: flex;
+align-items: center;
+justify-content: space-between;
+gap: 8px;
+padding: 8px 12px;
+border-bottom: 1px solid var(--line);
+font-size: .85rem;
+font-weight: 650;
+}
+
+.copy {
+border: 1px solid var(--navy);
+border-radius: 6px;
+padding: 6px 14px;
+min-height: 38px;
+background: #233455;
+color: white;
+white-space: nowrap;
+}
+
+.copy:hover {
+background: #35496b;
+}
+
+.copy:focus-visible {
+outline-offset: 1px;
+}
+
+pre {
+white-space: pre-wrap;
+overflow-wrap: anywhere;
+word-break: break-word;
+font: inherit;
+line-height: 1.75;
+margin: 0;
+padding: 14px;
+user-select: text;
+}
+
+.copy-status {
+padding: 0 14px;
+color: var(--muted);
+font-size: .85rem;
+}
+
+.copy-status:not(:empty) {
+padding-bottom: 10px;
+}
+
+.note {
+color: var(--muted);
+font-size: .9rem;
+}
+
+/* 제출 확인표 */
+
+.checks {
+display: grid;
+gap: 9px;
+}
+
+.check {
+display: flex;
+gap: 12px;
+align-items: flex-start;
+border: 1px solid var(--line);
+border-radius: 8px;
+padding: 12px;
+cursor: pointer;
+}
+
+.check input {
+width: 20px;
+height: 20px;
+flex: none;
+margin: 4px 0 0;
+accent-color: #233455;
+}
+
+.check:has(input:checked) {
+background: var(--soft);
+}
+
+progress {
+width: 100%;
+height: 12px;
+accent-color: #233455;
+}
+
+/* 용어 검색 */
+
+.search {
+display: block;
+width: 100%;
+max-width: 420px;
+margin: 6px 0 12px;
+padding: 10px 12px;
+border: 1px solid var(--line);
+border-radius: 8px;
+background: var(--bg);
+color: var(--ink);
+}
+
+/* 하단 운영 정보 */
+
+footer {
+background: #fff;
+border-top: 1px solid #d9dfe2;
+color: #1E2127;
+text-align: center;
+padding: 22px 20px;
+font-size: .88rem;
+}
+
+footer img {
+margin-bottom: 8px;
+}
+
+footer a {
+color: #C0DAE2;
+}
+
+[hidden] {
+display: none !important;
+}
+
+/* 작은 화면 바로가기 */
+
+@media (max-width: 1100px) {
+.nav-wide {
+display: none;
+}
+
+.nav-small {
+display: block;
+}
+}
+
+/* 모바일 표 및 본문 */
+
+@media (max-width: 760px) {
+header {
+padding: 24px 16px;
+}
+
+main {
+padding: 0 12px 26px;
+}
+
+section {
+padding: 17px 13px;
+margin: 18px 0;
+border-radius: 10px;
+}
+
+h2 {
+font-size: 1.18rem;
+}
+
+.lesson summary {
+padding: 12px;
+}
+
+.lesson-body {
+padding: 12px;
+}
+
+table, tbody, tr, td {
+display: block;
+width: 100%;
+}
+
+thead {
+position: absolute;
+width: 1px;
+height: 1px;
+padding: 0;
+margin: -1px;
+overflow: hidden;
+clip-path: inset(50%);
+white-space: nowrap;
+}
+
+tbody tr {
+border: 1px solid var(--line);
+border-radius: 8px;
+margin: 10px 0;
+padding: 5px 10px;
+}
+
+td {
+border: 0;
+border-bottom: 1px solid var(--line);
+display: grid;
+grid-template-columns: minmax(0, 34%) minmax(0, 1fr);
+gap: 9px;
+padding: 8px 0;
+}
+
+td:last-child {
+border: 0;
+}
+
+td::before {
+content: attr(data-label);
+font-weight: 700;
+color: var(--link);
+}
+
+.nav-small .nav-links a {
+min-width: 0;
+}
+}
+
+/* 과정 목표와 자기 점검 */
+
+.goal-count {
+font-weight: 700;
+color: var(--link);
+}
+
+.goal-table .goal-check-cell {
+vertical-align: middle;
+}
+
+/* 체크박스의 터치 영역은 가로·세로 44px 이상 */
+
+.goal-touch {
+display: flex;
+align-items: center;
+justify-content: center;
+min-width: 44px;
+min-height: 44px;
+width: 100%;
+cursor: pointer;
+border: 1px solid var(--line);
+border-radius: 8px;
+background: var(--paper);
+}
+
+.goal-touch input {
+width: 22px;
+height: 22px;
+margin: 0;
+accent-color: var(--link);
+cursor: pointer;
+}
+
+/* 시작과 마무리 기록 입력 칸 */
+
+.goal-note {
+margin: 16px 0;
+}
+
+.goal-note label {
+display: block;
+font-weight: 650;
+margin-bottom: 6px;
+}
+
+.goal-note textarea {
+display: block;
+width: 100%;
+min-width: 0;
+min-height: 100px;
+resize: vertical;
+padding: 10px 12px;
+border: 1px solid var(--line);
+border-radius: 8px;
+background: var(--bg);
+color: var(--ink);
+font: inherit;
+}
+
+.goal-note textarea:focus-visible {
+outline: 3px solid var(--focus);
+outline-offset: 3px;
+}
+
+/* PC 목표 표의 칸 너비 */
+
+@media (min-width: 761px) {
+.goal-table th:nth-child(1) {
+width: 7%;
+}
+
+.goal-table th:nth-child(2) {
+width: 20%;
+}
+
+.goal-table th:nth-child(3) {
+width: 37%;
+}
+
+.goal-table th:nth-child(4) {
+width: 14%;
+}
+
+.goal-table th:nth-child(5),
+.goal-table th:nth-child(6) {
+width: 11%;
+text-align: center;
+}
+}
+
+/* 휴대폰 목표 표의 체크 칸 */
+
+@media (max-width: 760px) {
+.goal-table .goal-check-cell {
+align-items: center;
+}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="inner">
+<p>한국영상대학교 직원 AI 교육 · 2026. 12. 30.(수)~31.(목) · 09:00~17:00</p>
+<h1>AI 기반 행정업무 실무 과정</h1>
+</div>
+</header>
+
+<nav aria-label="섹션 바로가기">
+<div class="nav-inner">
+<div id="navWide" class="nav-wide"></div>
+<details class="nav-small" id="navSmall">
+<summary>섹션 바로가기</summary>
+<div id="navLinks" class="nav-links"></div>
+</details>
+</div>
+</nav>
+
+<main id="main"></main>
+
+<footer>
+<img src="./assets/mindcanvas-logo.svg" alt="MindCanvas" width="132"><br>
+한국영상대학교 · 마인드캔버스 강사 김준호 · 자료 기준일 2026. 11. 30.<br>
+© 2026 MindCanvas. All rights reserved.
+</footer>
+
+<noscript>
+<p>이 사이트를 사용하려면 JavaScript를 켜 주세요.</p>
+</noscript>
+
+<!--
+첨부 자료 원문.
+지시문과 양식의 문장 및 줄바꿈을 그대로 보존합니다.
+-->
+
+<script type="text/plain" id="source">
+# 한국영상대학교 직원 AI 교육 · 과정 안내·실습 사이트 내용 자료
+
+
+## 1. 과정 정보
+- 과정명: AI 기반 행정업무 실무 과정
+- 부제: AI에게 업무를 지시·위임하고 결과를 검토하는 실무
+- 대상: 한국영상대학교 직원 (부서 무관)
+- 기간: 2일 · 14시간 (1일 7시간, 09:00~17:00, 점심 12:00~13:00)
+- 방식: 대면 실습형 · 개인 노트북 · 개인 Google 계정
+- 강사: (주)마인드캔버스 김준호
+- 자료 기준일: 2026. 11. 30. (도구 화면과 조건은 바뀔 수 있음)
+- 교육 일자: 1일차 2026. 12. 30.(수) · 2일차 2026. 12. 31.(목)
+
+## 2. 이틀 동안 만드는 결과물
+| 번호 | 결과물 | 만드는 때 | 워크북 | 설명 |
+|---|---|---|---|---|
+| ① | 업무 AI 접목 기술서 | 1일차 3교시 | 1쪽, 3~4쪽 | 반복 업무 1건을 단계로 나누고, 단계마다 AI에게 위임할 정도(위임 단계)와 확인 방법을 정한 1쪽 문서 |
+| ② | 근거형 안내 자료 | 1일차 4교시 | 5쪽 | 부서 공개 자료만 보고 답하는 노트북과 근거가 표시된 FAQ 5문항 |
+| ③ | 업무 도구 1차 공유 링크 | 1일차 5~6교시 | 6~7쪽 | 기술서를 바탕으로 말로 만든 부서 업무 도구(가상 자료)와 공유 링크 |
+| ④ | 검수표와 자료표 | 2일차 1~2교시 | 9~10쪽 | 에이전트에게 위임한 자료 조사 결과를 출처와 대조해 판정한 검수표와, 통과한 항목만 남긴 자료표 |
+| ⑤ | 업무 도구 완성본 | 2일차 3~7교시 | 11~16쪽 | 자료표를 넣고 기능을 더한 업무 도구 공유 링크, 사용설명서와 사용설명서 스킬, 운영 규칙, 4주 실행 계획 |
+
+앞에서 만든 결과물이 다음 교시의 재료가 됩니다. 결과물을 못 만들었으면 강사 예시 자료로 다음 단계를 진행합니다.
+
+## 3. 교시표
+### 1일차 · AI에게 말로 일을 시키고, 근거로 답하게 합니다
+| 교시 | 시간 | 교시 제목 | 결과물 | 도구 | 워크북 |
+|---|---|---|---|---|---|
+| 1 | 09:00~09:50 | AI 활용 방식의 변화와 업무 진단 시작 | 반복 업무 3가지 단계 목록 | Gemini 앱(Chat) | 1쪽 |
+| 2 | 10:00~10:50 | 생성형 AI의 작동 원리와 업무 지시문 작성 | 실험 기록, 지시문 카드 3장 | Gemini 앱(Chat) | 2쪽 |
+| 3 | 11:00~11:50 | 업무 단계별 AI 위임 판단과 기술서 작성 | ① 업무 AI 접목 기술서 | Gemini 앱(Chat) | 3~4쪽 |
+| 점심 | 12:00~13:00 | 점심 | | | |
+| 4 | 13:00~13:50 | 공개 자료 기반 답변(근거형 AI) | ② 근거형 안내 자료 | Gemini 노트북 | 5쪽 |
+| 5 | 14:00~14:50 | 대화형 개발로 업무 도구 만들기 | 업무 도구 1차 | Google AI Studio 빌드 | 6쪽 |
+| 6 | 15:00~15:50 | 업무 도구 기능 추가, 시험, 공유 | ③ 업무 도구 1차 공유 링크 | Google AI Studio 빌드 | 7쪽 |
+| 7 | 16:00~16:50 | 결과물 상호 검토와 2일차 조사 위임 시작 | 내일 완성할 도구, 조사 태스크 시작 | Gemini 앱, Gemini 태스크 | 8쪽 |
+
+### 2일차 · 에이전트로 모은 자료를 넣어 업무 도구를 완성합니다
+| 교시 | 시간 | 교시 제목 | 결과물 | 도구 | 워크북 |
+|---|---|---|---|---|---|
+| 1 | 09:00~09:50 | 에이전트 조사 위임과 작업 지시서 | 작업 지시서, 위임 결과 | Gemini 태스크, Gemini 앱(Chat) | 9쪽 |
+| 2 | 10:00~10:50 | 위임 결과 검수: 함정 찾기 | ④ 검수표와 자료표 | Gemini 앱(Chat) | 10쪽 |
+| 3 | 11:00~11:50 | 업무 도구 2차 설계 | 4W 문제 캔버스, 화면 설계 | Gemini 앱(Chat) | 11~12쪽 |
+| 점심 | 12:00~13:00 | 점심 | | | |
+| 4 | 13:00~13:50 | 빌드 1: 자료 넣기와 핵심 화면 | 업무 도구 2차(자료 반영) | Google AI Studio 빌드 | 13쪽 |
+| 5 | 14:00~14:50 | 빌드 2: 기능 추가와 사용 시험 | 업무 도구 2차(기능 완성) | Google AI Studio 빌드 | 14쪽 |
+| 6 | 15:00~15:50 | 완성과 공유, 사용설명서 스킬 | 공유 링크, 사용설명서, 운영 규칙 | AI Studio, Gemini 스킬 | 15쪽 |
+| 7 | 16:00~16:50 | 시연회와 4주 실행 계획 | ⑤ 업무 도구 완성본, 4주 실행 계획 | 전체 | 16쪽 |
+
+## 4. 교시별 실습 안내와 지시문 원문
+실습 안내의 ‘지시 4종’은 1일차 오전에 원문(쓸 지시문)·택1(고를 소재)·시간·완료 기준, 1일차 오후에 틀(채울 칸)·고르기·시간·완료 기준, 2일차에 목표·조건·시간·완료 기준입니다. 지시문을 점점 직접 씁니다. 2일차의 ‘막히면 보는 예시’는 그대로 붙여 넣지 말고 내 문장과 비교할 때 씁니다.
+
+### 1일차 1교시 · 반복 업무 단계 목록 (워크북 1쪽)
+- 택1: 내 업무 3가지. 없으면 예시: 입학 문의 답변, 학사 일정 공지, 장학 신청 안내, 생활관 입사 안내, 장비 대여 관리
+- 시간: 25분
+- 완료 기준: 업무 3가지 × 단계 4개 이상인 표, 개인정보 없음, 표를 내 문서에 저장
+- 막히면: “질문이 어려워요. 예시를 들어 주세요.”라고 AI에게 먼저 묻습니다.
+- 지시문 원문 (Gemini 앱 Chat, [부서명]만 바꿈):
+```
+나는 한국영상대학교 [부서명] 직원입니다. 한 달에 가장 많이 반복하는 업무 3가지를 단계별로 정리하려고 합니다.
+바로 정리하지 말고, 필요한 질문을 한 번에 하나씩, 5개까지 해 주세요.
+질문이 끝나면 업무마다 단계, 하는 사람, 쓰는 자료, 걸리는 시간을 표로 정리해 주세요.
+학생 이름·연락처 같은 개인정보는 넣지 않겠습니다.
+```
+
+### 1일차 2교시 · 실험 기록과 지시문 카드 3장 (워크북 2쪽)
+- 실험 4개 (예측하고, 직접 해 보고, 이유를 찾습니다. 1~3번은 짝과 나눠 5분):
+  1. 새 대화 3개에 같은 질문 “우리 부서 업무를 한 문장으로 소개해 주세요” → 세 답이 같을까? (다음 말 예측)
+  2. 대화 A에서 내 이름을 말하고, 새 대화 B에서 “제 이름이 뭐죠?” → 기억할까? (컨텍스트 창)
+  3. 자료 없이 “우리 학교 휴학 신청 기한과 근거 조항은?” → 모른다고 할까? (환각)
+  4. 강사 시연: 같은 질문을 Chat과 노트북(모집요강만 올림)에 → 답이 같을까? (하네스)
+- 지시문 카드 = 역할(Role) · 목표(Goal) · 맥락(Context) + 형식 · 제약. RGC를 먼저 적고, 형식과 제약은 결과를 보고 한 줄씩 더합니다.
+- 택1: 1교시 업무 3가지에서 1장씩, 또는 한 업무의 단계에서 3장
+- 시간: 20분
+- 완료 기준: 카드 3장, 새 대화에 다시 넣어도 같은 형식으로 나옴, 개인정보 없음
+- 카드 양식 (복사해서 채움):
+```
+역할:
+목표:
+맥락:
+형식:
+제약:
+```
+- 부서별 예시(가상):
+  - 입학홍보 · 역할: 입학홍보팀 상담 담당자 · 목표: 성인학습자용 전형 안내 문자 3문장 · 제약: 모집요강에 없는 내용은 쓰지 않음
+  - 학사·교무 · 역할: 교무팀 학사 담당자 · 목표: 다음 학기 학사일정 공지문 1건 · 제약: 학사일정표의 날짜만 씀
+  - 학생지원·장학 · 역할: 학생지원팀 장학 담당자 · 목표: 신입생 교내 장학 신청 안내 문자 · 제약: 금액은 쓰지 않음
+  - 창작지원실 · 역할: 창작지원실 장비 담당자 · 목표: 장비 반납 안내 문구 2문장 · 제약: 반납 기한은 [날짜]로 비워 둠
+
+### 1일차 3교시 · 업무 AI 접목 기술서 (결과물 ①, 워크북 3~4쪽)
+- 택1: 1교시 업무 3가지 중 1건. 표가 없으면 예시 표(입학 문의 답변)
+- 시간: 30분
+- 완료 기준: 6개 항목 모두, 단계마다 위임 단계와 이유, 개인정보 없음, PDF 제출
+- PDF 저장: 답변 아래 공유·내보내기 → Docs로 내보내기 → 파일 → 다운로드 → PDF
+- 지시문 원문 (1교시 대화창에 이어서. 새 대화이면 1교시 표를 붙여 넣음):
+```
+아래는 내 업무 [업무 이름]의 단계 목록입니다. [1교시 표 붙여 넣기]
+단계마다 AI 위임 단계(0~4)를 정하려고 합니다. 판단 기준은 근거 자료가 있는지, 결과를 확인할 수 있는지, 틀렸을 때 되돌릴 수 있는지입니다.
+단계마다 판단에 필요한 질문을 한 번에 하나씩 해 주세요.
+질문이 끝나면 다음 6개 항목으로 1쪽 기술서를 써 주세요: 업무 이름과 담당 부서, 현재 처리 단계와 시간, 단계별 위임 단계와 이유, 쓸 AI 도구, 확인 방법과 확인 담당, AI에 넣지 않을 정보.
+위임 단계는 내가 최종으로 정합니다.
+```
+
+### 1일차 4교시 · 노트북 자료 목록과 FAQ (결과물 ②, 워크북 5쪽)
+- 순서: gemini.google.com 왼쪽 메뉴 노트북(Notebooks) › 새 노트북 → 이름: [부서] 안내 근거 노트 → 자료 추가(파일, Drive, 웹사이트, 복사한 글) → 질문하고 답의 근거 표시 확인
+- 올리지 않을 자료: 학생 이름·학번·연락처가 담긴 명단과 상담 기록, 내부 결재·회의 자료, 공개 전 공고·예산 자료
+- 택1: 내 부서 공개 자료 3~5건. 없으면 강사 자료 묶음
+- 시간: 30분
+- 완료 기준: 5문항 모두 근거 표시, 1건은 원문을 열어 대조, 시험 질문에 ‘자료에 없음’ 확인, 표를 문서로 저장
+- 시험 질문 예: “2028학년도 모집 일정은 언제인가요?” → 기대하는 답: ‘자료에 없음’
+- [대상] 예: 수험생, 학부모, 성인학습자, 재학생, 외국인 학생
+- 지시문 원문 (노트북 질문 창):
+```
+이 노트북에 올린 자료만 보고, [대상]이 자주 묻는 질문 5개와 답을 표로 만들어 주세요.
+표의 열은 번호, 질문, 답, 근거(자료 이름과 쪽)로 해 주세요.
+자료에 없는 내용은 추측하지 말고 ‘자료에 없음’이라고 써 주세요.
+답에 날짜·금액이 나오면 원문 문장을 함께 적어 주세요.
+```
+
+### 1일차 5교시 · 업무 도구 1차 (워크북 6쪽)
+- 순서: aistudio.google.com › Build → 입력창 아래 모드에서 Plan 선택 → 요청을 넣고 AI의 질문에 답함 → 계획서를 읽고 Proceed(진행)·Revise(수정)·Reject(취소)
+- 기술서 PDF는 입력창의 + 버튼으로 첨부합니다. 첨부가 안 되면 내용을 복사해 붙여 넣습니다.
+- 요청 틀 네 칸 (내 문장으로 채움):
+  1. 돕는 업무: 어느 부서의 어떤 업무를, 누가 쓰는 화면인가 (기술서 첨부)
+  2. 첫 기능 1개: 무엇을 입력하면 무엇이 보이는가
+  3. 시험 자료: 가상 자료 몇 건, 어떤 항목으로. 내일 실제 자료로 바꿉니다
+  4. 넣지 않을 것: 개인정보, 로그인, 결제, 외부 API 키
+  - 마지막 줄: “만들기 전에 필요한 질문을 하고 계획을 먼저 보여 주세요.”
+- 고르기: 내일 완성할 도구. 공개 자료를 넣으면 부서에서 바로 쓸 수 있는 도구를 기술서의 3단계 업무에서 고릅니다. 예: 전형 안내 도구 · 장학 확인 도구 · 장비 대여 도구 · 공고 확인 도구
+- 계획서 검토 3가지: 계획이 업무 순서와 같은가 / AI가 임의로 정한 내용이 있는가 / 반드시 고칠 부분이 있는가 (고칠 점은 Revise에 문장으로)
+- 시간: 30분
+- 완료 기준: 계획서 진행 또는 수정, 가상 데이터로 기능 1개 동작 확인, 화면 캡처 저장
+- 막히면 보는 예시 문장 ([ ] 칸은 직접 채움):
+```
+첨부한 기술서는 한국영상대학교 [부서] [업무 이름]의 기술서입니다. 이 업무를 돕는 웹 화면을 만들려고 합니다.
+첫 화면에는 [기능 1개]만 만들어 주세요. 화면 글자는 한국어로 해 주세요.
+시험용 가상 데이터 5건을 넣고, 실제 이름·연락처 같은 개인정보는 넣지 마세요.
+로그인, 결제, 외부 API 키가 필요한 기능은 넣지 마세요.
+만들기 전에 필요한 질문을 하고 계획을 먼저 보여 주세요.
+```
+
+### 1일차 6교시 · 기능 추가와 공유 전 점검 (결과물 ③, 워크북 7쪽)
+- 요청 문장 틀 (내 문장으로 채움, 요청 하나에 기능 하나):
+```
+[기능]을 추가해 줘. [언제, 어떻게 동작하는가].
+```
+- 택1: 목록, 검색, 상태 표시, 확인 체크 중 1~2개
+- 시간: 30분
+- 완료 기준: 기능마다 시험 1회, 점검 3가지 화면 반영, 공유 링크를 제출 양식에 붙여 넣기
+- 화면이 망가지면 직전 요청 아래 Checkpoint에서 Restore를 누릅니다. 새 기능을 넣을 때는 ‘기존 기능은 그대로 두고’를 앞에 붙입니다.
+- 증상 문장 양식 (막히면 세 부분으로 나눠 AI에게 말함. 오류 문구가 보이면 그대로 복사해 함께 붙여 넣음):
+```
+[무엇을 했더니] [무엇이 일어났고] [원래 무엇을 기대했는지]
+```
+  - 예: 반납일을 대여일보다 앞 날짜로 넣고 저장을 눌렀더니 / 그대로 저장되어 목록에 올라갑니다. / 경고가 나오고 저장되지 않아야 합니다.
+- 공유 전 점검 3가지 (세 가지가 화면에 들어간 뒤 공유):
+  1. 넣지 않을 정보: 화면과 가상 데이터에 실제 이름·학번·연락처가 없다 (기술서 6번과 대조)
+  2. AI 사용 표시: 화면 위나 아래에 ‘AI로 만든 시험용 도구’를 표시했다
+  3. 이용 규칙 3줄을 화면에 넣었다
+- 이용 규칙 3줄 (복사해서 화면에 넣음):
+```
+시험용 도구이며, 결과는 담당자가 확인한 뒤 씁니다.
+학생 이름·학번·연락처를 입력하지 마세요.
+문의: [부서] [연락처]
+```
+
+### 1일차 7교시 · 상호 검토와 내일 완성할 도구 (워크북 8쪽)
+- 상호 검토: 다른 사람의 도구를 써 보고 좋은 점 1개, 고칠 점 1개(증상 문장으로)를 남깁니다.
+- 내일 완성할 도구 고르기 · 네 가지 모두 ‘예’:
+  - 공개 자료를 넣으면 부서에서 바로 쓸 수 있다
+  - 자료를 공식 홈페이지·공고에서 찾을 수 있다
+  - 자료가 맞는지 내가 확인할 수 있다
+  - 개인정보 없이 만들 수 있다
+- 도구와 자료 예 (가상): 입학홍보 · 전형 안내 도구(전형별 지원 자격과 일정) / 장학 · 장학 확인 도구(교내외 장학 조건과 기한) / 창작지원실 · 장비 대여 도구(타 대학 대여 규정 비교) / 산학협력 · 공고 확인 도구(이번 달 지원사업 공고)
+- 조사 위임 시작 (퇴근 전): gemini.google.com 입력창 아래 Task → 한 문장 요청(예: “다른 전문대학의 만학도 장학 제도를 조사해 주세요.”) → 계획이 나오면 고치지 말고 “계획대로 진행해 주세요”
+  - 일부러 조건을 적지 않습니다. 내일 아침 AI가 스스로 정한 것을 찾아보는 실험 재료입니다. 넣은 문장을 워크북 8쪽에 그대로 적어 둡니다.
+- 1일차 오늘의 세 문장:
+  1. AI는 지시문과 함께 넣은 내용만 보고 답합니다.
+  2. 업무 단계마다 위임 단계와 확인 방법을 함께 정합니다.
+  3. 자료에 없으면 ‘자료에 없음’이라고 답하게 해야 업무에 쓸 수 있습니다.
+
+### 2일차 1교시 · 비교 실험과 작업 지시서 (워크북 9쪽)
+- 비교 실험 (10분): 어제 태스크에 넣은 한 문장을 새 Chat에도 그대로 넣고, 두 결과를 나란히 엽니다.
+  - 먼저 예측: A 거의 같다 · B 태스크가 길기만 하다 · C 조사 범위와 출처가 다르다
+  - 비교할 것 세 줄: 시작 전에 계획을 보여 주거나 되물었는가 / AI가 임의로 정한 범위(대학 수, 기간, 대상) / 출처 수와 출처 종류(공식·비공식)
+- 작업 지시서 다섯 칸: 목표(무엇을 끝내면 되는가) · 자료(어디서 찾는가) · 단계(어떤 순서로 하는가) · 결과물 형식(어떤 모양으로 받는가, 표의 열 이름까지) · 확인 지점(어디서 멈추고 묻는가)
+- 목표: 실험에서 찾은 ‘AI가 임의로 정한 것’을 모두 칸으로 고정한 지시서로, 도구에 넣을 자료를 다시 조사하게 합니다.
+- 조건: 공식 출처 지정, 결과는 표(열 이름까지), 시작 전 계획 확인, 개인정보 없음
+- 시간: 21분 (쓰기 10분, 위임과 계획 검토 11분)
+- 완료 기준: 다섯 칸 작성, 계획을 검토해 승인 또는 수정 1회, 실행 시작
+- 계획 검토 3가지: 계획이 실제 업무 순서와 같은가 / AI가 임의로 정한 내용(범위, 대상, 자료) / 반드시 고칠 부분
+- 막히면 보는 1교시 예시 (정시 모집 일정 조사, 그대로 붙여 넣지 말고 내 지시서와 비교):
+```
+목표: 2027학년도 전문대학 정시 모집 일정표와 FAQ 8문항 답변 초안
+자료: 한국전문대학교육협의회 등 공식 자료, 한국영상대학교 모집요강
+단계: 공동 일정 조사 → 학교 일정 확인 → FAQ 작성
+결과물 형식: 일정표(구분, 공동 일정, 학교 일정, 출처)와 FAQ 표
+확인 지점: 시작 전에 작업 계획을 먼저 보여 주세요. 공식 자료에 없는 내용은 [확인 필요]로 표시해 주세요.
+```
+- 승인할 때 예: “계획대로 진행해 주세요. 결과는 대화창에 표로 보여 주세요.” · 수정할 때 예: “2단계에서 비공식 블로그 자료는 빼 주세요.”
+- 결과는 2교시 시작 때 엽니다.
+
+### 2일차 2교시 · 검수표와 자료표 (결과물 ④, 워크북 10쪽)
+- 팀 대항 함정 찾기 (12분): 태스크가 만든 10줄 결과표에 강사가 오류 3개를 섞었습니다. 출처를 열어 대조하고, 원문의 어느 줄과 다른지 적어야 1점입니다.
+- 출처 대조 순서: 숫자·날짜가 있는 항목 고르기 → 결과에 붙은 출처를 직접 열기 → 원문에서 같은 숫자·날짜 찾기 → 학년도·작성일이 지시서와 맞는지 확인
+- 목표: 1교시 위임 결과를 검수표로 판정하고, 통과한 항목만 남긴 자료표를 만듭니다.
+- 조건: 출처를 직접 열어 대조, 학년도·숫자 우선, 판정은 통과·보완·삭제
+- 시간: 22분 (검수 15분, 자료표 정리 7분)
+- 완료 기준: 판정 8항목 이상, 직접 대조 3건 이상, 자료표에 출처 열 포함
+- 판정: 통과(원문과 일치) · 보완(고치거나 추가 확인 필요) · 삭제(출처가 없거나 원문과 다름). 판정은 담당자가 합니다.
+- 검수표 열: 번호 · 항목 · 출처 · 직접 확인 · 판정 · 조치
+- 자료표: 통과한 항목만 남깁니다. 열 이름은 도구 화면에 들어갈 항목과 같게 하고, 출처와 확인 날짜 열을 꼭 넣습니다. ‘이 표만 보고 도구 화면을 채울 수 있는가’로 확인합니다.
+- 결과가 없거나 이용 한도에 걸리면 강사 예비 자료표를 씁니다.
+
+### 2일차 3교시 · 사용 시험, 4W 문제 캔버스, 화면 설계 (워크북 11~12쪽)
+- 사용 시험 (15분): 다른 부서 사람과 짝을 짓고 어제 공유 링크를 건넵니다. 3분 동안 만든 사람은 설명하지 않고 봅니다. 어디서 멈췄는가, 무엇을 찾았는가, 무엇이라고 말했는가를 적습니다. 짝을 바꿔 한 번 더 합니다.
+- 4W 문제 캔버스 (AI 프로젝트 사이클의 문제 정의 단계):
+  - 누가(Who): 이 문제를 겪는 사람은 누구이고, 그들에 대해 무엇을 아는가
+  - 무엇이(What): 문제는 무엇이고, 문제라는 근거는 무엇인가
+  - 어디서(Where): 문제가 생기는 상황과 장소는 어디인가
+  - 왜(Why): 이 문제를 풀면 그 사람들에게 어떤 이점이 있는가
+- 문제 진술문 (4W를 한 문장으로):
+```
+[누가]는 [어디서·어떤 상황]에서 [무엇이] 문제입니다. 이상적인 해결책은 [왜·이점]을 줍니다.
+```
+- 화면 3개: 첫 화면(무엇을 하는 도구인지 바로 아는 화면) · 핵심 화면(자료표의 내용을 찾고 보는 화면) · 결과 화면(출력·복사·안내처럼 일을 끝내는 화면). 칸마다 버튼과 보이는 내용을 적습니다.
+- 목표: 사용 시험에서 들은 불편 3가지로 4W 문제 캔버스와 문제 진술문을 쓰고, 그것을 해결하는 화면 3개를 정합니다.
+- 조건: 자료표의 열만으로 화면을 채울 수 있을 것, 로그인·결제·개인정보 기능 없음
+- 시간: 22분 (4W 8분, 화면 설계 8분, AI 검토와 수정 6분)
+- 완료 기준: 4W 네 칸과 문제 진술문, 화면 3개(버튼과 내용), 불편 3가지가 어느 화면에서 해결되는지 표시
+- 4W를 혼자 쓰기 어려우면 Chat에서 시작하는 문장:
+```
+4W 문제 캔버스를 쓰려고 합니다. 질문을 하나씩 해 주세요.
+```
+- AI 설계 검토 (Chat에 4W와 화면 3개를 붙여 넣고 함께 보냄. 오늘 원문으로 드리는 유일한 문장):
+```
+이 설계대로 만들면 처음 쓰는 사람이 막힐 곳 3가지와, 자료표에 없어서 화면을 채울 수 없는 항목을 찾아 주세요.
+```
+- 막히면 보는 3교시 예시 (창작지원실 장비 대여, 가상): 누가 · 창작지원실 담당자, 장비를 빌리는 학생 / 무엇이 · 중복 대여와 반납 확인 연락 반복(주 20건 안팎) / 어디서 · 학기 초와 마감 주, 종이·메신저로 신청할 때 / 왜 · 확인 연락이 줄고, 학생은 대여 가능일을 바로 봄 → 필요한 기능: 날짜별 대여 현황표, 반납 예정 목록
+
+### 2일차 4교시 · 자료 넣기, 핵심 화면, 버그 사냥 (워크북 13쪽)
+- 자료표를 넣을 때 지정할 세 가지: 형식(열 이름이 있는 표를 붙여 넣고 “이 표의 열을 그대로 데이터로 쓰세요”) · 범위(“표에 없는 내용은 만들지 말고 빈칸으로 두세요”) · 출처(항목마다 출처와 확인 날짜가 화면에 보이게)
+- 목표: 어제 만든 도구의 가상 자료를 검수한 자료표로 바꾸고, 3교시에 설계한 핵심 화면을 만듭니다.
+- 조건: Plan 모드로 계획 먼저 확인, 요청 하나에 기능 하나, 표에 없는 내용은 빈칸
+- 시간: 27분 (자료 바꾸기 12분, 핵심 화면 15분)
+- 완료 기준: 가상 자료가 모두 바뀜, 핵심 화면 동작, 항목마다 출처 표시, 체크포인트 저장
+- 바뀐 화면에서 자료 3개를 골라 자료표와 같은지 직접 확인합니다.
+- 막히면: 증상 문장으로 다시 요청 → 그래도 안 되면 체크포인트로 되돌리기
+- 막히면 보는 4교시 예시 (그대로 붙여 넣지 말고 내 요청과 비교):
+```
+아래 표는 검수를 마친 [자료 이름] 자료표입니다. [자료표 붙여 넣기]
+지금 앱의 가상 데이터를 이 표로 바꿔 주세요. 이 표의 열을 그대로 데이터로 쓰세요.
+표에 없는 내용은 만들지 말고 빈칸으로 두세요. 항목마다 출처와 확인 날짜가 보이게 해 주세요.
+기존 기능은 그대로 두고, 바꾸기 전에 계획을 먼저 보여 주세요.
+```
+- 버그 사냥 (15분): 고장 낸 앱 3개를 열어 Remix하고, 코드는 보지 않고 증상 문장으로만 고칩니다. 요청은 앱마다 2번까지, 고친 앱 수를 셉니다.
+  - 앱 1 · 검색 결과가 안 나옴: 강사가 수업 시간에 주소를 안내합니다
+  - 앱 2 · 날짜 순서가 틀림: 강사가 수업 시간에 주소를 안내합니다
+  - 앱 3 · 저장이 안 됨: 강사가 수업 시간에 주소를 안내합니다
+- 증상 문장:
+```
+[무엇을 했을 때] [무엇이 나와야 하는데] [무엇이 나옵니다]. 다른 기능은 바꾸지 마세요.
+```
+
+### 2일차 5교시 · 기능 추가와 짝 시험 (워크북 14쪽)
+- 기능 고르기 (검색·필터·출력 중 2개): 검색은 어느 열에서 찾는가, 필터는 어떤 조건을 고르게 하는가, 출력은 받는 사람이 무엇을 보는가를 정해서 요청합니다.
+- 목표: 고른 기능 2개를 넣어, 3교시 사용 시험에서 들은 불편 3가지를 해결합니다.
+- 조건: 요청 하나에 기능 하나, 넣을 때마다 3번 눌러 보기, 체크포인트 저장
+- 시간: 25분 (기능마다 12분 안팎)
+- 완료 기준: 기능 2개 동작, 불편 3가지 중 2가지 이상 해결, 자료표 내용이 그대로 유지
+- 막히면: 증상 문장 → 체크포인트로 되돌리기 → 아래 예시
+- 막히면 보는 5교시 예시 (그대로 붙여 넣지 말고 내 요청과 비교):
+```
+기존 기능과 자료는 그대로 두고, [검색·필터·출력 중 1개]만 추가해 주세요.
+[어느 열에서 찾는가 / 어떤 조건을 고르게 하는가 / 받는 사람이 무엇을 보는가].
+바꾸기 전에 계획을 먼저 보여 주세요.
+```
+- 짝 사용 시험 (17분): 짝에게 내 도구로 끝낼 일 하나를 줍니다(1분). 3분 동안 말없이 보며 끝냈는지, 어디서 멈췄는지 적습니다. 멈춘 곳 1개를 4분 안에 증상 문장으로 고칩니다. 서로 바꿔서 한 번씩 합니다.
+- 끝내지 못한 일은 6교시 사용설명서에, 넣지 못한 기능은 7교시 4주 실행 계획에 적습니다.
+
+### 2일차 6교시 · 공유, 사용설명서 스킬, 운영 규칙 (워크북 15쪽)
+- 공유 전 점검 3가지 (모두 확인한 뒤 AI Studio의 Share로 공유 링크. Publish는 쓰지 않음):
+  1. 넣지 않을 정보: 학생 이름·학번·연락처·성적, 상담 기록, 내부 결재 문서가 화면과 자료표에 없다
+  2. AI 사용 표시: ‘AI로 만든 도구, 담당자 확인 [날짜]’ 문구가 첫 화면에 있다
+  3. 자료 기준일과 출처: 항목마다 출처와 확인 날짜가 보이고, 자료가 바뀌면 고칠 사람이 정해져 있다
+- 스킬 만들기: Gemini 스킬 메뉴 › Create → Create manually → 이름·설명·지시문 입력 후 저장 → 새 대화 입력창에서 @를 입력하고 스킬 이름을 골라 부름
+- 사용설명서 목차 5개: 무엇을 하는 도구인가 / 누가, 언제 쓰는가 / 사용 순서 3단계 / 입력하면 안 되는 정보 / 문의처와 확인 담당
+- 목표: 공유 링크를 만들고, ‘사용설명서 작성’ 스킬로 내 도구의 설명서 1쪽을 쓰고, 운영 규칙 3항목을 정합니다.
+- 조건: 스킬 지시문은 직접 씀(목차 5개 사용), 모르는 내용은 [확인 필요]
+- 시간: 33분 (공유 8분, 스킬과 설명서 15분, 운영 규칙 10분)
+- 완료 기준: 공유 링크, 스킬을 @로 불러 쓴 설명서 1쪽, [확인 필요] 직접 채움, 운영 규칙 3항목
+- 스킬은 짝의 도구로도 한 번 시험합니다. 다른 도구에서도 같은 목차가 나오면 성공입니다.
+- 막히면 보는 6교시 예시 (스킬 지시문을 쓸 때 참고):
+```
+아래는 내가 만든 [업무 도구]의 기술서와 4W 문제 캔버스입니다. [붙여 넣기]
+이 도구를 처음 쓰는 부서 직원을 위한 사용설명서 1쪽을 써 주세요.
+목차는 무엇을 하는 도구인가, 누가·언제 쓰는가, 사용 순서 3단계, 입력하면 안 되는 정보, 문의처와 확인 담당으로 해 주세요.
+모르는 내용은 [확인 필요]로 남겨 주세요.
+```
+- 부서 운영 규칙 세 항목: 1 AI에 넣지 않을 정보 / 2 확인 담당 / 3 AI 사용 표시
+- 운영 규칙 예 (가상, 입학홍보팀): ① 지원자 개인정보와 상담 기록은 AI에 넣지 않는다. ② AI가 쓴 답변 초안은 담당자가 모집요강과 대조한 뒤 발송한다. ③ 지원자에게 공개하는 AI 도구에는 ‘AI 활용 안내, 담당자 확인’ 문구를 표시한다.
+- AI 기본법(2026. 1. 22. 시행)의 투명성 의무는 AI 제품·서비스를 제공하는 인공지능사업자에게 있습니다. 학교가 만든 도구를 학생·외부에 제공하는 경우 해당 여부는 학교 법무 담당과 확인합니다.
+
+### 2일차 7교시 · 시연회와 4주 실행 계획 (결과물 ⑤, 워크북 16쪽)
+- 시연회 (12분): 내 도구와 사용설명서를 화면에 띄워 두고 자리를 비웁니다. 다른 부서 자리에서 설명서만 보고 일 하나를 4분 안에 끝내 봅니다. 세 자리를 돌며 ‘끝냈다/못 끝냈다’와 막힌 곳 한 줄을 쪽지에 남깁니다. 돌아와서 ‘못 끝냈다’가 나온 곳을 사용설명서에 한 줄 고칩니다.
+- 대표 시연 (대표 2~3명, 1인 3분): 어떤 업무의 어떤 불편을 푸는 도구인지 한 문장 → 정해진 일 하나를 처음부터 끝까지 → 자료를 어디서 모았고 어떻게 검수했는지 한 문장. 듣는 사람은 우리 부서에 가져갈 점 1개를 적습니다.
+- 4주 실행 계획:
+  - 1주: 완성한 업무 도구를 실제 업무 1건에 사용 / 기록: 사용 횟수, 건당 걸린 시간
+  - 2주: 자료표의 기준일을 확인하고 바뀐 자료를 고침 / 기록: 보완·삭제 항목 수
+  - 3주: 부서 동료 1명에게 사용설명서와 함께 공유 / 기록: 동료 의견 1개
+  - 4주: 교육 전후 걸린 시간을 비교하고 운영 규칙 확정 / 기록: 건당 시간 변화, 확정한 규칙
+- 4주 뒤에 ‘어디까지 위임했고, 어디서 확인했는지’를 다시 한 줄로 적습니다.
+- 2일차 오늘의 세 문장:
+  1. AI가 임의로 정할 부분을 작업 지시서로 고정하고 위임합니다.
+  2. 출처를 직접 열어 대조한 자료만 업무 도구에 넣습니다.
+  3. 다른 사람이 설명서만 보고 쓸 수 있으면 부서에서 계속 쓸 수 있습니다.
+
+## 5. 제출 확인표
+체크한 내용은 이 브라우저에만 저장됩니다.
+- ① 업무 AI 접목 기술서 (PDF)
+- ② 근거형 안내 자료 (노트북, FAQ 5문항)
+- ③ 업무 도구 1차 공유 링크
+- ④ 위임 결과, 검수표, 자료표
+- ⑤ 업무 도구 완성본 공유 링크
+- ⑤ 사용설명서 1쪽과 사용설명서 스킬 이름
+- ⑤ 운영 규칙 1쪽
+- ⑤ 4주 실행 계획
+- 제출 전에 모든 자료에 학생 개인정보가 없는지 다시 봅니다. 함께 내면 좋은 자료: 자료표, 4W 문제 캔버스, 화면 설계, 사용 시험 기록. 제출 위치는 교육 당일 안내합니다.
+
+## 6. 위임 단계 0~4와 판단 기준
+| 단계 | 이름 | AI가 하는 일 | 사람이 확인하는 방법 | 업무 예 |
+|---|---|---|---|---|
+| 0 | 사람만 | 쓰지 않음 | 담당자가 판단 | 장학생 최종 선정, 결재 |
+| 1 | AI가 초안 | 공지문·답변 초안 작성 | 되묻기, 새 대화에서 다시 확인 | 학사일정 공지문 초안 |
+| 2 | 근거형 AI | 올린 자료만 보고 답함 | 근거 표시, ‘자료에 없음’ 확인 | 모집요강 기반 FAQ |
+| 3 | 내가 만든 도구 | 업무 도구·스킬로 반복 처리 | 시험 사례, 사용 기록 | 장비 대여 신청 도구 |
+| 4 | 에이전트에 위임 | 계획을 세워 조사·정리 | 계획 승인, 검수표 | 타 대학 모집 일정 조사 |
+
+판단 기준 세 가지 · 하나라도 ‘아니요’이면 위임 단계를 낮춥니다:
+1. 근거 자료가 있는가 → 아니요이면 1단계 이하
+2. 결과를 확인할 수 있는가 → 아니요이면 1단계 이하
+3. 틀렸을 때 되돌릴 수 있는가 (발송·결재·시스템 입력은 아니요) → 아니요이면 0단계
+
+공공부문 AI 윤리기준의 책임성: AI가 판단을 돕거나 직접 판단해도 최종 책임은 사람에게 있습니다.
+
+## 7. 도구 바로가기와 계정 조건 (2026. 11. 30. 기준)
+| 종류 | 도구 | 주소와 시작 위치 | 조건 |
+|---|---|---|---|
+| 대화형 AI | Gemini 앱(Chat) | https://gemini.google.com | 무료, 개인 Google 계정 |
+| 근거형 AI | Gemini 노트북 | https://gemini.google.com › 노트북(Notebooks) | 무료, 노트북당 자료 50개까지 |
+| 바이브 코딩 | Google AI Studio 빌드 | https://aistudio.google.com › Build | 무료, 공유 시 사용량 한도 |
+| 에이전트 | Gemini 태스크 | Gemini 앱 입력창 아래 Task | 2026. 11. 17.부터 한국 무료, 개인 계정, 만 18세 이상, 활동 기록 켜기 |
+| 스킬 | Gemini 스킬 | Gemini 스킬 메뉴 › Create | 개인 계정, 만 18세 이상 |
+| 비교 시연 | Claude, ChatGPT 등 | 강사 화면 | 일부 기능 유료, 강사 시연만 |
+
+- Gemini 앱 모델 선택(2026. 11. 18. 발표 기준): Auto · Everyday help 4 Hydrogen · Deeper analysis 4 Neon · Code & complex work 4 Carbon. 기본은 일반 등급(또는 Auto)으로 두고, 결과가 부족하면 한 등급 올립니다.
+- 국내에서 쓰지 않는 기능: 컴퓨터 사용(AI가 화면을 보고 클릭·입력)은 미국 유료 요금제만 제공. 연결 앱(Gmail·Drive 읽기)은 개인정보가 섞일 수 있어 실습에서 쓰지 않음.
+
+## 8. 실습 규칙
+- 개인 Google 계정으로 실습합니다. 학교 계정에서는 일부 기능이 열리지 않을 수 있습니다.
+- 학생 이름·학번·연락처·성적, 상담 기록, 내부 결재 문서는 AI에 넣지 않습니다. 필요하면 가상 자료를 씁니다.
+- AI가 만든 결과는 초안입니다. 날짜·숫자·규정은 원문과 대조한 뒤 씁니다.
+- 실습에는 학교 홈페이지에 공개된 자료와 가상 자료만 씁니다.
+
+## 9. 용어집
+| 용어 | 뜻 | 처음 나오는 곳 |
+|---|---|---|
+| 대화형 AI | 질문하면 답하는 AI. 공지문·요약·초안 작성 (Gemini 앱 Chat) | 1일차 1교시 |
+| 근거형 AI | 올린 자료에서 찾은 내용으로만 답하고 근거를 표시하는 AI (Gemini 노트북) | 1일차 4교시 |
+| 바이브 코딩 | 원하는 기능을 말로 설명하면 AI가 화면과 코드를 만드는 방식 (AI Studio 빌드) | 1일차 5교시 |
+| 에이전트 | 목표를 받으면 계획을 보여 주고, 승인하면 여러 단계를 처리하는 AI | 1일차 1교시 |
+| 태스크 | Gemini 앱의 에이전트 기능. 입력창 아래 Task로 시작 | 1일차 7교시 |
+| 하위 에이전트 | 태스크 안에서 조사를 나눠 처리하는 작은 에이전트 | 2일차 1교시 |
+| 스킬 | 잘 된 지시를 이름·설명·지시문으로 저장해 @로 불러 쓰는 기능 | 2일차 6교시 |
+| 다음 단어 예측 | AI가 다음에 올 말을 확률로 골라 이어 쓰는 방식 | 1일차 2교시 |
+| 컨텍스트 창 | AI가 답하기 전에 매번 다시 읽는 범위(숨은 지시, 지난 대화, 올린 자료, 이번 질문) | 1일차 2교시 |
+| 숨은 지시 | 서비스가 미리 넣어 둔 규칙(시스템 지시) | 1일차 2교시 |
+| 환각 | AI가 사실이 아니거나 확인되지 않은 내용을 사실처럼 쓰는 것 | 1일차 2교시 |
+| RGC | 지시문에 먼저 적는 역할(Role)·목표(Goal)·맥락(Context). 여기에 형식·제약을 붙임 | 1일차 2교시 |
+| 모델 등급 | 고성능·일반·경량. 기본은 일반(또는 Auto), 부족하면 한 등급 올림 | 1일차 2교시 |
+| 하네스 | 모델에 자료·도구·권한·작업 순서를 붙여 일을 하게 만드는 틀. 같은 모델도 하네스(채팅, 노트북, 빌드, 태스크)에 따라 할 수 있는 일이 다름 | 1일차 2교시 |
+| 위임 단계 | AI에게 업무를 위임하는 정도. 0 사람만 ~ 4 에이전트에 위임 | 1일차 3교시 |
+| 판단 기준 | 근거 자료가 있는가, 결과를 확인할 수 있는가, 틀렸을 때 되돌릴 수 있는가 | 1일차 3교시 |
+| 기술서 | 업무 AI 접목 기술서. 업무 1건의 단계별 위임 단계와 확인 방법을 정한 1쪽 문서 | 1일차 3교시 |
+| Plan 모드 | AI Studio 빌드에서 바꾸기 전에 질문하고 계획서를 보여 주는 모드 | 1일차 5교시 |
+| 체크포인트 | 요청마다 남는 저장 지점. Restore로 이전 상태로 되돌림 | 1일차 6교시 |
+| 증상 문장 | 무엇을 했더니, 무엇이 일어났고, 원래 무엇을 기대했는지 나눠 쓴 문장 | 1일차 6교시 |
+| 공유 전 점검 | 넣지 않을 정보, AI 사용 표시, 이용 규칙 3줄을 확인한 뒤 공유 | 1일차 6교시 |
+| 작업 지시서 | 에이전트에게 위임할 때 쓰는 목표·자료·단계·결과물 형식·확인 지점 다섯 칸 | 2일차 1교시 |
+| 검토할 점 | 계획이 업무 순서와 같은가, AI가 임의로 정한 내용, 반드시 고칠 부분 | 2일차 1교시 |
+| 검수표 | 결과 항목마다 출처를 대조해 통과·보완·삭제로 판정한 표 | 2일차 2교시 |
+| 자료표 | 검수를 통과한 항목만 남겨, 도구 화면 항목과 같은 열과 출처·확인 날짜 열로 정리한 표 | 2일차 2교시 |
+| 4W 문제 캔버스 | 누가(Who)·무엇이(What)·어디서(Where)·왜(Why). AI 프로젝트 사이클의 문제 정의 단계에서 문제를 정리하는 네 가지 질문 | 2일차 3교시 |
+| 문제 진술문 | 4W를 묶은 한 문장. [누가]는 [어디서]에서 [무엇이] 문제이고, 이상적인 해결책은 [왜]를 준다 | 2일차 3교시 |
+| 버그 사냥 | 고장 낸 앱을 코드를 보지 않고 증상 문장만으로 고치는 연습 | 2일차 4교시 |
+| 운영 규칙 | 부서가 AI를 쓸 때 지킬 약속. 넣지 않을 정보, 확인 담당, AI 사용 표시 | 2일차 6교시 |
+
+## 10. 과정 목표와 자기 점검
+시작 때(1일차 1교시)와 마무리 때(2일차 7교시) 두 번 체크합니다. 지금 할 수 있는 항목에만 표시합니다. 시작 때 체크가 적어도 됩니다. 체크와 쓴 내용은 이 브라우저에만 저장됩니다.
+| 번호 | 영역 | 할 수 있는 것 | 배우는 교시 |
+|---|---|---|---|
+| 1 | AI 기본 이해 | AI 도구 네 가지(대화형, 근거형, 바이브 코딩, 에이전트)가 각각 무엇을 하는지 구분한다 | 1-1 |
+| 2 | AI 기본 이해 | AI가 다음 말을 확률로 이어 쓰기 때문에 사실이 아닌 내용을 쓸 수 있다는 것(환각)을 설명한다 | 1-2 |
+| 3 | AI 기본 이해 | AI 결과의 날짜·숫자·규정을 원문과 대조한 뒤 쓴다 | 1-4, 2-2 |
+| 4 | 활용 원리: 모델·컨텍스트 창·하네스 | 모델 등급(고성능·일반·경량)을 일에 맞게 고른다 | 1-2 |
+| 5 | 활용 원리: 모델·컨텍스트 창·하네스 | AI는 지난 대화를 기억하지 않고 매번 다시 읽는다(컨텍스트 창)는 것을 알고, 필요한 자료를 지시문과 함께 넣는다 | 1-2, 1-4 |
+| 6 | 활용 원리: 모델·컨텍스트 창·하네스 | 같은 모델이라도 하네스(채팅·노트북·빌드·태스크)에 따라 할 수 있는 일이 다르다는 것을 알고, 업무에 맞는 도구를 고른다 | 1-2, 2-1 |
+| 7 | 바이브 코딩 | 업무 도구에 필요한 기능과 화면을 말로 설명해 만든다 | 1-5, 2-4 |
+| 8 | 바이브 코딩 | 요청 하나에 기능 하나씩 더하고, 막히면 증상 문장으로 고치거나 되돌린다 | 1-6, 2-4, 2-5 |
+| 9 | 바이브 코딩 | 공유 전 점검(넣지 않을 정보, AI 사용 표시, 이용 규칙)을 마치고 공유 링크를 만든다 | 1-6, 2-6 |
+| 10 | 에이전트 활용과 업무 적용 | 작업 지시서를 써서 에이전트에게 자료 조사·정리를 위임한다 | 1-7, 2-1 |
+| 11 | 에이전트 활용과 업무 적용 | 에이전트의 계획을 승인하거나 고치고, 결과를 검수표로 판정해 자료표를 만든다 | 2-1, 2-2 |
+| 12 | 에이전트 활용과 업무 적용 | 내 업무 1건에 위임 단계를 정하고, 완성한 업무 도구를 사용설명서·운영 규칙·4주 계획과 함께 부서에 적용한다 | 1-3, 2-6, 2-7 |
+
+배우는 교시: 1-2는 1일차 2교시
+- 시작 때 쓰는 칸: 이번 과정에서 꼭 할 수 있게 되고 싶은 것 1개
+- 마무리 때 쓰는 칸: 아직 부족한 것 1개와 4주 안에 해 볼 것
+</script>
+
+<script>
+'use strict';
+
+/* ==================================================
+1. 기본 DOM 함수 및 원문 읽기
+================================================== */
+
+const $ = id => document.getElementById(id);
+
+function el(tag, cls, text) {
+const n = document.createElement(tag);
+
+if (cls) {
+n.className = cls;
+}
+
+if (text !== undefined) {
+n.textContent = text;
+}
+
+return n;
+}
+
+const sections = $('source')
+.textContent
+.trim()
+.split(/(?=^## \d+\. )/m)
+.slice(1)
+.map(s => {
+const [title, ...lines] = s.trimEnd().split('\n');
+
+return {
+title: title.replace(/^## /, ''),
+lines
+};
+});
+
+const ids = [
+'course',
+'outputs',
+'schedule',
+'practice',
+'submit',
+'delegate',
+'tools',
+'rules',
+'glossary',
+'contact',
+'goals'
+];
+
+const names = [
+'과정 정보',
+'결과물',
+'교시표',
+'실습 안내',
+'제출 확인표',
+'위임 단계',
+'도구',
+'실습 규칙',
+'용어집',
+'문의',
+'과정 목표'
+];
+
+/* ==================================================
+2. localStorage
+저장 기능이 차단되어도 페이지는 정상 작동합니다.
+================================================== */
+
+const storageKey = 'kuma1230staff:';
+
+function load(key, fallback) {
+try {
+const v = localStorage.getItem(storageKey + key);
+
+return v === null
+? fallback
+: JSON.parse(v);
+} catch (e) {
+return fallback;
+}
+}
+
+function save(key, value) {
+try {
+localStorage.setItem(
+storageKey + key,
+JSON.stringify(value)
+);
+} catch (e) {
+// 저장이 제한된 환경에서도 화면 상태는 유지합니다.
+}
+}
+
+/* ==================================================
+3. 일반 링크 및 상단 메뉴
+================================================== */
+
+function link(text, href) {
+const a = el('a', '', text);
+
+a.href = href;
+
+return a;
+}
+
+const navOrder = [
+0, 1, 10, 2, 3, 4, 5, 6, 7, 8
+];
+
+navOrder.forEach(i => {
+const name = names[i];
+
+$('navWide').append(
+link(name, '#' + ids[i])
+);
+
+const a = link(name, '#' + ids[i]);
+
+a.addEventListener('click', () => {
+$('navSmall').open = false;
+});
+
+$('navLinks').append(a);
+});
+
+function section(i, title) {
+const s = el('section');
+
+s.id = ids[i];
+s.append(el('h2', '', title.replace(/^\d+\. /, '')));
+
+$('main').append(s);
+
+return s;
+}
+
+/* ==================================================
+4. 원문 내 URL 및 이메일 표시
+================================================== */
+
+function inline(parent, text) {
+const re = /(https:\/\/(?:gemini\.google\.com|aistudio\.google\.com)|mark\.kim@mindcanvas\.info)/g;
+
+let last = 0;
+
+for (const m of text.matchAll(re)) {
+parent.append(
+document.createTextNode(
+text.slice(last, m.index)
+)
+);
+
+parent.append(
+link(
+m[0],
+m[0].includes('@')
+? 'mailto:' + m[0]
+: m[0]
+)
+);
+
+last = m.index + m[0].length;
+}
+
+parent.append(
+document.createTextNode(text.slice(last))
+);
+}
+
+/* ==================================================
+5. 지시문 원문 및 복사 기능
+================================================== */
+
+function copyBlock(text) {
+const box = el('div', 'prompt');
+const bar = el('div', 'prompt-bar');
+const b = el('button', 'copy', '복사');
+const pre = el('pre', '', text);
+const status = el('div', 'copy-status');
+
+b.type = 'button';
+
+status.setAttribute('role', 'status');
+
+bar.append(
+el('span', '', '지시문 원문 / 양식'),
+b
+);
+
+box.append(bar, pre, status);
+
+let timer;
+let attempt = 0;
+
+b.addEventListener('click', async () => {
+const current = ++attempt;
+
+clearTimeout(timer);
+
+b.textContent = '복사';
+status.textContent = '';
+
+try {
+// 사용자가 복사 버튼을 눌렀을 때만 실행합니다.
+await navigator.clipboard.writeText(
+pre.textContent
+);
+
+if (current !== attempt) {
+return;
+}
+
+b.textContent = '복사됨';
+status.textContent = '복사되었습니다.';
+
+timer = setTimeout(() => {
+b.textContent = '복사';
+status.textContent = '';
+}, 2000);
+
+} catch (e) {
+if (current !== attempt) {
+return;
+}
+
+// 복사가 제한되면 원문을 선택합니다.
+const selection = window.getSelection();
+
+if (selection) {
+const range = document.createRange();
+
+range.selectNodeContents(pre);
+selection.removeAllRanges();
+selection.addRange(range);
+}
+
+status.textContent =
+'선택한 글을 직접 복사해 주세요.';
+}
+});
+
+return box;
+}
+
+/* ==================================================
+6. 원문 목록 생성
+================================================== */
+
+const listRE = /^(\s*)(-|\d+\.) (.*)$/;
+
+function listAt(lines, i) {
+const first = lines[i].match(listRE);
+const indent = first[1].length;
+const ordered = first[2] !== '-';
+
+const list = el(ordered ? 'ol' : 'ul');
+
+if (ordered) {
+list.start = parseInt(first[2], 10);
+}
+
+let last = null;
+
+while (i < lines.length) {
+const m = lines[i].match(listRE);
+
+if (!m || m[1].length < indent) {
+break;
+}
+
+if (m[1].length > indent) {
+if (!last) {
+break;
+}
+
+const nested = listAt(lines, i);
+
+last.append(nested.node);
+i = nested.next;
+
+continue;
+}
+
+if ((m[2] !== '-') !== ordered) {
+break;
+}
+
+const li = el('li');
+
+const f = m[3].match(
+/^(택1:|시간:|완료 기준:)(.*)$/
+);
+
+if (f) {
+li.append(
+el('span', 'field', f[1])
+);
+
+inline(li, f[2]);
+
+} else {
+inline(li, m[3]);
+}
+
+list.append(li);
+
+last = li;
+i++;
+}
+
+return {
+node: list,
+next: i
+};
+}
+
+/* ==================================================
+7. 원문 표 생성
+모바일에서는 CSS로 각 행의 칸을 세로로 표시합니다.
+================================================== */
+
+function cells(line) {
+return line
+.trim()
+.slice(1, -1)
+.split('|')
+.map(s => s.trim());
+}
+
+function makeTable(lines, opts = {}) {
+const table = el('table');
+const head = el('thead');
+const body = el('tbody');
+const tr = el('tr');
+
+const labels = cells(lines[0]);
+
+labels.forEach(t => {
+const th = el('th', '', t);
+
+th.scope = 'col';
+
+tr.append(th);
+});
+
+head.append(tr);
+table.append(head, body);
+
+for (const line of lines.slice(2)) {
+const values = cells(line);
+const row = el('tr');
+
+labels.forEach((label, j) => {
+const td = el('td');
+const value = values[j] || '';
+
+td.dataset.label = label;
+
+if (
+opts.day &&
+j === 2 &&
+/^\d+$/.test(values[0])
+) {
+// 교시표에서 제목을 누르면 해당 실습 카드를 엽니다.
+const id =
+'lesson-' + opts.day + '-' + values[0];
+
+const a = link(value, '#' + id);
+
+a.addEventListener('click', () => {
+const card = $(id);
+
+if (card) {
+card.open = true;
+}
+});
+
+td.append(a);
+
+} else if (
+opts.tools &&
+j === 2 &&
+/^(Gemini 앱 입력창|Gemini 스킬 메뉴)/.test(value)
+) {
+td.append(
+link(value, 'https://gemini.google.com')
+);
+
+} else {
+inline(td, value);
+}
+
+row.append(td);
+});
+
+body.append(row);
+}
+
+return table;
+}
+
+/* ==================================================
+8. 원문 렌더링
+지시문은 별도 해석 없이 그대로 textContent에 넣습니다.
+================================================== */
+
+function render(parent, lines, opts = {}) {
+for (let i = 0; i < lines.length;) {
+const l = lines[i];
+
+if (!l.trim()) {
+i++;
+continue;
+}
+
+// 코드 블록
+if (l === '```') {
+const code = [];
+
+i++;
+
+while (
+i < lines.length &&
+lines[i] !== '```'
+) {
+code.push(lines[i++]);
+}
+
+if (i < lines.length) {
+i++;
+}
+
+parent.append(
+copyBlock(code.join('\n'))
+);
+
+continue;
+}
+
+// 표
+if (l.startsWith('|')) {
+const rows = [];
+
+while (
+i < lines.length &&
+lines[i].startsWith('|')
+) {
+rows.push(lines[i++]);
+}
+
+parent.append(
+makeTable(rows, opts)
+);
+
+continue;
+}
+
+// 목록
+if (listRE.test(l)) {
+const r = listAt(lines, i);
+const indent = l.match(listRE)[1].length;
+
+if (indent > 0) {
+r.node.style.marginInlineStart = (indent / 2 * 1.45) + 'em';
+
+if (r.node.tagName === 'UL') {
+r.node.style.listStyleType = 'circle';
+}
+}
+
+parent.append(r.node);
+
+i = r.next;
+
+continue;
+}
+
+// 제목 또는 문장
+const heading = l.startsWith('### ');
+
+const p = el(heading ? 'h3' : 'p');
+
+inline(
+p,
+heading ? l.slice(4) : l
+);
+
+parent.append(p);
+
+i++;
+}
+}
+
+function groups(lines) {
+const result = [];
+
+let current = null;
+
+for (const l of lines) {
+if (l.startsWith('### ')) {
+current = {
+title: l.slice(4),
+lines: []
+};
+
+result.push(current);
+
+} else if (current) {
+current.lines.push(l);
+}
+}
+
+return result;
+}
+
+/* ==================================================
+9. 과정 정보
+================================================== */
+
+render(
+section(0, sections[0].title),
+
+sections[0].lines.map(l =>
+l.startsWith('- 교육 일자:')
+? l
+: l
+)
+);
+
+/* ==================================================
+10. 결과물 5가지
+================================================== */
+
+render(
+section(1, sections[1].title),
+sections[1].lines
+);
+
+/* ==================================================
+10-A. 과정 목표와 자기 점검
+================================================== */
+
+const goals = section(
+10,
+sections[9].title.replace(/^10\. /, '')
+);
+
+const goalLines = sections[9].lines;
+
+// 입력 칸으로 만들 원문 두 줄을 분리합니다.
+
+const goalNoteLines = goalLines.filter(l =>
+/^- (시작|마무리) 때 쓰는 칸:/.test(l)
+);
+
+// 안내 문장, 목표 표, 교시 설명을 원문 그대로 표시합니다.
+
+render(
+goals,
+goalLines.filter(l =>
+!goalNoteLines.includes(l)
+)
+);
+
+// 기존 목표 표를 가져옵니다.
+
+const goalTable = goals.querySelector('table');
+
+goalTable.classList.add('goal-table');
+
+const goalRows = Array.from(
+goalTable.querySelectorAll('tbody tr')
+);
+
+const goalHeader = goalTable.querySelector(
+'thead tr'
+);
+
+// 표 위에 체크 개수를 표시합니다.
+
+const goalCount = el('p', 'goal-count');
+
+goalCount.setAttribute('role', 'status');
+
+goals.insertBefore(
+goalCount,
+goalTable
+);
+
+// 시작과 마무리 상태를 따로 관리합니다.
+
+const goalPhases = [
+{key: 'start', title: '시작'},
+{key: 'end', title: '마무리'}
+];
+
+const goalInputs = {
+start: [],
+end: []
+};
+
+// 체크 개수를 갱신합니다.
+
+function updateGoalCount() {
+goalCount.textContent = goalPhases.map(phase => {
+const n = goalInputs[phase.key].filter(
+input => input.checked
+).length;
+
+return phase.title +
+' ' + n + ' / ' + goalRows.length;
+
+}).join(' · ');
+}
+
+// 목표 표에 시작과 마무리 체크 칸을 추가합니다.
+
+goalPhases.forEach(phase => {
+const th = el(
+'th',
+'',
+phase.title
+);
+
+th.scope = 'col';
+
+goalHeader.append(th);
+
+const key = 'goal-checks-' + phase.key;
+
+const stored = load(key, []);
+
+goalRows.forEach((row, i) => {
+const td = el(
+'td',
+'goal-check-cell'
+);
+
+td.dataset.label = phase.title;
+
+// 체크박스 주변도 누를 수 있게 합니다.
+
+const touch = el(
+'label',
+'goal-touch'
+);
+
+const input = el('input');
+
+input.type = 'checkbox';
+
+input.setAttribute(
+'aria-label',
+row.cells[0].textContent +
+'번 ' + phase.title + ': ' +
+row.cells[2].textContent
+);
+
+input.checked =
+Array.isArray(stored) &&
+stored[i] === true;
+
+touch.append(input);
+
+td.append(touch);
+
+row.append(td);
+
+goalInputs[phase.key].push(input);
+
+// 기존 try/catch 저장 함수를 사용합니다.
+
+input.addEventListener('change', () => {
+save(
+key,
+goalInputs[phase.key].map(
+x => x.checked
+)
+);
+
+updateGoalCount();
+});
+});
+});
+
+updateGoalCount();
+
+// 시작 때 쓰는 칸과 마무리 때 쓰는 칸
+
+goalNoteLines.forEach(line => {
+const phase = line.startsWith('- 시작')
+? 'start'
+: 'end';
+
+const key = 'goal-note-' + phase;
+
+const wrap = el('div', 'goal-note');
+
+// 입력 칸의 안내 문장은 자료 원문 그대로 씁니다.
+
+const label = el(
+'label',
+'',
+line.slice(2)
+);
+
+const area = el('textarea');
+
+area.id = key;
+
+area.rows = 4;
+
+label.htmlFor = area.id;
+
+// 이전에 작성한 내용을 불러옵니다.
+
+const stored = load(key, '');
+
+area.value =
+typeof stored === 'string'
+? stored
+: '';
+
+// 글을 쓰거나 지울 때마다 저장합니다.
+
+area.addEventListener('input', () => {
+save(key, area.value);
+});
+
+wrap.append(label, area);
+
+goals.append(wrap);
+});
+
+/* ==================================================
+11. 교시표와 1일차·2일차 탭
+================================================== */
+
+const schedule = section(
+2,
+sections[2].title
+);
+
+const tabbar = el('div', 'tabbar');
+
+tabbar.setAttribute('role', 'tablist');
+tabbar.setAttribute('aria-label', '교육 일차');
+
+schedule.append(tabbar);
+
+const tabs = [];
+const panels = [];
+
+groups(sections[2].lines).forEach((g, i) => {
+const b = el(
+'button',
+'',
+(i + 1) + '일차'
+);
+
+const p = el('div');
+
+b.type = 'button';
+b.id = 'tab-' + (i + 1);
+
+p.id = 'day-' + (i + 1);
+
+b.setAttribute('role', 'tab');
+b.setAttribute('aria-controls', p.id);
+
+p.setAttribute('role', 'tabpanel');
+p.setAttribute('aria-labelledby', b.id);
+
+p.append(
+el('h3', '', g.title)
+);
+
+render(p, g.lines, {
+day: i + 1
+});
+
+tabbar.append(b);
+schedule.append(p);
+
+tabs.push(b);
+panels.push(p);
+
+b.addEventListener('click', () => {
+setDay(i);
+});
+
+// 키보드로 탭을 전환할 수 있습니다.
+b.addEventListener('keydown', e => {
+let next;
+
+if (
+e.key === 'ArrowRight' ||
+e.key === 'ArrowLeft'
+) {
+next = (i + 1) % tabs.length;
+
+} else if (e.key === 'Home') {
+next = 0;
+
+} else if (e.key === 'End') {
+next = tabs.length - 1;
+
+} else {
+return;
+}
+
+e.preventDefault();
+
+setDay(next);
+
+tabs[next].focus();
+});
+});
+
+function setDay(i) {
+tabs.forEach((b, j) => {
+b.setAttribute(
+'aria-selected',
+String(i === j)
+);
+
+b.tabIndex = i === j ? 0 : -1;
+
+panels[j].hidden = i !== j;
+});
+
+save('day', i);
+}
+
+setDay(
+load('day', 0) === 1
+? 1
+: 0
+);
+
+/* ==================================================
+12. 교시별 실습 안내
+================================================== */
+
+const practice = section(
+3,
+sections[3].title
+);
+
+render(
+practice,
+
+sections[3].lines.slice(
+0,
+sections[3].lines.findIndex(
+l => l.startsWith('### ')
+)
+)
+);
+
+let day = 0;
+
+for (const g of groups(sections[3].lines)) {
+const m = g.title.match(
+/^(\d)일차 (\d)교시/
+);
+
+if (!m) {
+continue;
+}
+
+if (day !== Number(m[1])) {
+day = Number(m[1]);
+
+practice.append(
+el('h3', '', day + '일차')
+);
+}
+
+const card = el(
+'details',
+'lesson'
+);
+
+card.id =
+'lesson-' + m[1] + '-' + m[2];
+
+const summary = el(
+'summary',
+'',
+g.title
+);
+
+const body = el(
+'div',
+'lesson-body'
+);
+
+card.append(summary, body);
+
+render(body, g.lines);
+
+practice.append(card);
+}
+
+// 교시 링크로 직접 접속한 경우에도 카드를 엽니다.
+
+function openHash() {
+const id = location.hash.slice(1);
+
+if (
+/^lesson-[12]-[1-7]$/.test(id) &&
+$(id)
+) {
+$(id).open = true;
+}
+}
+
+window.addEventListener(
+'hashchange',
+openHash
+);
+
+openHash();
+
+/* ==================================================
+13. 제출 확인표
+================================================== */
+
+const submit = section(
+4,
+sections[4].title
+);
+
+const items = sections[4].lines.filter(
+l => /^- [①②③④⑤]/.test(l)
+);
+
+const saved = load('checks', []);
+
+const checks = el('div', 'checks');
+
+const progress = el('progress');
+
+const count = el('p', 'note');
+
+progress.max = items.length;
+
+progress.setAttribute(
+'aria-label',
+'제출 확인 진행 상태'
+);
+
+count.setAttribute(
+'role',
+'status'
+);
+
+submit.append(
+progress,
+count,
+checks
+);
+
+const inputs = [];
+
+items.forEach((line, i) => {
+const label = el(
+'label',
+'check'
+);
+
+const input = el('input');
+
+input.type = 'checkbox';
+
+input.checked =
+Array.isArray(saved) &&
+saved[i] === true;
+
+label.append(
+input,
+el('span', '', line.slice(2))
+);
+
+checks.append(label);
+
+inputs.push(input);
+
+input.addEventListener('change', () => {
+save(
+'checks',
+inputs.map(x => x.checked)
+);
+
+updateChecks();
+});
+});
+
+function updateChecks() {
+const n = inputs.filter(
+x => x.checked
+).length;
+
+progress.value = n;
+
+count.textContent =
+n + ' / ' + items.length + '개 확인';
+}
+
+updateChecks();
+
+render(
+submit,
+sections[4].lines.filter(
+l => !items.includes(l)
+)
+);
+
+/* ==================================================
+14. 위임 단계와 판단 기준
+================================================== */
+
+render(
+section(5, sections[5].title),
+sections[5].lines
+);
+
+/* ==================================================
+15. 도구 바로가기와 계정 조건
+================================================== */
+
+render(
+section(6, sections[6].title),
+sections[6].lines,
+{
+tools: true
+}
+);
+
+/* ==================================================
+16. 실습 규칙
+================================================== */
+
+render(
+section(7, sections[7].title),
+sections[7].lines
+);
+
+/* ==================================================
+17. 용어집 및 검색
+================================================== */
+
+const glossary = section(
+8,
+sections[8].title
+);
+
+const search = el(
+'input',
+'search'
+);
+
+const label = el(
+'label',
+'',
+'용어 검색'
+);
+
+const empty = el(
+'p',
+'note',
+'검색 결과가 없습니다.'
+);
+
+search.type = 'search';
+search.id = 'term-search';
+
+search.placeholder =
+'용어 또는 뜻 검색';
+
+label.htmlFor = search.id;
+
+empty.hidden = true;
+
+empty.setAttribute(
+'role',
+'status'
+);
+
+glossary.append(
+label,
+search
+);
+
+render(
+glossary,
+sections[8].lines
+);
+
+glossary.append(empty);
+
+const terms = Array.from(
+glossary.querySelectorAll('tbody tr')
+);
+
+search.addEventListener('input', () => {
+const q = search.value
+.trim()
+.toLocaleLowerCase('ko');
+
+let n = 0;
+
+terms.forEach(r => {
+r.hidden = !r.textContent
+.toLocaleLowerCase('ko')
+.includes(q);
+
+if (!r.hidden) {
+n++;
+}
+});
+
+empty.hidden = n !== 0;
+});
+
+</script>
+
+</body>
+</html>
