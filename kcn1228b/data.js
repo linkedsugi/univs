@@ -2524,7 +2524,9 @@ export const files = [
   { group: '수업 노트', items: [
     { href: 'files/kcn1228b-notes-day1.pdf', title: '1일차 수업 노트', desc: '교시별 설명, 실행 결과, 자주 하는 질문', meta: 'PDF 6쪽' },
     { href: 'files/kcn1228b-notes-day2.pdf', title: '2일차 수업 노트', desc: '교시별 설명, 실행 결과, 자주 하는 질문', meta: 'PDF 5쪽' },
-    { href: 'files/kcn1228b-class-memo.pdf', title: '강사 수업 메모 정리', desc: '최근 교육에서 받은 질문과 답, 강의계획서와 평가, 가상 환자 자료, 직원 업무 적용', meta: 'PDF 6쪽' }
+    { href: 'files/kcn1228b-class-memo.pdf', title: '강사 수업 메모 정리', desc: '최근 교육에서 받은 질문과 답, 강의계획서와 평가, 가상 환자 자료, 직원 업무 적용', meta: 'PDF 6쪽' },
+    { href: 'files/kcn1228b-regbot.pdf', title: '규정 챗봇 만들기 실습 안내서', desc: '우리 학교 규정에서 답을 찾는 챗봇을 Google AI Studio 무료 등급으로 만들고 배포하는 순서, RAG 설명', meta: 'PDF 12쪽' },
+    { href: 'files/kcn1228b-regbot.docx', title: '규정 챗봇 만들기 실습 안내서 (Word)', desc: '프롬프트를 복사하거나 고쳐 쓸 때', meta: 'Word' }
   ] },
   { group: '1일차 실습 자료', items: [
     { href: 'files/kcn1228b-practice-notice.pdf', title: '1. 연습용 안내문', desc: '1교시에 지침과 대조하는 가상 안내문', meta: 'PDF 1쪽' },
@@ -2562,8 +2564,8 @@ export const files = [
 ];
 
 export const bundle = [
-  { href: 'files/kcn1228b-all-docs.pdf', title: '전체 문서 PDF 한 파일', meta: 'PDF 282쪽' },
-  { href: 'files/kcn1228b-all-docs.zip', title: '전체 문서 묶음', meta: 'ZIP · 파일 34개' }
+  { href: 'files/kcn1228b-all-docs.pdf', title: '전체 문서 PDF 한 파일', meta: 'PDF 294쪽' },
+  { href: 'files/kcn1228b-all-docs.zip', title: '전체 문서 묶음', meta: 'ZIP · 파일 36개' }
 ];
 
 // 참고 영상(YouTube). 화면 #refs 와 교시 화면 끝에 나옵니다. slide 는 그 영상을 하단에 안내한 슬라이드 쪽(없으면 더 볼 영상).
