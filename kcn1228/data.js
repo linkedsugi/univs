@@ -234,6 +234,7 @@ export const sessions = [
     message: '에이전트에게는 목표·자료·단계·결과물 형식·확인 지점을 적어 위임합니다.',
     output: '작업 지시서 · 2교시에 그대로 태스크에 넣습니다.',
     blocks: [
+      { k: 'refs', title: '설명자료 · AI 에이전트', items: [{ href: 'agent-map.html', title: '2026 최신 AI 에이전트 지도', desc: '에이전트의 기준, 다섯 종류, 제품 비교, 승인과 권한. 관련 영상 링크 포함', meta: '웹페이지' }] },
       { k: 'info', title: 'Chat과 Task · Gemini 앱 입력창 아래에서 고릅니다',
         cols: ['구분', '하는 일'],
         rows: [['Chat · 대화형 AI', '질문 하나에 답 하나. 1일차에 쓴 RGC 지시문으로 씁니다.'], ['Task · 에이전트', '목표를 받아 계획을 보여 주고, 승인하면 여러 단계를 처리합니다. 결과가 준비되면 알립니다. Gemini 앱 활동 기록이 켜져 있어야 시작됩니다.']] },
@@ -307,6 +308,7 @@ export const sessions = [
         items: ['학생 수', '1인 사용 횟수', '한 번에 넣는 자료 양', '모델 등급', '확인할 요금표·한도'], compact: true },
       { k: 'note', text: '오늘 실습은 무료 범위에서 하며 API 키 발급과 결제는 하지 않습니다. 요금과 한도는 공개 직전에 공식 요금표로 확인합니다.' },
       { k: 'refs', title: '더 알아보기 · API와 웹앱 공개 (선택)', items: [F.api, F.deploy] },
+      { k: 'refs', title: '설명자료 · Skill과 Plug-in', items: [{ href: 'skill-plugin.html', title: 'Skill과 Plug-in 이해하기', desc: '뜻과 차이, Skill 만드는 순서와 예시, 제품별 이용 방법, 설치 전 확인표. 관련 영상 링크 포함', meta: '웹페이지' }] },
       { k: 'steps', title: '스킬 만들기 · Gemini 스킬', items: ['Create 메뉴에서 스킬을 만듭니다.', '이름: 무엇을 하는 스킬인지 알 수 있는 짧은 이름', '설명: 언제 쓰는지 한두 문장', '지시문: 검수를 통과한 지시서나 지시문 카드', '새 대화 입력창에서 @를 입력하고 스킬 이름을 골라 부릅니다.'] },
       { k: 'form', id: 'd2p4skill', title: '스킬 세 칸',
         items: ['이름', '설명(언제 쓰나)', '지시문 · 순서', '지시문 · 꼭 지킬 것', '지시문 · 결과 형식(표의 열)'] },
@@ -485,18 +487,20 @@ export const files = [
   { group: '추가 자료 (선택)', items: [
     { href: 'files/kcn1228-gemini-agent.pdf', title: 'Gemini 에이전트 소개와 실습', desc: '2026. 12. 14. 발표된 Gemini 에이전트의 기능·이용 조건과 실습 4개', meta: 'PDF 5쪽' },
     { href: 'files/kcn1228-agent-map.pdf', title: '2026 최신 AI 에이전트 지도', desc: '에이전트의 기준, 다섯 종류, 제품 비교, 승인과 권한, 실습과 용어', meta: 'PDF 11쪽' },
+    { href: 'files/kcn1228-skill-plugin.pdf', title: 'Skill과 Plug-in 이해하기', desc: '뜻과 차이, Skill 만드는 순서와 예시, 제품별 이용 방법, 설치 전 확인표', meta: 'PDF 7쪽' },
     F.deploy, F.api
   ] }
 ];
 
 // 따로 만든 설명 페이지 · 메뉴 「추가 자료」와 자료실에 나옵니다
 export const pages = [
-  { href: 'agent-map.html', title: '2026 최신 AI 에이전트 지도', desc: '에이전트의 기준, 다섯 종류, 제품 비교, 승인과 권한, 실습과 용어. 본문에 관련 영상 링크 포함', meta: '웹페이지' }
+  { href: 'agent-map.html', title: '2026 최신 AI 에이전트 지도', desc: '에이전트의 기준, 다섯 종류, 제품 비교, 승인과 권한, 실습과 용어. 본문에 관련 영상 링크 포함', meta: '웹페이지' },
+  { href: 'skill-plugin.html', title: 'Skill과 Plug-in 이해하기', desc: '뜻과 차이, Skill 만드는 순서와 예시, 제품별 이용 방법, 설치 전 확인표. 관련 영상 링크 포함', meta: '웹페이지' }
 ];
 
 export const bundle = [
-  { href: 'files/kcn1228-all-docs.pdf', title: '전체 문서 PDF 한 파일', meta: 'PDF 184쪽' },
-  { href: 'files/kcn1228-all-docs.zip', title: '전체 문서 묶음', meta: 'ZIP · 파일 15개' }
+  { href: 'files/kcn1228-all-docs.pdf', title: '전체 문서 PDF 한 파일', meta: 'PDF 191쪽' },
+  { href: 'files/kcn1228-all-docs.zip', title: '전체 문서 묶음', meta: 'ZIP · 파일 16개' }
 ];
 
 export const links = [

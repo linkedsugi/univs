@@ -31,6 +31,8 @@
 `course`의 선택 값: `outputsLabel`(결과물 개수), `accountNote`(계정 안내), `composeNote`(자동 정리 안내), `submitNote`(제출 안내). 과정의 범위를 표로 보여 주려면 `intro`를 내보냅니다.
 화면에 쓰는 말은 `course.labels`로 바꿉니다(선택: `prompt`, `swap`, `message`, `output`, `outputsTitle`, `outputsCol`, `outputsNote`). 적지 않으면 기존 말을 씁니다. 검색 설명은 `course.desc`, `course.ogDesc`로 바꿉니다.
 교육 전 사전준비 화면(선택): `data.js`에 `prep`(제목, 안내, 준비할 항목 표, 블록)을 적으면 `#prep` 화면과 메뉴, 시작 화면의 단추가 생깁니다. 완성 예: `kuma1230video`.
+
+따로 만든 설명 페이지(선택): 사이트 폴더에 HTML 파일을 두고 `data.js`에 `pages`(`href`, `title`, `desc`, `meta`)를 적으면 메뉴 「추가 자료」와 자료실 「화면으로 보는 설명자료」에 나옵니다. `check.mjs`가 파일이 있는지와 쓰지 않는 표현을 점검합니다. 완성 예: `kcn1228/agent-map.html`, `kcn1228/skill-plugin.html`.
 같은 날짜의 다른 과정은 슬러그 뒤에 영문을 붙입니다(예: `kuma1230adv`).
 
 ## 순서
