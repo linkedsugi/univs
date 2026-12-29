@@ -1,5 +1,5 @@
 // 챗봇 관리 화면. 로그인 증명은 이 화면의 메모리에만 두며, 확인은 답변 서버가 합니다. API 키는 저장한 뒤 다시 보여 주지 않습니다.
-import { course, qna } from './data.js?v=20261229d';
+import { course, qna } from './data.js?v=20261229e';
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const time = t => new Date(t).toLocaleString('ko-KR', { timeZone: 'Asia/Seoul', dateStyle: 'medium', timeStyle: 'short' });

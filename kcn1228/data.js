@@ -484,7 +484,8 @@ export const files = [
     { href: 'files/kcn1228-prompt-cards.pdf', title: '지시문 원문 카드 모음', desc: '교시마다 쓰는 지시문 원문 전체와 바꿀 곳', meta: 'PDF 3쪽' },
     { href: 'files/kcn1228-tool-guide.pdf', title: '도구별 시작 순서', desc: 'Gemini 앱, 노트북, AI Studio 빌드(Plan 모드), 태스크, 스킬을 여는 순서와 막힐 때 할 일', meta: 'PDF 3쪽' },
     { href: 'files/kcn1228-checklists.pdf', title: '점검표 모음', desc: '위임 판단 기준, 공유 전 점검, 검수표 판정, 6대 가치 점검, 지시문 정리 기준', meta: 'PDF 3쪽' },
-    { href: 'files/kcn1228-rule-examples.pdf', title: 'AI 사용 표시·규칙 문장 예시', desc: '학생 AI 사용 규칙(허용·공개·검증), 웹앱 이용 규칙 3줄, 부서 운영 규칙 예시 문장', meta: 'PDF 2쪽' }
+    { href: 'files/kcn1228-rule-examples.pdf', title: 'AI 사용 표시·규칙 문장 예시', desc: '학생 AI 사용 규칙(허용·공개·검증), 웹앱 이용 규칙 3줄, 부서 운영 규칙 예시 문장', meta: 'PDF 2쪽' },
+    { href: 'files/kcn1228-ai-app-compare.pdf', title: '국내외 AI 에이전트 비교표', desc: 'AI 비서 앱 9개(국내 5개, 해외 4개)의 기능, 요금, 승인 방식, 한계 비교. 2026. 12. 28. 기준', meta: 'PDF 9쪽' }
   ] },
   { group: '추가 자료 (선택)', items: [
     { href: 'files/kcn1228-gemini-agent.pdf', title: 'Gemini 에이전트 소개와 실습', desc: '2026. 12. 14. 발표된 Gemini 에이전트의 기능·이용 조건과 실습 4개', meta: 'PDF 5쪽' },
@@ -504,13 +505,14 @@ export const qna = {
 
 // 따로 만든 설명 페이지 · 메뉴 「추가 자료」와 자료실에 나옵니다
 export const pages = [
+  { href: 'ai-app-compare.html', title: '국내외 AI 에이전트 비교표', desc: 'AI 비서 앱 9개(국내 5개, 해외 4개)의 기능, 요금, 승인 방식, 한계 비교. 2026. 12. 28. 기준', meta: '웹페이지' },
   { href: 'agent-map.html', title: '2026 최신 AI 에이전트 지도', desc: '에이전트의 기준, 다섯 종류, 제품 비교, 승인과 권한, 실습과 용어. 본문에 관련 영상 링크 포함', meta: '웹페이지' },
   { href: 'skill-plugin.html', title: 'Skill과 Plug-in 이해하기', desc: '뜻과 차이, Skill 만드는 순서와 예시, 제품별 이용 방법, 설치 전 확인표. 관련 영상 링크 포함', meta: '웹페이지' }
 ];
 
 export const bundle = [
-  { href: 'files/kcn1228-all-docs.pdf', title: '전체 문서 PDF 한 파일', meta: 'PDF 203쪽' },
-  { href: 'files/kcn1228-all-docs.zip', title: '전체 문서 묶음', meta: 'ZIP · 파일 18개' }
+  { href: 'files/kcn1228-all-docs.pdf', title: '전체 문서 PDF 한 파일', meta: 'PDF 212쪽' },
+  { href: 'files/kcn1228-all-docs.zip', title: '전체 문서 묶음', meta: 'ZIP · 파일 19개' }
 ];
 
 export const links = [
