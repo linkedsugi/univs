@@ -476,7 +476,9 @@ export const files = [
   { group: '수업 노트', items: [
     { href: 'files/kcn1228-notes-day1.pdf', title: '1일차 수업 노트', desc: '교시별 핵심 설명, 결과 예시, 막힐 때 할 일', meta: 'PDF 8쪽' },
     { href: 'files/kcn1228-notes-day2.pdf', title: '2일차 수업 노트', desc: '작업 지시서, 검수표, 스킬, 규칙의 핵심 설명과 예시', meta: 'PDF 6쪽' },
-    { href: 'files/kcn1228-class-memo.pdf', title: '강사 수업 메모 정리', desc: '최근 교육에서 받은 질문과 답, 강의계획서·평가, 가상 환자 자료, 웹앱 아이디어, 직원 업무 적용', meta: 'PDF 6쪽' }
+    { href: 'files/kcn1228-class-memo.pdf', title: '강사 수업 메모 정리', desc: '최근 교육에서 받은 질문과 답, 강의계획서·평가, 가상 환자 자료, 웹앱 아이디어, 직원 업무 적용', meta: 'PDF 6쪽' },
+    { href: 'files/kcn1228-regbot.pdf', title: '규정 챗봇 만들기 실습 안내서', desc: '우리 학교 규정에서 답을 찾는 챗봇을 Google AI Studio 무료 등급으로 만들고 배포하는 순서, RAG 설명', meta: 'PDF 12쪽' },
+    { href: 'files/kcn1228-regbot.docx', title: '규정 챗봇 만들기 실습 안내서 (Word)', desc: '프롬프트를 복사하거나 고쳐 쓸 때', meta: 'Word' }
   ] },
   { group: '수업 중 보는 참고자료', items: [
     { href: 'files/kcn1228-prompt-cards.pdf', title: '지시문 원문 카드 모음', desc: '교시마다 쓰는 지시문 원문 전체와 바꿀 곳', meta: 'PDF 3쪽' },
@@ -507,8 +509,8 @@ export const pages = [
 ];
 
 export const bundle = [
-  { href: 'files/kcn1228-all-docs.pdf', title: '전체 문서 PDF 한 파일', meta: 'PDF 191쪽' },
-  { href: 'files/kcn1228-all-docs.zip', title: '전체 문서 묶음', meta: 'ZIP · 파일 16개' }
+  { href: 'files/kcn1228-all-docs.pdf', title: '전체 문서 PDF 한 파일', meta: 'PDF 203쪽' },
+  { href: 'files/kcn1228-all-docs.zip', title: '전체 문서 묶음', meta: 'ZIP · 파일 18개' }
 ];
 
 export const links = [

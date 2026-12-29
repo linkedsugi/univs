@@ -1,5 +1,5 @@
 // 수업 자료 Q&A 창(선택). data.js 에 qna 가 있고 관리자가 챗봇을 켠 동안에만 버튼이 보입니다.
-import { course, qna } from './data.js?v=20261229c';
+import { course, qna } from './data.js?v=20261229d';
 const KEY = `qna:${course.slug}`;
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const load = (s, k, d) => { try { return JSON.parse(s.getItem(k)) || d; } catch { return d; } };
