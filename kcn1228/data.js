@@ -492,6 +492,14 @@ export const files = [
   ] }
 ];
 
+// 수업 자료 Q&A 챗봇(선택). 답변 서버와 관리 방법은 tools/workbook-site/README.md 를 봅니다. API 키는 여기에 적지 않습니다.
+export const qna = {
+  api: 'https://pucptdowpsgqoocohlai.supabase.co/functions/v1/workbook-qna',
+  title: '수업 자료 Q&A',
+  skip: ['workbook', 'prompt-cards'],                      // 교시 화면과 내용이 같은 PDF
+  examples: ['위임 단계 0~4는 어떻게 다른가요?', '노트북이 자료에 없는 내용을 답하면 어떻게 하나요?', 'Skill과 Plug-in의 차이를 알려 주세요.']
+};
+
 // 따로 만든 설명 페이지 · 메뉴 「추가 자료」와 자료실에 나옵니다
 export const pages = [
   { href: 'agent-map.html', title: '2026 최신 AI 에이전트 지도', desc: '에이전트의 기준, 다섯 종류, 제품 비교, 승인과 권한, 실습과 용어. 본문에 관련 영상 링크 포함', meta: '웹페이지' },

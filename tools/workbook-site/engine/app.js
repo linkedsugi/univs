@@ -538,3 +538,4 @@ if (!storageOK) setStatus('이 브라우저는 자동 저장이 막혀 있습니
 else setStatus(state.savedAt ? '이 브라우저에 저장됨' : '입력하면 자동 저장', false);
 render();
 if (anchor()) toAnchor();
+if (data.qna) import('./qna.js?v=__V__').catch(() => {});      // 수업 자료 Q&A 챗봇(선택)

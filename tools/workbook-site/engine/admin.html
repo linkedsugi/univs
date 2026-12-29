@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>챗봇 관리 · {{school}}</title>
+<link rel="stylesheet" href="./style.css?v=__V__">
+</head>
+<body class="qna-admin">
+<main>
+  <header class="ph"><div class="eyebrow">{{school}} · {{shortTitle}}</div><h1>챗봇 관리</h1><p>관리자로 등록된 Google 계정으로 로그인하면 API 키와 설정을 바꿀 수 있습니다.</p></header>
+  <p id="msg" class="note" role="status" hidden></p>
+  <section class="card" id="login"><h3>관리자 로그인</h3><div id="gbtn"></div></section>
+  <div id="panel" hidden></div>
+  <p><a href="./">워크북으로 돌아가기</a></p>
+</main>
+<footer class="site-footer"><img src="./assets/mindcanvas-logo.svg" alt="MindCanvas" width="132"><span class="copyright">© {{year}} MindCanvas. All rights reserved.</span></footer>
+<script type="module" src="./qna-admin.js?v=__V__"></script>
+</body>
+</html>

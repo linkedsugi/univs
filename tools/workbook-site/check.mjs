@@ -54,6 +54,16 @@ if (oldBrand.length) console.log(`! COCC 글자가 남은 PDF ${oldBrand.length}
 for (const x of d.pages || []) if (existsSync(join(SITE, x.href))) scan(x.href, readFileSync(join(SITE, x.href), 'utf8').replace(/<(style|script)[\s\S]*?<\/\1>/g, '').replace(/<[^>]+>/g, '\n'));
 for (const f of readdirSync(join(SITE, 'files')).filter(f => f.endsWith('.pdf') && !/slides|workbook|all-docs|-raw-/.test(f))) scan(f, execFileSync('pdftotext', ['-layout', join(SITE, 'files', f), '-']).toString());
 
+// 챗봇(선택): 답의 근거로 쓰는 자료가 지금 자료와 같은지 다시 만들어 비교
+if (d.qna) {
+  const f = join(SITE, 'qna-data.json'), pick = t => { const { built, ...x } = JSON.parse(t); return JSON.stringify(x); }, old = readFileSync(f, 'utf8');
+  execFileSync('node', [join(HERE, 'build_qna.mjs'), slug]);
+  const now = readFileSync(f, 'utf8'); writeFileSync(f, old);
+  pick(old) === pick(now) ? ok('챗봇 자료가 최신') : err('챗봇 자료가 예전 내용입니다. build_qna.mjs 를 실행합니다.');
+  if (/sk-ant-/.test(old + readFileSync(join(SITE, 'data.js'), 'utf8'))) err('공개 파일에 API 키가 있습니다.');
+  if (PRIVATE.test(old)) err(`공개 금지 qna-data.json: ${old.match(PRIVATE)[0]}`);
+}
+
 // 3. 화면
 const mime = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.png': 'image/png', '.svg': 'image/svg+xml', '.jpg': 'image/jpeg', '.pdf': 'application/pdf' };
 const srv = createServer((q, r) => { const p = join(ROOT, decodeURIComponent(q.url.split('?')[0]).replace(/\/$/, '/index.html')); if (!p.startsWith(ROOT) || !existsSync(p) || statSync(p).isDirectory()) { r.writeHead(404); return r.end(); } r.writeHead(200, { 'content-type': mime[extname(p)] || 'application/octet-stream' }); r.end(readFileSync(p)); }).listen(0);

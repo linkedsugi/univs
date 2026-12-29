@@ -9,6 +9,8 @@
 | `sync.mjs` | 엔진을 사이트 폴더에 복사하고 캐시 버전을 바꿉니다. `node tools/workbook-site/sync.mjs kcn1228 20261226a` |
 | `guides.mjs` | 참고자료 PDF의 공통 본문. 학교별 예시는 `data.js`의 `guide`에서 읽습니다. |
 | `build_pdfs.mjs` | 수업 노트·참고자료 PDF, 전체 묶음 PDF·ZIP을 만들고 쪽수 표기를 고칩니다. |
+| `build_qna.mjs` | 챗봇(선택)이 답의 근거로 쓰는 `qna-data.json`을 사이트에 공개된 자료로 만듭니다. 자료를 고칠 때마다 다시 실행합니다. |
+| `qna-server/` | 챗봇 답변 서버(Supabase Edge Function `workbook-qna`)의 원본 코드와 DB 표(schema.sql) |
 | `check.mjs` | 화면, 저장·백업, 파일·쪽수, 쓰지 않는 표현, 공개하면 안 되는 내용을 점검합니다. 파일 이름에 `-raw-`가 있는 PDF(AI가 쓴 원문)는 표현 점검에서 뺍니다. |
 
 ## 준비
@@ -33,10 +35,15 @@
 교육 전 사전준비 화면(선택): `data.js`에 `prep`(제목, 안내, 준비할 항목 표, 블록)을 적으면 `#prep` 화면과 메뉴, 시작 화면의 단추가 생깁니다. 완성 예: `kuma1230video`.
 
 따로 만든 설명 페이지(선택): 사이트 폴더에 HTML 파일을 두고 `data.js`에 `pages`(`href`, `title`, `desc`, `meta`)를 적으면 메뉴 「추가 자료」와 자료실 「화면으로 보는 설명자료」에 나옵니다. `check.mjs`가 파일이 있는지와 쓰지 않는 표현을 점검합니다. 완성 예: `kcn1228/agent-map.html`, `kcn1228/skill-plugin.html`.
+수업 자료 Q&A 챗봇(선택): `data.js`에 `qna`(`api`, `title`, `skip` 근거에서 뺄 PDF, `examples` 예시 질문)를 적으면 `sync.mjs`가 `qna.js`, `admin.html`, `qna-admin.js`도 복사합니다.
+- 다른 사이트에 붙일 때: `data.js`에 `qna` 추가 → `build_qna.mjs <슬러그>` → DB에 `insert into qna.sites (site) values ('<슬러그>')` → sync, 점검, 게시 → `/<슬러그>/admin.html`에서 API 키 저장.
+- 버튼은 API 키를 저장하고 챗봇을 켠 동안에만 보입니다. API 키, 관리자 계정, Google 클라이언트 ID는 DB(`qna.config`, Vault)에만 두고 이 저장소에는 적지 않습니다.
+- `qna-server/`를 고치면 함수를 다시 배포합니다. JWT 확인은 끄고(함수가 Google 로그인을 직접 확인), `index.ts`와 `search.js`를 함께 올립니다.
+
 같은 날짜의 다른 과정은 슬러그 뒤에 영문을 붙입니다(예: `kuma1230adv`).
 
 ## 순서
-data.js·notes.js·gemini.js 작성 → `build_pdfs.mjs` → `sync.mjs` → `check.mjs` → pages.yml에 배포 단계 추가 → main에 push → 실제 주소 확인
+data.js·notes.js·gemini.js 작성 → `build_pdfs.mjs` → `build_qna.mjs`(챗봇을 쓸 때) → `sync.mjs` → `check.mjs` → pages.yml에 배포 단계 추가 → main에 push → 실제 주소 확인
 
 저장소가 공개이므로 제안서, 강사 진행표, 발표자 노트 원문, 메일 주소, 인원수는 올리지 않습니다.
 `course.slug`와 `STORAGE_KEY`는 게시 뒤에 바꾸지 않습니다. 바꾸면 참가자가 입력한 내용이 보이지 않습니다.
