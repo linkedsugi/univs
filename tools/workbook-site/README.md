@@ -55,3 +55,4 @@ data.js·notes.js·gemini.js 작성 → `build_pdfs.mjs` → `build_qna.mjs`(챗
 - `files` 항목의 `page`: 같은 내용을 화면으로 여는 주소(`agent-map.html`, `#classmemo` 등). 「화면으로 보기」 버튼이 생깁니다.
 - `pages` 항목의 `at`: 링크를 넣을 교시 목록(`['d1p1']`).
 - 참고 영상은 `videos`의 `id`로 YouTube 썸네일(i.ytimg.com)을 보여 줍니다. 교시마다 3편까지 보이고 나머지는 「더 볼 영상」에 들어갑니다. 노트에서는 `['v', [{ id, title, len }]]` 블록을 씁니다.
+- 날짜별 파일(선택): 워크북이나 슬라이드를 날짜별로 새로 만들었을 때 `course.wbFiles`, `course.slideFiles`에 `{ 1: '파일 이름.pdf' }`를 적으면 교시 화면의 링크가 그 파일을 엽니다. 적지 않은 날짜는 기존 이름을 씁니다. 예: `kuma1230video` 1일차

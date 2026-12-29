@@ -353,11 +353,11 @@ function home() {
 function sessionPage(s, print = false) {
   const idx = sessions.indexOf(s);
   const prev = sessions[idx - 1], next = sessions[idx + 1];
-  const wb = s.wb.map(n => `<a href="files/${course.slug}-workbook.pdf#page=${n + course.wbOffset}" target="_blank" rel="noopener">워크북 ${n}쪽</a>`).join(' · ');
+  const wb = s.wb.map(n => `<a href="files/${course.wbFiles?.[s.day] || `${course.slug}-workbook.pdf`}#page=${n + course.wbOffset}" target="_blank" rel="noopener">워크북 ${n}쪽</a>`).join(' · ');
   const note = notes.find(n => n.sections.some(x => x.id === s.id));
   const memos = notes.filter(n => !n.day).flatMap(n => n.sections.filter(x => x.at?.includes(s.id)).map(x => `<a href="#${n.id}/${x.id}">${esc(x.h.replace(/^\d+\. /, ''))}</a>`));
   const head = `<header class="ph"><div class="eyebrow">${s.day}일차 · ${s.period}교시 · ${esc(s.time)}</div><h1>${esc(s.title)}</h1>
-    ${print ? '' : `<div class="ph-links">${wb} · <a href="files/${course.slug}-slides-day${s.day}.pdf#page=${s.slide}" target="_blank" rel="noopener">슬라이드 ${s.slide}쪽부터</a>${note ? ` · <a href="#${note.id}/${s.id}">수업 노트</a>` : ''}${videosOf(s.id).length ? ` · <a href="#refs/${s.id}">참고 영상 ${videosOf(s.id).length}편</a>` : ''}${memos.length && !short ? `<br>강사 메모: ${memos.join(' · ')}` : ''}</div>
+    ${print ? '' : `<div class="ph-links">${wb} · <a href="files/${course.slideFiles?.[s.day] || `${course.slug}-slides-day${s.day}.pdf`}#page=${s.slide}" target="_blank" rel="noopener">슬라이드 ${s.slide}쪽부터</a>${note ? ` · <a href="#${note.id}/${s.id}">수업 노트</a>` : ''}${videosOf(s.id).length ? ` · <a href="#refs/${s.id}">참고 영상 ${videosOf(s.id).length}편</a>` : ''}${memos.length && !short ? `<br>강사 메모: ${memos.join(' · ')}` : ''}</div>
     <div class="gmo"><div><span>목표</span>${esc(s.goal)}</div><div><span>${esc(L.message)}</span>${esc(s.message)}</div><div><span>${esc(L.output)}</span>${esc(s.output)}</div></div>`}</header>`;
   const body = s.blocks.map(b => blockHTML(b, s.id, print)).join('');
   if (print) return `<article class="print-session">${head}${body}</article>`;

@@ -32,6 +32,8 @@ export const course = {
   "orgLabel": "학과",
   "filePrefix": "한국영상대_교원심화AI교육_영상집중",
   "wbOffset": 0,
+  "wbFiles": { 1: "kuma1230video-workbook-day1.pdf" },
+  "slideFiles": { 1: "kuma1230video-slides-day1-1230.pdf" },
   "labels": {
     "prompt": "프롬프트",
     "swap": "바꿀 부분",
@@ -47,7 +49,7 @@ export const course = {
   "ogDesc": "교육 전 사전준비, 교시별 실습 양식, 수업 자료",
   "org": "마인드캔버스",
   "contact": "강사 김준호",
-  "basis": "도구 조건은 2026. 12. 28.~29.에 확인했습니다. 화면과 한도는 바뀔 수 있으니 수업 당일 강사 안내를 따릅니다."
+  "basis": "도구 조건은 2026. 12. 28.~30.에 확인했습니다. 화면과 한도는 바뀔 수 있으니 수업 당일 강사 안내를 따릅니다."
 };
 
 // 교육 전 사전준비 화면(#prep)
@@ -295,8 +297,8 @@ export const sessions = [
   "period": 1,
   "time": "09:00~09:50",
   "wb": [
-   6,
-   7
+   4,
+   5
   ],
   "slide": 3,
   "title": "방송 현장의 AI 사용 공정과 첫 영상 생성",
@@ -324,6 +326,10 @@ export const sessions = [
       "모든 공정을 채우고, 직접 수행으로 정한 이유를 한 가지 이상 적음"
      ]
     ]
+   },
+   {
+    "k": "note",
+    "text": "기술 설명: 「영상 제작에 쓰는 AI의 종류」를 그림으로 정리했습니다. 이 화면 아래의 「참고자료」에서 엽니다."
    },
    {
     "k": "steps",
@@ -536,10 +542,10 @@ export const sessions = [
   "period": 2,
   "time": "10:00~10:50",
   "wb": [
-   8,
-   9
+   6,
+   7
   ],
-  "slide": 13,
+  "slide": 14,
   "title": "인물부터 소리까지 지정하는 영상 프롬프트",
   "goal": "인물, 행동, 카메라, 빛, 장소, 소리를 지정한 프롬프트로 내 과목의 장면을 만들고 지시대로 나왔는지 확인합니다.",
   "message": "같은 장면을 요청했는데 왜 다른 영상이 나옵니까?",
@@ -560,6 +566,10 @@ export const sessions = [
       "영상 2개를 만들고, 프롬프트와 고친 항목을 적음"
      ]
     ]
+   },
+   {
+    "k": "note",
+    "text": "기술 설명: 「영상 AI가 영상을 만드는 과정, 같은 프롬프트에서 다른 영상이 나오는 이유」를 그림으로 정리했습니다. 이 화면 아래의 「참고자료」에서 엽니다."
    },
    {
     "k": "prompt",
@@ -721,10 +731,10 @@ export const sessions = [
   "period": 3,
   "time": "11:00~11:50",
   "wb": [
-   10,
-   11
+   8,
+   9
   ],
-  "slide": 22,
+  "slide": 25,
   "title": "3컷 콘티와 참조 이미지",
   "goal": "3컷 콘티를 적고, 인물과 장소의 참조 이미지를 만들어 컷마다 같은 인물이 나오게 합니다.",
   "message": "세 컷에 나온 사람이 같은 사람입니까?",
@@ -745,6 +755,10 @@ export const sessions = [
       "콘티 3컷, 참조 이미지 2장, 컷 이미지 4장을 내려받음"
      ]
     ]
+   },
+   {
+    "k": "note",
+    "text": "기술 설명: 「참조 이미지가 필요한 이유」를 그림으로 정리했습니다. 이 화면 아래의 「참고자료」에서 엽니다."
    },
    {
     "k": "note",
@@ -860,10 +874,10 @@ export const sessions = [
   "period": 4,
   "time": "13:00~13:50",
   "wb": [
-   12,
-   13
+   10,
+   11
   ],
-  "slide": 31,
+  "slide": 35,
   "title": "첫 프레임과 마지막 프레임으로 만드는 컷 영상",
   "goal": "첫 프레임과 마지막 프레임을 지정해 컷 영상을 만들고, 재생하면서 오류를 확인합니다.",
   "message": "조명이 켜지는 순간을 어떻게 지정합니까?",
@@ -884,6 +898,10 @@ export const sessions = [
       "컷 영상 3개를 재생할 수 있고, 컷마다 버전 번호를 적음"
      ]
     ]
+   },
+   {
+    "k": "note",
+    "text": "기술 설명: 「첫 프레임과 마지막 프레임의 역할, 손과 글자에서 오류가 나오는 이유」를 그림으로 정리했습니다. 이 화면 아래의 「참고자료」에서 엽니다."
    },
    {
     "k": "info",
@@ -991,10 +1009,10 @@ export const sessions = [
   "period": 5,
   "time": "14:00~14:50",
   "wb": [
-   14,
-   15
+   12,
+   13
   ],
-  "slide": 40,
+  "slide": 46,
   "title": "내레이션, 효과음, 음악과 이용 조건",
   "goal": "내레이션을 녹음하고 효과음과 음악을 준비한 뒤, 소리마다 이용 조건을 확인합니다.",
   "message": "이 장면의 소리는 누가 만들었습니까?",
@@ -1186,10 +1204,10 @@ export const sessions = [
   "period": 6,
   "time": "15:00~15:50",
   "wb": [
-   16,
-   17
+   14,
+   15
   ],
-  "slide": 48,
+  "slide": 54,
   "title": "컷 자르기, 잇기, 자막과 색",
   "goal": "평소 사용하는 편집 프로그램으로 컷을 자르고 이어 자막과 색을 넣습니다.",
   "message": "5초 컷에서 몇 초를 씁니까?",
@@ -1296,7 +1314,7 @@ export const sessions = [
    },
    {
     "k": "note",
-    "text": "이 질문은 2일차 6교시의 평가기준에 다시 씁니다."
+    "text": "이 질문은 2일차에 평가 방법을 정할 때 다시 봅니다."
    },
    {
     "k": "note",
@@ -1322,14 +1340,16 @@ export const sessions = [
   "period": 7,
   "time": "16:00~16:50",
   "wb": [
+   16,
+   17,
    18,
    19
   ],
-  "slide": 56,
-  "title": "영상 검수와 수정, 상영",
-  "goal": "연속성과 사실, 권리를 검수표로 확인하고 한 가지를 고쳐 상영합니다.",
-  "message": "이 영상을 수업에서 상영하시겠습니까?",
-  "output": "예시 영상 완성본, 검수표",
+  "slide": 62,
+  "title": "멀티모달 모델과 영상 검수",
+  "goal": "영상을 읽는 AI 모델을 알아보고, 내 영상을 Gemini와 함께 검수합니다.",
+  "message": "AI에 영상을 올리면 AI는 무엇을 읽습니까?",
+  "output": "예시 영상 완성본, AI가 찾은 오류와 확인 결과, 검수표",
   "blocks": [
    {
     "k": "info",
@@ -1341,9 +1361,77 @@ export const sessions = [
     ],
     "rows": [
      [
-      "완성본과 검수표",
-      "17분",
-      "완성본 v2를 만들고, 검수표에 수정한 부분을 적음"
+      "내 영상을 Gemini와 함께 검수하기",
+      "12분",
+      "검수표에 AI가 찾은 오류와 내가 확인한 결과가 함께 적혀 있음"
+     ]
+    ]
+   },
+   {
+    "k": "info",
+    "title": "대표 모델에 넣을 수 있는 자료",
+    "cols": [
+     "모델",
+     "글",
+     "이미지",
+     "음성",
+     "영상"
+    ],
+    "rows": [
+     [
+      "Gemini 4 Argon",
+      "○",
+      "○",
+      "○",
+      "○"
+     ],
+     [
+      "GPT-6.3 Astra",
+      "○",
+      "○",
+      "×",
+      "×"
+     ],
+     [
+      "Claude Opus 5.6",
+      "○",
+      "○",
+      "×",
+      "×"
+     ]
+    ]
+   },
+   {
+    "k": "note",
+    "text": "멀티모달 모델은 글, 이미지, 음성, 영상처럼 여러 형식의 자료를 함께 처리하는 모델입니다. 표는 API의 기본 모델을 2026. 12. 29.에 확인한 결과입니다. 영상을 바로 읽지 못하는 모델에는 장면 그림과 녹취록을 넣습니다."
+   },
+   {
+    "k": "info",
+    "title": "모델을 고르는 순서: 넣을 자료와 받을 결과를 먼저 정합니다",
+    "cols": [
+     "넣을 자료",
+     "받을 결과",
+     "수업에서 쓰는 예",
+     "모델"
+    ],
+    "rows": [
+     [
+      "영상",
+      "글",
+      "영상 검수, 장면 기록",
+      "영상을 바로 읽는 모델. Gemini"
+     ],
+     [
+      "글",
+      "글",
+      "대본, 콘티, 과제 안내문",
+      "글을 읽고 답하는 모델. Gemini, GPT, Claude"
+     ],
+     [
+      "이미지",
+      "영상",
+      "콘티 그림으로 컷 만들기",
+      "영상 생성 모델. Omni, Seedance, Kling"
      ]
     ]
    },
@@ -1360,6 +1448,14 @@ export const sessions = [
      {
       "h": "무엇이 다릅니까?",
       "t": "area"
+     },
+     {
+      "h": "Gemini도 찾았습니까?",
+      "t": "sel",
+      "o": [
+       "예",
+       "아니요"
+      ]
      }
     ],
     "rows": [
@@ -1367,6 +1463,70 @@ export const sessions = [
      "2",
      "3"
     ]
+   },
+   {
+    "k": "steps",
+    "title": "실습. 내 영상을 Gemini와 함께 검수합니다",
+    "items": [
+     "완성본을 Gemini에 올리고 프롬프트를 입력합니다. 완성본이 없으면 컷 영상 하나를 올립니다.",
+     "AI가 적은 시각으로 가서 맞는지 확인합니다.",
+     "AI가 놓친 오류를 직접 찾습니다.",
+     "검수표에 AI가 찾은 오류와 내가 찾은 오류를 나누어 적습니다."
+    ]
+   },
+   {
+    "k": "prompt",
+    "tool": "Gemini · 영상 검수",
+    "swap": "없음. 그대로 입력합니다",
+    "text": "이 영상을 검수해 줘. 컷마다 시각과 화면에 보이는 내용을 적고, 앞 컷과 달라진 인물, 소품, 시간대, 조명을 표로 정리해 줘. 확실하지 않으면 「확인 필요」라고 적어 줘. 고치는 방법은 쓰지 마."
+   },
+   {
+    "k": "note",
+    "text": "학생이나 실제 인물이 나온 영상은 올리지 않습니다. Gemini 무료 계정은 영상을 모두 합쳐 5분까지 올릴 수 있습니다. 올라가지 않으면 장면을 캡처해 그림 세 장으로 올립니다.",
+    "tone": "warn"
+   },
+   {
+    "k": "table",
+    "id": "d1p7ai",
+    "title": "AI가 찾은 오류와 확인한 결과",
+    "head": "번호",
+    "cols": [
+     {
+      "h": "시각",
+      "t": "area"
+     },
+     {
+      "h": "AI가 적은 오류",
+      "t": "area"
+     },
+     {
+      "h": "직접 확인한 결과",
+      "t": "sel",
+      "o": [
+       "맞음",
+       "틀림",
+       "확인 필요"
+      ]
+     }
+    ],
+    "rows": [
+     "1",
+     "2",
+     "3",
+     "4"
+    ]
+   },
+   {
+    "k": "form",
+    "id": "d1p7miss",
+    "title": "AI가 놓치고 내가 찾은 오류",
+    "items": [
+     "오류와 시각"
+    ]
+   },
+   {
+    "k": "note",
+    "text": "검수표의 「연속성, 형태, 글자, 소리」는 AI로 먼저 찾아봅니다. 「사실, 사람, 권리, 표시」는 화면만 보고 알 수 없으므로 직접 확인합니다."
    },
    {
     "k": "table",
@@ -1419,7 +1579,7 @@ export const sessions = [
    {
     "k": "table",
     "id": "d1p7t3",
-    "title": "한 가지만 고칩니다",
+    "title": "수업 뒤에 한 가지를 고칩니다",
     "head": "고친 기록",
     "cols": [
      {
@@ -1455,12 +1615,16 @@ export const sessions = [
       "수정한 부분",
       "예: 검수하면서 ○○를 고쳤습니다"
      ],
-     "이 영상을 쓸 과목과 주차"
+     "이 영상을 쓸 과목과 주차",
+     [
+      "검수에서 찾은 오류",
+      "예: AI가 찾은 오류는 ○○, 내가 찾은 오류는 ○○입니다"
+     ]
     ]
    },
    {
     "k": "note",
-    "text": "2일차 준비물: 직접 촬영한 5~10초 영상 1개. 사람 얼굴이 나오지 않는 장면을 휴대전화를 고정하고 가로로 찍습니다. 예: 강의실 복도, 창밖, 책상 위 물건. 없으면 실습 자료의 연습용 영상을 씁니다.",
+    "text": "2일차 준비물: 직접 촬영한 5~10초 영상 1개. 2일차에 만드는 앱에 넣어 시험합니다. 사람 얼굴이 나오지 않는 장면을 휴대전화를 고정하고 가로로 찍습니다. 예: 강의실 복도, 창밖, 책상 위 물건. 없으면 실습 자료의 연습용 영상을 씁니다.",
     "tone": "warn"
    }
   ]
@@ -2837,6 +3001,8 @@ export const glossary = [
   ["프롬프트", "AI에 입력하는 요청 문장", "1일차 1교시"],
   ["연속성", "앞뒤 컷에서 인물, 소품, 빛, 시간이 서로 맞는 상태", "1일차 7교시"],
   ["녹취록", "음성을 글로 옮긴 문서", "2일차 2교시"],
+  ["멀티모달 모델", "글, 이미지, 음성, 영상 가운데 여러 형식을 함께 처리하는 모델", "1일차 7교시"],
+  ["확산 모델(디퓨전 모델)", "무작위로 찍은 점(노이즈)을 여러 번 지우면서 이미지나 영상을 만드는 모델", "1일차 2교시"],
   ["크레딧", "생성할 때 쓰는 사용량의 단위", "1일차 1교시"],
   ["촬영본 기록표", "촬영한 영상의 시각, 화면, 음성을 적은 표", "2일차 2교시"],
   ["컷별 제작 기록표", "컷마다 AI가 한 일과 사람이 한 일을 적은 표", "2일차 4교시"],
@@ -2864,13 +3030,16 @@ export const files = [
     { href: 'files/kuma1230video-prep.docx', title: '교육 전 사전준비 안내 (Word)', desc: '내용을 고쳐 쓸 때', meta: 'Word' }
   ] },
   { group: '수업 자료', items: [
-    { href: 'files/kuma1230video-slides-day1.pdf', title: '1일차 교육 슬라이드', desc: '영상 프롬프트, 콘티와 참조 이미지, 컷 영상, 소리, 편집, 검수', meta: 'PDF 64쪽' },
+    { href: 'files/kuma1230video-slides-day1-1230.pdf', title: '1일차 교육 슬라이드', desc: '영상 AI의 원리, 영상 프롬프트, 콘티와 참조 이미지, 컷 영상, 소리, 편집, 멀티모달 모델과 검수. 2026. 12. 30. 버전', meta: 'PDF 76쪽' },
     { href: 'files/kuma1230video-slides-day2.pdf', title: '2일차 교육 슬라이드', desc: '촬영본 수정, 촬영본 기록표, 편집 작업 지시서, 저작권, 과제와 평가', meta: 'PDF 65쪽' },
-    { href: 'files/kuma1230video-workbook.pdf', title: '참가자 워크북 (인쇄용)', desc: '사전준비, 교시별 실습 양식, 용어 정리', meta: 'PDF 33쪽' },
-    { href: 'files/kuma1230video-workbook.docx', title: '참가자 워크북 (Word)', desc: '내 컴퓨터에서 직접 고쳐 쓸 때', meta: 'Word' },
+    { href: 'files/kuma1230video-workbook-day1.pdf', title: '1일차 워크북 (인쇄용)', desc: '1일차 교시별 실습 양식, 영상 AI 기술 설명, 용어 정리. 2026. 12. 30. 버전', meta: 'PDF 22쪽' },
+    { href: 'files/kuma1230video-workbook-day1.docx', title: '1일차 워크북 (Word)', desc: '내 컴퓨터에서 직접 고쳐 쓸 때', meta: 'Word' },
+    { href: 'files/kuma1230video-workbook.pdf', title: '참가자 워크북 12월 29일 버전 (인쇄용)', desc: '사전준비와 1·2일차 양식. 1일차는 위의 새 워크북을 씁니다', meta: 'PDF 33쪽' },
+    { href: 'files/kuma1230video-workbook.docx', title: '참가자 워크북 12월 29일 버전 (Word)', desc: '사전준비와 1·2일차 양식', meta: 'Word' },
     { href: 'files/kuma1230video-prompts.pdf', title: '프롬프트 모음', desc: '교시별 프롬프트와 학과별 장면 예시', meta: 'PDF 5쪽' }
   ] },
   { group: '참고자료', items: [
+    { href: 'files/kuma1230video-ai-tech.pdf', title: '영상 AI의 원리와 멀티모달 모델', desc: 'AI의 종류, 영상을 만드는 과정, 참조 이미지, 첫·마지막 프레임, 오류가 나오는 이유, 모델 비교', meta: 'PDF 4쪽', page: '#aitech' },
     { href: 'files/kuma1230video-class-notes.pdf', title: '12월 말 교원 수업 메모 정리', desc: '음악, 모델 비교, 노트북, Skill과 Plug-in, 법령 연결, 평가, MD, 윤리와 보안', meta: 'PDF 10쪽', page: '#classmemo' },
     { href: 'files/kuma1230video-class-memo.pdf', title: '강사 수업 메모', desc: '영상 프롬프트, 음악과 영상을 만드는 순서, 자주 받은 질문, 강의계획서 작성 예', meta: 'PDF 4쪽', page: '#memo' },
     { href: 'files/kuma1230video-agent-map.pdf', title: '2026 최신 AI 에이전트 지도', desc: '에이전트의 기준, 다섯 종류, 제품 비교, 승인과 권한, 실습과 용어', meta: 'PDF 11쪽', page: 'agent-map.html' },
@@ -2885,12 +3054,12 @@ export const files = [
   ] }
 ];
 export const bundle = [
-  { href: 'files/kuma1230video-all-docs.pdf', title: '전체 문서 PDF 한 파일', meta: 'PDF 215쪽' },
-  { href: 'files/kuma1230video-all-docs.zip', title: '전체 자료 묶음', meta: 'ZIP · 파일 16개' }
+  { href: 'files/kuma1230video-all-docs.pdf', title: '전체 문서 PDF 한 파일', meta: 'PDF 253쪽' },
+  { href: 'files/kuma1230video-all-docs.zip', title: '전체 자료 묶음', meta: 'ZIP · 파일 19개' }
 ];
 export const links = [
   {"href": "https://flow.google.com", "title": "Google Flow", "desc": "영상과 이미지 생성 · 1일차 1~4교시, 2일차 1교시"},
-  {"href": "https://gemini.google.com", "title": "Gemini 앱", "desc": "영상 분석과 문서 초안 · 1일차 5교시, 2일차 2~6교시"},
+  {"href": "https://gemini.google.com", "title": "Gemini 앱", "desc": "영상 분석과 문서 초안 · 1일차 5교시와 7교시, 2일차 2~6교시"},
   {"href": "https://www.blackmagicdesign.com/products/davinciresolve", "title": "DaVinci Resolve", "desc": "무료 편집 프로그램 · 1일차 6~7교시"},
   {"href": "https://www.capcut.com/ko-kr/", "title": "캡컷", "desc": "웹에서 쓰는 편집 프로그램 · 1일차 6~7교시"},
   {"href": "https://gongu.copyright.or.kr", "title": "공유마당", "desc": "이용 조건을 확인할 수 있는 음원 · 1일차 5교시"}
@@ -3061,7 +3230,7 @@ export const navTitles = {
   d1p4: '컷 영상',
   d1p5: '내레이션·효과음·음악',
   d1p6: '편집, 자막, 색',
-  d1p7: '영상 검수와 상영',
+  d1p7: '멀티모달 모델과 영상 검수',
   d2p1: '촬영본 수정',
   d2p2: '촬영본 기록표와 녹취록',
   d2p3: '편집 작업 지시서',
