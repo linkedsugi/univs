@@ -2030,7 +2030,7 @@ export const sessions = [
    },
    {
     "k": "note",
-    "text": "무료 계정은 하루 횟수가 정해져 있습니다. gemini-helium은 약 20번, gemini-3.5-flash-lite는 약 500번입니다. 내 한도는 aistudio.google.com/rate-limit에서 확인합니다(2026. 12. 30. 확인). 키를 붙여 넣으라는 안내가 나오면 넣지 말고 강사에게 알려 주십시오. 최신 모델을 쓰는 앱, 이미지와 영상을 차례로 만드는 앱, 특수효과 앱은 별책 「최신 모델 앱 만들기」에 있습니다.",
+    "text": "무료 계정은 하루 횟수가 정해져 있습니다. gemini-helium은 약 20번, gemini-3.5-flash-lite는 약 500번입니다. 내 한도는 aistudio.google.com/rate-limit에서 확인합니다(2026. 12. 30. 확인). 키를 붙여 넣으라는 안내가 나오면 넣지 말고 강사에게 알려 주십시오. 최신 모델을 쓰는 앱, 이미지와 영상을 차례로 만드는 앱, 특수효과 앱은 별책 「최신 모델로 내 앱 만들기」에 있습니다.",
     "tone": "warn"
    },
    {
@@ -2057,6 +2057,12 @@ export const sessions = [
     "k": "refs",
     "title": "참고 자료",
     "items": [
+     {
+      "href": "files/kuma1230video-day2-1231-app-booklet.pdf",
+      "title": "별책 「최신 모델로 내 앱 만들기」",
+      "desc": "실시간 모델, 제작 순서, 특수효과 앱",
+      "meta": "PDF"
+     },
      {
       "href": "https://ai.google.dev/gemini-api/docs/aistudio-build-mode",
       "title": "AI Studio 앱 만들기 문서",
@@ -2587,7 +2593,7 @@ export const sessions = [
    },
    {
     "k": "note",
-    "text": "시험용 사진, 자막, 영상, 글 파일은 실습 자료의 「15_앱 > 시험용파일」에 있습니다. 더 만들어 볼 앱은 별책 「최신 모델 앱 만들기」에서 고릅니다."
+    "text": "시험용 사진, 자막, 영상, 글 파일은 실습 자료의 「15_앱 > 시험용파일」에 있습니다. 더 만들어 볼 앱은 별책 「최신 모델로 내 앱 만들기」에서 고릅니다."
    },
    {
     "k": "form",
@@ -2726,6 +2732,12 @@ export const sessions = [
     "k": "refs",
     "title": "참고 자료",
     "items": [
+     {
+      "href": "files/kuma1230video-day2-1231-app-booklet.pdf",
+      "title": "별책 「최신 모델로 내 앱 만들기」",
+      "desc": "실시간 모델, 제작 순서, 특수효과 앱",
+      "meta": "PDF"
+     },
      {
       "href": "https://ai.google.dev/gemini-api/docs/aistudio-build-mode",
       "title": "AI Studio 앱 만들기 문서",
@@ -4940,6 +4952,13 @@ export const files = [
     { href: 'files/kuma1230video-day2-1231-workbook.docx', title: '2일차 워크북 (Word)', desc: '내 컴퓨터에서 직접 고쳐 쓸 때', meta: 'Word' },
     { href: 'files/kuma1230video-day2-1231-practice.zip', title: '2일차 실습 자료: Skill, 앱 프롬프트, 콘티 보드, 작업 지시서', desc: 'Skill 파일, 앱 6종의 프롬프트, 콘티 보드 앱, 시험용 사진과 자막, 에이전트 지시문, 엑셀 작성 양식', meta: '압축 파일 3.2MB' }
   ] },
+  { group: '별책(12. 31.): 최신 모델로 내 앱 만들기', items: [
+    { href: 'files/kuma1230video-day2-1231-app-booklet.pdf', title: '별책 「최신 모델로 내 앱 만들기」', desc: '실시간 촬영 코치, 통역 자막, 인터뷰 연습, 이미지와 영상 제작 순서, 특수효과, 음악 컷 편집 앱의 프롬프트와 시험 결과. 유료 API의 비용을 원 단위로 정리', meta: 'PDF 34쪽' },
+    { href: 'files/kuma1230video-day2-1231-app-booklet.docx', title: '별책 「최신 모델로 내 앱 만들기」 (Word)', desc: '내용을 고쳐 쓸 때', meta: 'Word' },
+    { href: 'files/kuma1230video-day2-1231-app-booklet-files.zip', title: '별책 실습 자료', desc: '복사용 프롬프트 모음, 효과 연구실과 음악 컷 편집 앱', meta: '압축 파일 25KB' },
+    { href: 'files/kuma1230video-day2-1231-effects-lab.html', title: '효과 연구실', desc: '카메라 화면이나 영상 파일에 효과를 입히는 앱. 영상은 컴퓨터 밖으로 나가지 않음', meta: '앱', page: 'files/kuma1230video-day2-1231-effects-lab.html' },
+    { href: 'files/kuma1230video-day2-1231-music-cut.html', title: '음악 컷 편집', desc: '음악의 박자를 찾아 컷을 바꿀 위치를 정하는 앱. 파일은 컴퓨터 밖으로 나가지 않음', meta: '앱', page: 'files/kuma1230video-day2-1231-music-cut.html' }
+  ] },
   { group: '수업 자료', items: [
     { href: 'files/kuma1230video-slides-day1-1230.pdf', title: '1일차 교육 슬라이드', desc: '영상 AI의 원리, 영상 프롬프트, 콘티와 참조 이미지, 컷 영상, 소리, 편집, 멀티모달 모델과 검수. 2026. 12. 30. 버전', meta: 'PDF 76쪽' },
     { href: 'files/kuma1230video-slides-day2-1230.pdf', title: '2일차 교육 슬라이드 12월 30일 버전', desc: '수업용 앱 만들기, 앱 시험과 공유, AI 에이전트와 도구 연결, 가편집 검수, 저작권과 과제. 2026. 12. 30. 버전', meta: 'PDF 67쪽' },
@@ -4971,8 +4990,8 @@ export const files = [
   ] }
 ];
 export const bundle = [
-  { href: 'files/kuma1230video-all-docs.pdf', title: '전체 문서 PDF 한 파일', meta: 'PDF 461쪽' },
-  { href: 'files/kuma1230video-all-docs.zip', title: '전체 자료 묶음', meta: 'ZIP · 파일 30개' }
+  { href: 'files/kuma1230video-all-docs.pdf', title: '전체 문서 PDF 한 파일', meta: 'PDF 495쪽' },
+  { href: 'files/kuma1230video-all-docs.zip', title: '전체 자료 묶음', meta: 'ZIP · 파일 35개' }
 ];
 export const links = [
   {"href": "https://flow.google.com", "title": "Google Flow", "desc": "영상과 이미지 생성 · 1일차 1~4교시, 2일차 4~5교시"},

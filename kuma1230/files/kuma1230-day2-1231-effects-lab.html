@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>효과 연구실</title>
+<style>
+:root{--n:#1B2C54;--b:#2459B8;--l:#EEF3FB;--g:#C5CEDC}
+*{box-sizing:border-box}body{margin:0;font-family:"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif;color:#1F2937;background:#fff;word-break:keep-all}
+header{padding:18px 24px 10px}h1{margin:0;color:var(--n);font-size:26px}header p{margin:6px 0 0;color:#4B5563}
+main{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:20px;padding:10px 24px 30px;max-width:1360px}
+canvas{width:100%;display:block;background:#111;border-radius:10px;aspect-ratio:16/9}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}button,.f{font:inherit;font-size:15px;min-height:42px;padding:8px 14px;border:1px solid var(--g);border-radius:8px;background:#fff;color:var(--n);cursor:pointer;display:inline-flex;align-items:center}
+button.on{background:var(--n);color:#fff;border-color:var(--n)}button:focus-visible,.f:focus-within,input:focus-visible,textarea:focus-visible{outline:3px solid #9CC2FF;outline-offset:1px}
+.f input{position:absolute;opacity:0;width:1px;height:1px}
+section{background:var(--l);border-radius:10px;padding:14px 16px;margin-bottom:14px}h2{font-size:17px;margin:0 0 8px;color:var(--n)}
+label.s{display:grid;grid-template-columns:110px 1fr 44px;gap:8px;align-items:center;font-size:14px;margin:6px 0}input[type=range]{width:100%}
+textarea{width:100%;min-height:190px;font:13px/1.5 ui-monospace,Menlo,Consolas,monospace;border:1px solid var(--g);border-radius:8px;padding:8px}
+#msg{min-height:24px;font-size:15px}#msg.e{color:#B42318;font-weight:700}small{color:#4B5563}
+@media(max-width:900px){main{grid-template-columns:minmax(0,1fr);padding:10px 14px 24px}header{padding:14px 14px 6px}h1{font-size:22px}}
+</style></head><body>
+<header><h1>효과 연구실</h1><p>영상 위에 실시간으로 효과를 입힙니다. 파일과 카메라 화면은 이 브라우저 안에서만 처리합니다.</p></header>
+<main><div>
+<canvas id="c" width="1280" height="720"></canvas>
+<div class="row" id="src"><button data-s="demo" class="on">예시 장면</button><label class="f">영상 파일 넣기<input type="file" id="file" accept="video/*,image/*"></label><button data-s="cam">카메라 켜기</button><button id="rec">효과 영상 저장</button><button id="cmp">원본과 비교</button></div>
+<div id="msg" role="status">예시 장면이 재생되고 있습니다.</div>
+</div><div>
+<section><h2>1. 효과 고르기</h2><div class="row" id="fx"></div>
+<label class="s"><span>강도</span><input type="range" id="amt" min="0" max="1" step="0.01" value="0.6"><output>0.60</output></label>
+<label class="s"><span>크기</span><input type="range" id="size" min="0" max="1" step="0.01" value="0.5"><output>0.50</output></label>
+<label class="s"><span>속도</span><input type="range" id="spd" min="0" max="1" step="0.01" value="0.5"><output>0.50</output></label></section>
+<section><h2>2. 내 효과 넣기</h2><textarea id="code" spellcheck="false" aria-label="효과 코드"></textarea><div class="row"><button id="run">효과 적용</button><button id="copy">AI에 보낼 프롬프트 복사</button></div><small>Gemini가 써 준 효과 코드를 붙여 넣고 「효과 적용」을 누릅니다. 틀린 곳이 있으면 줄 번호와 이유가 나옵니다.</small></section>
+</div></main>
+<script>
+const $=s=>document.querySelector(s),c=$('#c'),gl=c.getContext('webgl',{preserveDrawingBuffer:true});
+if(!gl){document.querySelector('#msg').textContent='이 브라우저에서는 효과를 그릴 수 없습니다. Chrome이나 Edge의 최신 버전으로 열어 주세요.';throw Error('no webgl')}
+const HEAD=`precision highp float;varying vec2 uv;uniform sampler2D image;uniform sampler2D prev;uniform float time;uniform float amount;uniform float size;uniform vec2 res;
+float rand(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453);}
+float noise(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(rand(i),rand(i+vec2(1,0)),f.x),mix(rand(i+vec2(0,1)),rand(i+vec2(1,1)),f.x),f.y);}
+float luma(vec3 c){return dot(c,vec3(.299,.587,.114));}
+`;
+const FX={
+'원본':`vec4 effect(vec2 uv){
+  return texture2D(image, uv);
+}`,
+'비 오는 유리창':`vec4 effect(vec2 uv){
+  vec2 shift = vec2(0.0);
+  float shine = 0.0;
+  for(int i = 0; i < 3; i++){
+    float k = mix(26.0, 9.0, size) * (1.0 + float(i) * 0.7);
+    vec2 g = uv * vec2(k * 1.78, k * 0.6);
+    float col = floor(g.x);
+    g.y += time * (0.35 + rand(vec2(col, float(i))) * 0.9);
+    vec2 cell = floor(g), f = fract(g) - 0.5;
+    float r = rand(cell + float(i) * 17.0);
+    if(r > 0.55){
+      vec2 p = f - vec2((r - 0.77) * 1.2, 0.18);
+      p.y *= 0.62;
+      float d = length(p);
+      float drop = smoothstep(0.17, 0.06, d);
+      float trail = smoothstep(0.05, 0.0, abs(p.x)) * smoothstep(0.62, 0.1, f.y + 0.5) * step(f.y, 0.18) * 0.35;
+      shift -= p * drop * 0.55 + vec2(p.x, 0.0) * trail;
+      shine += smoothstep(0.05, 0.0, length(p - vec2(-0.04, 0.05))) * 0.6;
+    }
+  }
+  vec3 sharp = texture2D(image, uv + shift * amount).rgb;
+  vec3 fog = vec3(0.0);
+  for(int x = -2; x <= 2; x++) for(int y = -2; y <= 2; y++)
+    fog += texture2D(image, uv + vec2(float(x), float(y)) * 0.006 * amount).rgb;
+  fog = fog / 25.0 * 0.92 + 0.04;
+  float clear = clamp(length(shift) * 18.0, 0.0, 1.0);
+  return vec4(mix(fog, sharp, max(clear, 1.0 - amount)) + shine * amount * 0.7, 1.0);
+}`,
+'비디오테이프':`vec4 effect(vec2 uv){
+  float band = step(0.985, rand(vec2(floor(uv.y * 40.0), floor(time * 8.0))));
+  float wave = (noise(vec2(uv.y * 90.0, time * 9.0)) - 0.5) * 0.012 * amount;
+  vec2 p = uv + vec2(wave + band * 0.05 * amount, 0.0);
+  float s = 0.004 + 0.012 * size;
+  vec3 c = vec3(texture2D(image, p + vec2(s * amount, 0.0)).r, texture2D(image, p).g, texture2D(image, p - vec2(s * amount, 0.0)).b);
+  c = mix(c, vec3(luma(c)), 0.25 * amount) + (rand(uv * res + time) - 0.5) * 0.18 * amount;
+  c *= 1.0 - 0.22 * amount * (0.5 + 0.5 * sin(uv.y * 720.0));
+  return vec4(c * vec3(1.03, 1.0, 0.95), 1.0);
+}`,
+'움직임 잔상':`vec4 effect(vec2 uv){
+  vec3 now = texture2D(image, uv).rgb;
+  vec2 z = (uv - 0.5) * (1.0 - 0.012 * size) + 0.5;
+  vec3 old = texture2D(prev, z).rgb;
+  float keep = 0.55 + 0.42 * amount;
+  return vec4(max(now, old * keep * vec3(0.97, 0.985, 1.0)), 1.0);
+}`,
+'빛 입자':`vec4 effect(vec2 uv){
+  vec3 base = texture2D(image, uv).rgb;
+  vec2 grid = mix(vec2(110.0, 62.0), vec2(40.0, 22.0), size);
+  vec2 cell = floor(uv * grid);
+  float r = rand(cell);
+  vec2 home = (cell + 0.5) / grid;
+  vec3 pick = texture2D(image, home).rgb;
+  float bright = smoothstep(0.12, 0.75, luma(pick));
+  vec2 wander = vec2(sin(time * 1.6 + r * 40.0), cos(time * 1.3 + r * 63.0)) * 0.28;
+  float d = length(fract(uv * grid) - 0.5 - wander);
+  float dotSize = 0.10 + 0.32 * bright;
+  float glow = smoothstep(dotSize, dotSize * 0.25, d) + 0.25 * smoothstep(0.5, 0.0, d) * bright;
+  vec3 spark = pick * glow * (1.3 + 0.5 * sin(time * 2.0 + r * 20.0));
+  vec3 trail = texture2D(prev, uv + vec2(0.0, -0.0025)).rgb * 0.86;
+  return vec4(mix(base, max(spark, trail), amount), 1.0);
+}`,
+'글리치':`vec4 effect(vec2 uv){
+  float beat = floor(time * 3.0);
+  float on = step(0.45, rand(vec2(beat, 3.0)));
+  float rows = mix(48.0, 10.0, size);
+  float row = floor(uv.y * rows);
+  float slip = (rand(vec2(row, beat)) - 0.5) * step(0.72, rand(vec2(row + 9.0, beat))) * 0.22 * amount * on;
+  vec2 block = floor(uv * vec2(16.0, 9.0));
+  float jump = step(0.94, rand(block + beat)) * on * amount;
+  vec2 p = vec2(uv.x + slip + jump * 0.08, uv.y);
+  float split = (0.004 + 0.018 * on) * amount;
+  vec3 c = vec3(texture2D(image, p + vec2(split, 0.0)).r, texture2D(image, p).g, texture2D(image, p - vec2(split, 0.0)).b);
+  c = mix(c, c.brg, jump * 0.8);
+  return vec4(c, 1.0);
+}`,
+'빛나는 윤곽선':`vec4 effect(vec2 uv){
+  vec2 e = (0.6 + 2.4 * size) / res;
+  float gx = luma(texture2D(image, uv + vec2(e.x, 0)).rgb) - luma(texture2D(image, uv - vec2(e.x, 0)).rgb);
+  float gy = luma(texture2D(image, uv + vec2(0, e.y)).rgb) - luma(texture2D(image, uv - vec2(0, e.y)).rgb);
+  float line = smoothstep(0.03, 0.22, length(vec2(gx, gy)));
+  vec3 neon = 0.55 + 0.45 * cos(6.283 * (uv.y * 0.6 + time * 0.12 + vec3(0.0, 0.35, 0.6)));
+  vec3 base = texture2D(image, uv).rgb;
+  return vec4(mix(base, base * 0.16 + neon * line * 1.5, amount), 1.0);
+}`,
+'초록 배경 합성':`vec4 effect(vec2 uv){
+  vec3 c = texture2D(image, uv).rgb;
+  float green = c.g - max(c.r, c.b);
+  float key = smoothstep(mix(0.32, 0.04, amount), mix(0.42, 0.16, amount), green);
+  vec2 p = uv * vec2(3.0, 6.0) * mix(3.0, 0.8, size);
+  float cloud = noise(p + time * 0.25) * 0.6 + noise(p * 2.3 - time * 0.2) * 0.4;
+  vec3 sky = mix(vec3(0.05, 0.08, 0.2), vec3(0.95, 0.45, 0.28), pow(1.0 - uv.y, 1.5) + cloud * 0.35);
+  c.g = min(c.g, max(c.r, c.b) + 0.04);
+  return vec4(mix(c, sky, key), 1.0);
+}`};
+const DEF={'원본':[0,.5],'비 오는 유리창':[.7,.45],'비디오테이프':[.6,.4],'움직임 잔상':[.8,.4],'빛 입자':[.85,.35],'글리치':[.7,.4],'빛나는 윤곽선':[.9,.4],'초록 배경 합성':[.7,.5]};
+const PROMPT=`영상에 실시간으로 입힐 효과를 WebGL 1 GLSL 코드로 써 줘.
+[효과] (예: 화면 가장자리부터 서서히 얼어붙는 효과. 성에의 결정 무늬가 보이고 가운데는 선명하게 남는다.)
+[함수] vec4 effect(vec2 uv) 하나만 쓴다. 보조 함수가 필요하면 그 위에 쓴다.
+[쓸 수 있는 값] image(지금 화면), prev(바로 앞에 그린 화면), time(초), amount(강도 0~1), size(크기 0~1), res(가로세로 픽셀), rand(vec2), noise(vec2), luma(vec3). image와 prev는 texture2D로 읽는다.
+[규칙] uniform, varying, precision, main은 이미 있으므로 쓰지 않는다. amount가 0이면 원본과 같게 한다. for 문의 횟수는 숫자로 고정하고 30번을 넘기지 않는다. 1초에 3번을 넘는 번쩍임은 넣지 않는다. 숫자는 1.0처럼 소수로 쓴다.
+[출력] 코드만 쓴다. 고칠 만한 숫자 세 곳에 한국어 주석을 단다.`;
+let W=1280,H=720,cur=FX['원본'],prog,src='demo',vid=null,img=null,cmp=false,t0=performance.now(),tacc=0,last=t0,stream=null;
+const VS='attribute vec2 a;varying vec2 uv;void main(){uv=a*.5+.5;gl_Position=vec4(a,0,1);}';
+function sh(type,s){const x=gl.createShader(type);gl.shaderSource(x,s);gl.compileShader(x);if(!gl.getShaderParameter(x,gl.COMPILE_STATUS)){const l=gl.getShaderInfoLog(x);gl.deleteShader(x);throw Error(l);}return x}
+function mk(body){const p=gl.createProgram();gl.attachShader(p,sh(gl.VERTEX_SHADER,VS));gl.attachShader(p,sh(gl.FRAGMENT_SHADER,HEAD+body+'\nvoid main(){gl_FragColor=vec4(effect(uv).rgb,1.);}'));gl.bindAttribLocation(p,0,'a');gl.linkProgram(p);if(!gl.getProgramParameter(p,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(p));return p}
+const say=(t,e)=>{$('#msg').textContent=t;$('#msg').className=e?'e':''};
+function clean(s){return s.replace(/```\w*/g,'').split('\n').filter(l=>!/^\s*(precision|varying|uniform|#version)\b/.test(l)).join('\n').replace(/void\s+main\s*\([^)]*\)\s*\{[\s\S]*$/,'')}
+function apply(body,name){try{const b=clean(body);if(!/vec4\s+effect\s*\(/.test(b))throw Error('NOEFFECT');const p=mk(b);if(prog)gl.deleteProgram(prog);prog=p;cur=b;say(name?`「${name}」 효과를 적용했습니다.`:'붙여 넣은 효과를 적용했습니다.');return true}
+catch(e){const n=HEAD.split('\n').length-1;const m=/ERROR: \d+:(\d+): (.*)/.exec(e.message);say(e.message==='NOEFFECT'?'「vec4 effect(vec2 uv)」가 없습니다. AI가 쓴 코드 전체를 붙여 넣어 주세요. 앞의 효과는 그대로 두었습니다.':m?`${Math.max(1,m[1]-n)}번째 줄에 오류가 있습니다: ${m[2]} 이 문장을 AI에 보내 고쳐 달라고 하세요. 앞의 효과는 그대로 두었습니다.`:'효과를 적용하지 못했습니다: '+e.message,true);return false}}
+const buf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buf);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);gl.enableVertexAttribArray(0);gl.vertexAttribPointer(0,2,gl.FLOAT,false,0,0);
+function tex(){const t=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,t);for(const[k,v]of[[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE],[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR]])gl.texParameteri(gl.TEXTURE_2D,k,v);return t}
+const ti=tex(),rt=[0,1].map(()=>{const t=tex();gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,W,H,0,gl.RGBA,gl.UNSIGNED_BYTE,null);const f=gl.createFramebuffer();gl.bindFramebuffer(gl.FRAMEBUFFER,f);gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0,gl.TEXTURE_2D,t,0);return{t,f}});let ri=0;
+const copyP=(()=>{const p=gl.createProgram();gl.attachShader(p,sh(gl.VERTEX_SHADER,VS));gl.attachShader(p,sh(gl.FRAGMENT_SHADER,'precision highp float;varying vec2 uv;uniform sampler2D image;void main(){gl_FragColor=texture2D(image,uv);}'));gl.bindAttribLocation(p,0,'a');gl.linkProgram(p);return p})();
+// 예시 장면: 밤의 버스 정류장. 그림으로 그린 연습용 장면
+const s2=document.createElement('canvas');s2.width=W;s2.height=H;const x=s2.getContext('2d');
+function person(px,py,k,t,green){x.save();x.translate(px,py);x.scale(k,k);const sw=Math.sin(t*2)*5;x.fillStyle='#20304f';x.fillRect(-26,60,20,92);x.fillRect(6,60,20,92);x.fillStyle='#111';x.fillRect(-32,148,28,12);x.fillRect(4,148,28,12);x.fillStyle='#F2C230';x.beginPath();x.moveTo(-34,-44);x.quadraticCurveTo(0,-62,34,-44);x.lineTo(48,74);x.lineTo(-48,74);x.fill();x.strokeStyle='#F2C230';x.lineWidth=20;x.lineCap='round';x.beginPath();x.moveTo(32,-30);x.lineTo(58,-6-Math.sin(t*3)*14);x.lineTo(74,-52-Math.sin(t*3)*30);x.stroke();x.beginPath();x.moveTo(-34,-30);x.lineTo(-50,34+sw);x.stroke();x.fillStyle='#E8B892';x.beginPath();x.arc(0,-82+Math.sin(t*2)*1.5,27,0,7);x.fill();x.fillStyle='#191919';x.beginPath();x.arc(0,-90+Math.sin(t*2)*1.5,28,3.0,6.4);x.fill();x.restore()}
+function demo(t){if(greenOn){x.fillStyle='#19C24A';x.fillRect(0,0,W,H);x.fillStyle='rgba(0,0,0,.06)';x.fillRect(0,610,W,110);person(640,400,1.75,t);return}
+let g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,'#0b1330');g.addColorStop(.62,'#25375f');g.addColorStop(1,'#141a26');x.fillStyle=g;x.fillRect(0,0,W,H);
+for(let i=0;i<60;i++){x.fillStyle=`rgba(255,255,255,${.3+.3*Math.sin(t+i)})`;x.fillRect((i*211)%W,(i*97)%260,2,2)}
+x.fillStyle='#0d1626';x.beginPath();x.moveTo(0,430);for(let i=0;i<=16;i++)x.lineTo(i*80,400-40*Math.sin(i*1.7));x.lineTo(W,470);x.lineTo(0,470);x.fill();
+x.fillStyle='#1b2433';x.fillRect(0,560,W,160);x.fillStyle='#d8d2b0';for(let i=0;i<9;i++)x.fillRect(((i*170-t*0)%W),640,90,8);
+x.fillStyle='#5b4632';x.fillRect(250,230,16,340);x.fillRect(690,230,16,340);x.fillStyle='#7a5d42';x.beginPath();x.moveTo(210,232);x.lineTo(478,170);x.lineTo(748,232);x.lineTo(748,252);x.lineTo(210,252);x.fill();x.fillStyle='#6b523b';x.fillRect(300,498,230,16);x.fillRect(315,514,12,50);x.fillRect(503,514,12,50);
+g=x.createRadialGradient(478,268,6,478,300,330);g.addColorStop(0,'rgba(255,240,200,.95)');g.addColorStop(.12,'rgba(255,225,160,.5)');g.addColorStop(1,'rgba(255,220,150,0)');x.fillStyle=g;x.fillRect(0,0,W,H);x.fillStyle='#fff7de';x.fillRect(440,258,76,8);
+person(610,420,.92,t);
+const bx=W+100-((t*150)%(W+700));g=x.createLinearGradient(bx,0,bx-420,0);g.addColorStop(0,'rgba(255,245,200,.55)');g.addColorStop(1,'rgba(255,245,200,0)');x.fillStyle=g;x.beginPath();x.moveTo(bx,600);x.lineTo(bx-420,560);x.lineTo(bx-420,700);x.fill();x.fillStyle='#2E6FB7';x.fillRect(bx,470,430,170);x.fillStyle='#CFE6FF';for(let i=0;i<5;i++)x.fillRect(bx+20+i*82,492,66,58);x.fillStyle='#0b0f18';for(const w of[80,340]){x.beginPath();x.arc(bx+w,642,30,0,7);x.fill()}x.fillStyle='#FFF3B0';x.fillRect(bx-4,596,12,24)}
+let greenOn=false;
+function cover(el,w,h){const k=Math.max(W/w,H/h);x.fillStyle='#000';x.fillRect(0,0,W,H);x.drawImage(el,(W-w*k)/2,(H-h*k)/2,w*k,h*k)}
+function frame(now){tacc+=(now-last)/1000*(+$('#spd').value*2);const dt=(now-t0)/1000;last=now;
+if(src==='demo')demo(window.__t??dt);else if(img)cover(img,img.naturalWidth,img.naturalHeight);else if(vid&&vid.readyState>1)cover(vid,vid.videoWidth,vid.videoHeight);
+gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,true);gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,ti);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,s2);
+gl.viewport(0,0,W,H);const o=rt[ri],p=rt[1-ri];gl.useProgram(prog);gl.bindFramebuffer(gl.FRAMEBUFFER,o.f);gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,p.t);
+const u=n=>gl.getUniformLocation(prog,n);gl.uniform1i(u('image'),0);gl.uniform1i(u('prev'),1);gl.uniform1f(u('time'),window.__t??tacc);gl.uniform1f(u('amount'),+$('#amt').value);gl.uniform1f(u('size'),+$('#size').value);gl.uniform2f(u('res'),W,H);gl.drawArrays(gl.TRIANGLE_STRIP,0,4);
+gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.useProgram(copyP);gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,o.t);gl.uniform1i(gl.getUniformLocation(copyP,'image'),0);gl.drawArrays(gl.TRIANGLE_STRIP,0,4);
+if(cmp){gl.enable(gl.SCISSOR_TEST);gl.scissor(0,0,W/2,H);gl.bindTexture(gl.TEXTURE_2D,ti);gl.drawArrays(gl.TRIANGLE_STRIP,0,4);gl.disable(gl.SCISSOR_TEST)}
+ri=1-ri;requestAnimationFrame(frame)}
+function pick(n){greenOn=n==='초록 배경 합성';[...$('#fx').children].forEach(b=>b.classList.toggle('on',b.textContent===n));$('#amt').value=DEF[n][0];$('#size').value=DEF[n][1];outs();$('#code').value=FX[n];apply(FX[n],n)}
+const outs=()=>document.querySelectorAll('label.s').forEach(l=>l.querySelector('output').textContent=(+l.querySelector('input').value).toFixed(2));
+Object.keys(FX).forEach(n=>{const b=document.createElement('button');b.textContent=n;b.onclick=()=>pick(n);$('#fx').append(b)});
+document.querySelectorAll('input[type=range]').forEach(i=>i.oninput=outs);
+$('#run').onclick=()=>{if(apply($('#code').value)){[...$('#fx').children].forEach(b=>b.classList.remove('on'))}};
+$('#copy').onclick=async()=>{try{await navigator.clipboard.writeText(PROMPT);say('프롬프트를 복사했습니다. Gemini 대화창에 붙여 넣고 [효과]의 괄호를 바꿉니다.')}catch{ $('#code').value=PROMPT;$('#code').select();say('자동 복사가 막혀 있습니다. 칸에 넣은 프롬프트를 직접 복사해 주세요.',true)}};
+$('#cmp').onclick=()=>{cmp=!cmp;$('#cmp').classList.toggle('on',cmp)};
+function stop(){if(stream){stream.getTracks().forEach(t=>t.stop());stream=null}if(vid){vid.pause();vid=null}img=null}
+function mark(b){document.querySelectorAll('#src [data-s]').forEach(e=>e.classList.toggle('on',e===b))}
+$('[data-s=demo]').onclick=e=>{stop();src='demo';mark(e.target);say('예시 장면이 재생되고 있습니다.')};
+$('[data-s=cam]').onclick=async e=>{try{const st=await navigator.mediaDevices.getUserMedia({video:{width:1280,height:720}});stop();stream=st;vid=document.createElement('video');vid.muted=true;vid.playsInline=true;vid.srcObject=st;await vid.play();src='cam';mark(e.target);say('카메라 화면은 저장하거나 보내지 않습니다.')}catch(er){say(er.name==='NotAllowedError'?'카메라 사용을 허용하지 않았습니다. 주소창의 카메라 표시를 눌러 허용하거나, 영상 파일을 넣어 주세요.':'카메라를 찾지 못했습니다. 영상 파일을 넣어 주세요.',true)}};
+$('#file').onchange=e=>{const f=e.target.files[0];if(!f)return;const url=URL.createObjectURL(f);if(f.type.startsWith('image/')){const i=new Image();i.onload=()=>{stop();img=i;src='file';mark();say(f.name+' 그림을 넣었습니다.')};i.onerror=()=>say('이 그림을 열지 못했습니다.',true);i.src=url}else if(f.type.startsWith('video/')){const v=document.createElement('video');v.muted=true;v.loop=true;v.playsInline=true;v.onloadeddata=()=>{stop();vid=v;v.play();src='file';mark();say(f.name+' 영상을 넣었습니다.')};v.onerror=()=>say('이 영상 형식은 브라우저에서 열리지 않습니다. MP4(H.264)로 바꾸어 넣어 주세요.',true);v.src=url}else say('영상이나 그림 파일만 넣을 수 있습니다.',true);e.target.value=''};
+let mr;$('#rec').onclick=()=>{if(mr&&mr.state==='recording'){mr.stop();return}const ty=['video/mp4;codecs=avc1.42E01F','video/webm;codecs=vp9','video/webm'].find(t=>window.MediaRecorder&&MediaRecorder.isTypeSupported(t));if(!ty){say('이 브라우저에서는 저장할 수 없습니다. Chrome을 사용해 주세요.',true);return}const ch=[];mr=new MediaRecorder(c.captureStream(30),{mimeType:ty,videoBitsPerSecond:8e6});mr.ondataavailable=e=>e.data.size&&ch.push(e.data);mr.onstop=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(ch,{type:ty}));a.download='효과_영상.'+(ty.includes('mp4')?'mp4':'webm');a.click();$('#rec').textContent='효과 영상 저장';$('#rec').classList.remove('on');say('저장했습니다. 소리는 들어 있지 않습니다.')};mr.start();$('#rec').textContent='저장 마치기';$('#rec').classList.add('on');say('녹화하고 있습니다. 10초가 지나면 자동으로 멈춥니다.');const me=mr;setTimeout(()=>me.state==='recording'&&me.stop(),10000)};
+pick('비 오는 유리창');requestAnimationFrame(frame);
+</script></body></html>

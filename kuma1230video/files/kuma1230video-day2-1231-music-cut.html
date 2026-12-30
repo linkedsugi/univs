@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>음악 컷 편집</title>
+<style>
+:root{--n:#1B2C54;--l:#EEF3FB;--g:#C5CEDC}
+*{box-sizing:border-box}body{margin:0;font-family:"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif;color:#1F2937;background:#fff;word-break:keep-all}
+header{padding:18px 24px 10px}h1{margin:0;color:var(--n);font-size:26px}header p{margin:6px 0 0;color:#4B5563}
+main{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:20px;padding:10px 24px 30px;max-width:1360px}
+#v{width:100%;display:block;background:#111;border-radius:10px;aspect-ratio:16/9}#w{width:100%;height:130px;display:block;background:var(--l);border-radius:10px;margin-top:10px;cursor:pointer}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0;align-items:center}button,.f{font:inherit;font-size:15px;min-height:42px;padding:8px 14px;border:1px solid var(--g);border-radius:8px;background:#fff;color:var(--n);cursor:pointer;display:inline-flex;align-items:center}
+button.on{background:var(--n);color:#fff;border-color:var(--n)}button:focus-visible,.f:focus-within,input:focus-visible{outline:3px solid #9CC2FF;outline-offset:1px}
+.f input{position:absolute;opacity:0;width:1px;height:1px}section{background:var(--l);border-radius:10px;padding:14px 16px;margin-bottom:14px}h2{font-size:17px;margin:0 0 8px;color:var(--n)}
+#msg{min-height:24px;font-size:15px}#msg.e{color:#B42318;font-weight:700}small{color:#4B5563}
+#bpm{width:92px;font:inherit;font-size:18px;padding:6px 8px;border:1px solid var(--g);border-radius:8px}
+.t{max-height:330px;overflow:auto;background:#fff;border-radius:8px}table{border-collapse:collapse;width:100%;font-size:14px}th{position:sticky;top:0;background:var(--n);color:#fff}td,th{padding:6px 8px;border-bottom:1px solid var(--g);text-align:left}tr.now td{background:#FDF1CF}
+@media(max-width:900px){main{grid-template-columns:minmax(0,1fr);padding:10px 14px 24px}header{padding:14px 14px 6px}h1{font-size:22px}}
+</style></head><body>
+<header><h1>음악 컷 편집</h1><p>음악의 박자를 찾아 컷을 바꿀 위치를 표시합니다. 넣은 파일은 이 브라우저 안에서만 처리합니다.</p></header>
+<main><div>
+<canvas id="v" width="1280" height="720"></canvas>
+<canvas id="w" width="1280" height="130" aria-label="음악 파형과 컷 위치"></canvas>
+<div class="row"><button id="play">재생</button><label class="f">음악 넣기<input type="file" id="au" accept="audio/*,video/*"></label><label class="f">영상·사진 넣기(여러 개)<input type="file" id="cl" accept="video/*,image/*" multiple></label><button id="demo">예시로 되돌리기</button><button id="tick">박자 소리</button></div>
+<div id="msg" role="status"></div><small>파형에서 가는 선은 박자, 굵은 선은 컷입니다. 박자 선을 누르면 그 자리에 컷을 넣거나 뺍니다.</small>
+</div><div>
+<section><h2>1. 박자 맞추기</h2><div class="row"><label>빠르기(BPM) <input id="bpm" type="number" min="40" max="240" step="0.01"></label><button id="half">절반</button><button id="dbl">두 배</button></div>
+<div class="row"><button id="back">박자 앞으로</button><button id="fwd">박자 뒤로</button><button id="tap">두드려서 맞추기</button></div></section>
+<section><h2>2. 컷 간격</h2><div class="row" id="step"></div></section>
+<section><h2>3. 컷 표</h2><div class="t"><table><thead><tr><th>컷</th><th>시작</th><th>끝</th><th>길이</th><th>프레임(24)</th></tr></thead><tbody id="tb"></tbody></table></div><div class="row"><button id="csv">컷 표 저장(CSV)</button></div></section>
+</div></main>
+<script>
+const $=s=>document.querySelector(s),v=$('#v').getContext('2d'),w=$('#w'),g=w.getContext('2d');
+let ac,buf,peaks=[],bpm=120,off=0,beats=[],cuts=new Set(),step=4,clips=[],node=null,t0=0,pos=0,playing=false,tick=false,tn=0,taps=[];
+const say=(t,e)=>{$('#msg').textContent=t;$('#msg').className=e?'e':''};
+const ctx=()=>ac||(ac=new AudioContext());
+// 예시 음악: 이 파일 안에서 만든 짧은 곡
+async function makeDemo(){const sr=44100,B=60/104,len=B*48,o=new OfflineAudioContext(1,Math.ceil(sr*len),sr),no=o.createBuffer(1,sr/4,sr),d=no.getChannelData(0);let s=7;for(let i=0;i<d.length;i++){s=(s*16807)%2147483647;d[i]=s/1073741823-1}
+const env=(t,a,r,out)=>{const q=o.createGain();q.gain.setValueAtTime(a,t);q.gain.exponentialRampToValueAtTime(.0008,t+r);q.connect(out||o.destination);return q};
+for(let i=0;i<48;i++){const t=i*B;if(i>=8||i%4===0){const k=o.createOscillator();k.frequency.setValueAtTime(150,t);k.frequency.exponentialRampToValueAtTime(45,t+.12);k.connect(env(t,.8,.22));k.start(t);k.stop(t+.25)}
+if(i%2===1&&i>=8){const n=o.createBufferSource();n.buffer=no;const f=o.createBiquadFilter();f.type='bandpass';f.frequency.value=1900;n.connect(f);f.connect(env(t,.5,.16));n.start(t)}
+for(const h of[0,.5]){const n=o.createBufferSource();n.buffer=no;const f=o.createBiquadFilter();f.type='highpass';f.frequency.value=7000;n.connect(f);f.connect(env(t+h*B,h?.1:.16,.05));n.start(t+h*B)}
+const ch=[[220,261.6,329.6],[174.6,220,261.6],[261.6,329.6,392],[196,246.9,293.7]][Math.floor(i/4)%4],m=o.createOscillator();m.type='triangle';m.frequency.value=ch[[0,2,1,2][i%4]]*(i%8>5?2:1);m.connect(env(t,.22,B*.9));m.start(t);m.stop(t+B);if(i%4===0)for(const f of ch){const p=o.createOscillator();p.type='sine';p.frequency.value=f/2;p.connect(env(t,.12,B*3.9));p.start(t);p.stop(t+B*4)}}
+return o.startRendering()}
+async function band(b,type,f){const o=new OfflineAudioContext(1,Math.ceil(b.duration*11025),11025),s=o.createBufferSource(),q=o.createBiquadFilter();s.buffer=b;q.type=type;q.frequency.value=f;s.connect(q);q.connect(o.destination);s.start();return(await o.startRendering()).getChannelData(0)}
+// 소리가 갑자기 커지는 순간을 찾고, 가장 잘 맞는 빠르기와 시작점을 고른다
+async function analyse(b){const H=110,FR=11025/H,ons=[];for(const[ty,f,k]of[['lowpass',150,1],['bandpass',1800,.6],['highpass',4000,.4]]){const x=await band(b,ty,f);let p=0;for(let i=0,j=0;i+H<=x.length;i+=H,j++){let e=0;for(let n=0;n<H;n++)e+=x[i+n]*x[i+n];e=Math.log1p(e/H*2000);ons[j]=(ons[j]||0)+k*Math.max(0,e-p);p=e}}
+const N=ons.length,avg=ons.map((_,i)=>{let s=0,c=0;for(let k=Math.max(0,i-50);k<Math.min(N,i+50);k++){s+=ons[k];c++}return s/c}),o=ons.map((x,i)=>Math.max(0,x-avg[i]));
+const at=q=>{const i=Math.floor(q),f=q-i;return(o[i]||0)*(1-f)+(o[i+1]||0)*f};let best=[-1,120];
+for(let m=70;m<=175;m+=.5){const L=FR*60/m;let s=0;for(const[k,z]of[[1,1],[2,.7],[4,.5]]){let c=0;for(let i=0;i+L*k<N;i++)c+=o[i]*at(i+L*k);s+=z*c/(N-L*k)}s*=Math.exp(-.5*(Math.log2(m/115)/.9)**2);if(s>best[0])best=[s,m]}
+let fin=[-1,best[1],0];for(let m=best[1]-1.5;m<=best[1]+1.5;m+=.02){const L=FR*60/m;for(let p=0;p<L;p+=1){let s=0,c=0;for(let q=p;q<N;q+=L){s+=Math.max(at(q),at(q-1)*.8,at(q+1)*.8);c++}s/=c;if(s>fin[0])fin=[s,m,p/FR]}}
+return{bpm:Math.round(fin[1]*50)/50,off:fin[2],clear:fin[0]>.02}}
+function grid(keep){const L=60/bpm;let s=((off%L)+L)%L;if(s>L-.03)s=0;beats=[];for(let t=s;t<buf.duration-.05;t+=L)beats.push(t);if(!keep){cuts=new Set();beats.forEach((_,i)=>i%step===0&&cuts.add(i))}else cuts=new Set([...cuts].filter(i=>i<beats.length));$('#bpm').value=bpm;table();draw()}
+const list=()=>{const t=[...cuts].sort((a,b)=>a-b).map(i=>beats[i]);if(!t.length||t[0]>.05)t.unshift(0);else t[0]=0;return t.map((s,i)=>[s,i+1<t.length?t[i+1]:buf.duration])};
+const tc=t=>`${Math.floor(t/60)}:${(t%60).toFixed(2).padStart(5,'0')}`;
+function table(){$('#tb').innerHTML='';list().forEach(([a,b],i)=>{const r=$('#tb').insertRow();[i+1,tc(a),tc(b),(b-a).toFixed(2)+'초',Math.round(b*24)-Math.round(a*24)].forEach(x=>r.insertCell().textContent=x)})}
+function draw(){const W=w.width,Hh=w.height,D=buf.duration;g.clearRect(0,0,W,Hh);g.fillStyle='#8FA3C4';peaks.forEach((p,i)=>g.fillRect(i,Hh/2-p*52,1,p*104+1));beats.forEach((t,i)=>{const x=t/D*W;g.fillStyle=cuts.has(i)?'#D9480F':'rgba(27,44,84,.35)';g.fillRect(x-(cuts.has(i)?1.5:.5),0,cuts.has(i)?3:1,Hh)});g.fillStyle='#1B2C54';g.fillRect(now()/D*W-1,0,3,Hh)}
+const now=()=>playing?Math.min(buf.duration,ctx().currentTime-t0):pos;
+function scene(i,t){const P=[['#0b1330','#F2C230','정류장, 밤'],['#20304f','#CFE6FF','버스 창문'],['#3b1f3f','#FF9E7A','노란 우비'],['#12352f','#9BE0B5','젖은 도로']][i%4],W=1280,H=720;v.fillStyle=P[0];v.fillRect(0,0,W,H);v.fillStyle=P[1];const z=1+t*.12;v.save();v.translate(W/2,H/2);v.scale(z,z);if(i%4===0){v.fillRect(-260,-120,520,24);v.fillRect(-240,-96,16,260);v.fillRect(224,-96,16,260);v.beginPath();v.arc(40,-10,34,0,7);v.fill();v.fillRect(8,26,64,130)}else if(i%4===1){for(let k=0;k<4;k++)v.fillRect(-380+k*195,-110,165,180)}else if(i%4===2){v.beginPath();v.arc(0,-60,95,0,7);v.fill();v.fillRect(-150,45,300,260)}else for(let k=0;k<9;k++)v.fillRect(-20-k*9,-200+k*62,40+k*18,22);v.restore();v.fillStyle='#fff';v.font='bold 40px "Malgun Gothic","Noto Sans KR",sans-serif';v.fillText(`컷 ${i+1}`,48,76);v.font='28px "Malgun Gothic","Noto Sans KR",sans-serif';v.fillText(P[2],48,118)}
+let cur=-1;function frame(){if(buf){const t=now(),L=list();let i=L.findIndex(([a,b])=>t>=a&&t<b);if(i<0)i=L.length-1;const rel=t-L[i][0];if(clips.length){const c=clips[i%clips.length],e=c.el,ew=c.v?e.videoWidth:e.naturalWidth,eh=c.v?e.videoHeight:e.naturalHeight;if(i!==cur&&c.v){clips.forEach(k=>k.v&&k!==c&&k.el.pause());e.currentTime=0;if(playing)e.play().catch(()=>{})}if(ew){const k=Math.max(1280/ew,720/eh);v.drawImage(e,(1280-ew*k)/2,(720-eh*k)/2,ew*k,eh*k)}}else scene(i,rel);
+if(i!==cur){[...$('#tb').rows].forEach((r,k)=>r.classList.toggle('now',k===i));cur=i;window.__cutLog&&window.__cutLog.push([t,i])}
+if(playing&&tick)while(tn<beats.length&&beats[tn]<t+.12){if(beats[tn]>t-.02){const o=ctx().createOscillator(),q=ctx().createGain(),s=t0+beats[tn];o.frequency.value=cuts.has(tn)?1500:950;q.gain.setValueAtTime(.25,s);q.gain.exponentialRampToValueAtTime(.001,s+.05);o.connect(q).connect(ctx().destination);o.start(s);o.stop(s+.06)}tn++}
+if(playing&&t>=buf.duration-.02)stop(true);draw()}requestAnimationFrame(frame)}
+function start(at){ctx().resume();node=ctx().createBufferSource();node.buffer=buf;node.connect(ctx().destination);node.start(0,at);t0=ctx().currentTime-at;playing=true;tn=beats.findIndex(b=>b>=at);if(tn<0)tn=beats.length;$('#play').textContent='멈춤';const c=clips[cur%clips.length];if(c&&c.v)c.el.play().catch(()=>{})}
+function stop(end){pos=end?0:now();playing=false;try{node.stop()}catch{}clips.forEach(c=>c.v&&c.el.pause());$('#play').textContent='재생'}
+$('#play').onclick=()=>{if(!buf)return;playing?stop():start(pos)};
+async function setMusic(b,name){if(playing)stop(true);pos=0;cur=-1;buf=b;const d=b.getChannelData(0),n=Math.floor(d.length/1280);peaks=[];let mx=.001;for(let i=0;i<1280;i++){let p=0;for(let k=0;k<n;k+=8)p=Math.max(p,Math.abs(d[i*n+k]));peaks.push(p);mx=Math.max(mx,p)}peaks=peaks.map(p=>p/mx);say('박자를 찾고 있습니다.');const r=await analyse(b);bpm=r.bpm;off=r.off;bpm=Math.abs(bpm-Math.round(bpm))<.12?Math.round(bpm):bpm;grid();say(r.clear?`${name}: ${bpm} BPM으로 찾았습니다. 「박자 소리」를 켜고 들어 보면서 확인합니다.`:`${name}: 박자가 뚜렷하지 않습니다. 「두드려서 맞추기」로 직접 맞춰 주세요.`,!r.clear)}
+$('#au').onchange=async e=>{const f=e.target.files[0];if(!f)return;e.target.value='';try{const b=await ctx().decodeAudioData(await f.arrayBuffer());if(b.duration<4)return say('4초보다 짧은 파일은 박자를 찾을 수 없습니다.',true);if(b.duration>600)return say('10분보다 긴 파일은 나누어 넣어 주세요.',true);await setMusic(b,f.name)}catch{say('소리를 읽지 못했습니다. MP3, WAV, M4A 파일을 넣어 주세요.',true)}};
+$('#cl').onchange=async e=>{const fs=[...e.target.files].sort((a,b)=>a.name.localeCompare(b.name,'ko',{numeric:true}));e.target.value='';const ok=[],bad=[];for(const f of fs){const u=URL.createObjectURL(f),vid=f.type.startsWith('video/'),el=vid?document.createElement('video'):new Image();if(vid){el.muted=true;el.loop=true;el.playsInline=true}const good=await new Promise(r=>{el[vid?'onloadeddata':'onload']=()=>r(true);el.onerror=()=>r(false);el.src=u});good?ok.push({v:vid,el}):bad.push(f.name)}if(ok.length){clips=ok;cur=-1}say(bad.length?`열지 못한 파일: ${bad.join(', ')}`:`${ok.length}개를 이름 순서대로 넣었습니다. 컷이 더 많으면 처음부터 다시 나옵니다.`,bad.length>0)};
+$('#demo').onclick=async()=>{clips=[];await setMusic(await makeDemo(),'예시 음악')};
+$('#tick').onclick=()=>{tick=!tick;$('#tick').classList.toggle('on',tick);if(playing){tn=beats.findIndex(b=>b>=now());if(tn<0)tn=beats.length}};
+$('#bpm').onchange=()=>{const x=+$('#bpm').value;if(x>=40&&x<=240){bpm=x;grid()}else{$('#bpm').value=bpm;say('40에서 240 사이의 숫자를 넣어 주세요.',true)}};
+$('#half').onclick=()=>{if(bpm/2>=40){bpm=Math.round(bpm*5)/10;grid()}};$('#dbl').onclick=()=>{if(bpm*2<=240){bpm*=2;grid()}};
+$('#back').onclick=()=>{off-=.02;grid(true)};$('#fwd').onclick=()=>{off+=.02;grid(true)};
+$('#tap').onclick=()=>{if(!playing){taps=[];start(pos);return say('음악에 맞추어 이 버튼을 여덟 번 누릅니다.')}const t=now();if(taps.length&&t-taps.at(-1)>2)taps=[];taps.push(t);if(taps.length>=8){const n=taps.length,k=(n-1)/2,mt=taps.reduce((a,b)=>a+b)/n;let a=0,b=0;taps.forEach((x,i)=>{a+=(i-k)*(x-mt);b+=(i-k)**2});const L=a/b;bpm=Math.round(600/L)/10;off=mt-k*L;taps=[];grid();say(`두드린 박자는 ${bpm} BPM입니다.`)}else say(`${taps.length}번 눌렀습니다. 여덟 번까지 누릅니다.`)};
+[[1,'1박자'],[2,'2박자'],[4,'4박자(한 마디)'],[8,'8박자']].forEach(([n,l])=>{const b=document.createElement('button');b.textContent=l;b.classList.toggle('on',n===step);b.onclick=()=>{step=n;[...$('#step').children].forEach(x=>x.classList.toggle('on',x===b));cur=-1;grid();say(`${l}마다 컷을 바꿉니다. 컷은 모두 ${list().length}개입니다.`)};$('#step').append(b)});
+w.onclick=e=>{const r=w.getBoundingClientRect(),t=(e.clientX-r.left)/r.width*buf.duration;let k=0;beats.forEach((b,i)=>{if(Math.abs(b-t)<Math.abs(beats[k]-t))k=i});if(Math.abs(beats[k]-t)/buf.duration*r.width>12){const was=playing;if(was)stop();pos=t;cur=-1;if(was)start(t);return}cuts.has(k)?cuts.delete(k):cuts.add(k);cur=-1;table();say(cuts.has(k)?`${tc(beats[k])}에 컷을 넣었습니다.`:`${tc(beats[k])}의 컷을 뺐습니다.`)};
+$('#csv').onclick=()=>{const rows=[['컷','시작(초)','끝(초)','길이(초)','시작 프레임(24)','길이 프레임(24)','메모']];list().forEach(([a,b],i)=>rows.push([i+1,a.toFixed(3),b.toFixed(3),(b-a).toFixed(3),Math.round(a*24),Math.round(b*24)-Math.round(a*24),'']));const l=document.createElement('a');l.href=URL.createObjectURL(new Blob(['\ufeff'+rows.map(r=>r.join(',')).join('\r\n')],{type:'text/csv'}));l.download='컷_표.csv';l.click();say('컷 표를 저장했습니다. 엑셀이나 구글 스프레드시트에서 엽니다.')};
+$('#demo').click();requestAnimationFrame(frame);
+</script></body></html>

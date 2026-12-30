@@ -496,6 +496,13 @@ export const files = [
     { href: 'files/kuma1230-day2-1231-workbook.docx', title: '2일차 워크북 (Word)', desc: '내 컴퓨터에서 직접 고쳐 쓸 때', meta: 'Word' },
     { href: 'files/kuma1230-day2-1231-practice.zip', title: '2일차 실습 자료: Skill, 앱 프롬프트, 콘티 보드, 작업 지시서', desc: 'Skill 파일, 앱 6종의 프롬프트, 콘티 보드 앱, 시험용 사진과 자막, 에이전트 지시문, 엑셀 작성 양식', meta: '압축 파일 3.2MB' }
   ] },
+  { group: '별책(12. 31.): 최신 모델로 내 앱 만들기', items: [
+    { href: 'files/kuma1230-day2-1231-app-booklet.pdf', title: '별책 「최신 모델로 내 앱 만들기」', desc: '실시간 촬영 코치, 통역 자막, 인터뷰 연습, 이미지와 영상 제작 순서, 특수효과, 음악 컷 편집 앱의 프롬프트와 시험 결과. 유료 API의 비용을 원 단위로 정리', meta: 'PDF 34쪽' },
+    { href: 'files/kuma1230-day2-1231-app-booklet.docx', title: '별책 「최신 모델로 내 앱 만들기」 (Word)', desc: '내용을 고쳐 쓸 때', meta: 'Word' },
+    { href: 'files/kuma1230-day2-1231-app-booklet-files.zip', title: '별책 실습 자료', desc: '복사용 프롬프트 모음, 효과 연구실과 음악 컷 편집 앱', meta: '압축 파일 25KB' },
+    { href: 'files/kuma1230-day2-1231-effects-lab.html', title: '효과 연구실', desc: '카메라 화면이나 영상 파일에 효과를 입히는 앱. 영상은 컴퓨터 밖으로 나가지 않음', meta: '앱', page: 'files/kuma1230-day2-1231-effects-lab.html' },
+    { href: 'files/kuma1230-day2-1231-music-cut.html', title: '음악 컷 편집', desc: '음악의 박자를 찾아 컷을 바꿀 위치를 정하는 앱. 파일은 컴퓨터 밖으로 나가지 않음', meta: '앱', page: 'files/kuma1230-day2-1231-music-cut.html' }
+  ] },
   { group: '수업 자료', items: [
     { href: 'files/kuma1230-slides-day1.pdf', title: '1일차 교육 슬라이드', desc: '1~7교시 · 지시문, 근거형 AI, 위임 판단, 웹앱 1차까지', meta: 'PDF 59쪽' },
     { href: 'files/kuma1230-slides-day2.pdf', title: '2일차 교육 슬라이드', desc: '1~7교시 · 에이전트 위임, 검수표, 스킬, 웹앱 2차, 학생 규칙과 활용 수준', meta: 'PDF 53쪽' },
