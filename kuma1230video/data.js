@@ -4007,6 +4007,10 @@ export const files = [
     { href: 'files/kuma1230video-prep.pdf', title: '교육 전 사전준비 안내', desc: '계정, 편집 프로그램, 준비물과 준비 순서', meta: 'PDF 2쪽' },
     { href: 'files/kuma1230video-prep.docx', title: '교육 전 사전준비 안내 (Word)', desc: '내용을 고쳐 쓸 때', meta: 'Word' }
   ] },
+  { group: '2일차(12. 31.) 수업 자료', items: [
+    { href: 'files/kuma1230video-day2-1231-slides.pdf', title: '2일차 교육 슬라이드: Skill, 앱, 에이전트를 활용한 영상 작업', desc: '1교시 Skill, 2~3교시 앱 만들기, 4~5교시 에이전트, 6교시 수업 적용과 평가. 2026. 12. 31. 버전', meta: 'PDF 88쪽' },
+    { href: 'files/kuma1230video-day2-1231-slides.pptx', title: '2일차 교육 슬라이드 (PowerPoint)', desc: '수업에 맞게 고쳐 쓸 때', meta: 'PPTX' }
+  ] },
   { group: '수업 자료', items: [
     { href: 'files/kuma1230video-slides-day1-1230.pdf', title: '1일차 교육 슬라이드', desc: '영상 AI의 원리, 영상 프롬프트, 콘티와 참조 이미지, 컷 영상, 소리, 편집, 멀티모달 모델과 검수. 2026. 12. 30. 버전', meta: 'PDF 76쪽' },
     { href: 'files/kuma1230video-slides-day2-1230.pdf', title: '2일차 교육 슬라이드', desc: '수업용 앱 만들기, 앱 시험과 공유, AI 에이전트와 도구 연결, 가편집 검수, 저작권과 과제. 2026. 12. 30. 버전', meta: 'PDF 67쪽' },

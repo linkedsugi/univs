@@ -489,6 +489,10 @@ export const toolNotes = [
 
 // 자료 목록. 쪽수(meta)는 build_pdfs.mjs 를 돌린 뒤 실제 쪽수와 맞춥니다(check.mjs 가 대조).
 export const files = [
+  { group: '2일차(12. 31.) 수업 자료', items: [
+    { href: 'files/kuma1230-day2-1231-slides.pdf', title: '2일차 교육 슬라이드: Skill, 앱, 에이전트를 활용한 영상 작업', desc: '1교시 Skill, 2~3교시 앱 만들기, 4~5교시 에이전트, 6교시 수업 적용과 평가. 2026. 12. 31. 버전', meta: 'PDF 88쪽' },
+    { href: 'files/kuma1230-day2-1231-slides.pptx', title: '2일차 교육 슬라이드 (PowerPoint)', desc: '수업에 맞게 고쳐 쓸 때', meta: 'PPTX' }
+  ] },
   { group: '수업 자료', items: [
     { href: 'files/kuma1230-slides-day1.pdf', title: '1일차 교육 슬라이드', desc: '1~7교시 · 지시문, 근거형 AI, 위임 판단, 웹앱 1차까지', meta: 'PDF 59쪽' },
     { href: 'files/kuma1230-slides-day2.pdf', title: '2일차 교육 슬라이드', desc: '1~7교시 · 에이전트 위임, 검수표, 스킬, 웹앱 2차, 학생 규칙과 활용 수준', meta: 'PDF 53쪽' },
