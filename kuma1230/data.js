@@ -491,7 +491,10 @@ export const toolNotes = [
 export const files = [
   { group: '2일차(12. 31.) 수업 자료', items: [
     { href: 'files/kuma1230-day2-1231-slides.pdf', title: '2일차 교육 슬라이드: Skill, 앱, 에이전트를 활용한 영상 작업', desc: '1교시 Skill, 2~3교시 앱 만들기, 4~5교시 에이전트, 6교시 수업 적용과 평가. 2026. 12. 31. 버전', meta: 'PDF 88쪽' },
-    { href: 'files/kuma1230-day2-1231-slides.pptx', title: '2일차 교육 슬라이드 (PowerPoint)', desc: '수업에 맞게 고쳐 쓸 때', meta: 'PPTX' }
+    { href: 'files/kuma1230-day2-1231-slides.pptx', title: '2일차 교육 슬라이드 (PowerPoint)', desc: '수업에 맞게 고쳐 쓸 때', meta: 'PPTX' },
+    { href: 'files/kuma1230-day2-1231-workbook.pdf', title: '2일차 워크북 (인쇄용)', desc: '2일차 교시별 실습 양식, 기술 설명, 용어 정리. 2026. 12. 31. 버전', meta: 'PDF 22쪽' },
+    { href: 'files/kuma1230-day2-1231-workbook.docx', title: '2일차 워크북 (Word)', desc: '내 컴퓨터에서 직접 고쳐 쓸 때', meta: 'Word' },
+    { href: 'files/kuma1230-day2-1231-practice.zip', title: '2일차 실습 자료: Skill, 앱 프롬프트, 콘티 보드, 작업 지시서', desc: 'Skill 파일, 앱 6종의 프롬프트, 콘티 보드 앱, 시험용 사진과 자막, 에이전트 지시문, 엑셀 작성 양식', meta: '압축 파일 3.2MB' }
   ] },
   { group: '수업 자료', items: [
     { href: 'files/kuma1230-slides-day1.pdf', title: '1일차 교육 슬라이드', desc: '1~7교시 · 지시문, 근거형 AI, 위임 판단, 웹앱 1차까지', meta: 'PDF 59쪽' },

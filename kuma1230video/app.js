@@ -1,10 +1,10 @@
 // 대학 교육 웹 워크북 공용 엔진
 // 학교마다 다른 값은 data.js · notes.js · gemini.js 에만 씁니다. 이 파일은 tools/workbook-site/engine/ 에서 고치고 sync.mjs 로 각 사이트에 복사합니다.
-import { APP_ID, VERSION, STORAGE_KEY, course, outputs, rules, sessions, submitRows, chain, glossary, tools, toolNotes, files, bundle, links } from './data.js?v=20261231a';
-import * as data from './data.js?v=20261231a';                // 없어도 되는 값(intro)은 여기서 읽습니다
-import { notes } from './notes.js?v=20261231a';
-import { gemini } from './gemini.js?v=20261231a';
-import { noteHTML, videoCard } from './notes-render.js?v=20261231a';
+import { APP_ID, VERSION, STORAGE_KEY, course, outputs, rules, sessions, submitRows, chain, glossary, tools, toolNotes, files, bundle, links } from './data.js?v=20261231b';
+import * as data from './data.js?v=20261231b';                // 없어도 되는 값(intro)은 여기서 읽습니다
+import { notes } from './notes.js?v=20261231b';
+import { gemini } from './gemini.js?v=20261231b';
+import { noteHTML, videoCard } from './notes-render.js?v=20261231b';
 
 const $ = s => document.querySelector(s);
 const $$ = s => [...document.querySelectorAll(s)];
@@ -53,6 +53,8 @@ const videosOf = id => videos?.sessions[id] || [];
 const short = course.menu === 'short';                // 짧은 메뉴(선택): 날짜별로 접고, 참고자료는 자료실 한 화면에 모읍니다
 const prep = data.prep || null;                       // 교육 전 사전준비 화면(선택): data.js 의 prep
 // 화면에 쓰는 말(선택): course.labels 에 적은 것만 바뀝니다
+// 교시 이름. 세션에 name(예: '보충')이 있으면 「○교시」 대신 씁니다.
+const pname = s => s.name || `${s.period}교시`;
 const L = { prompt: '지시문 원문', swap: '바꿀 곳', message: '핵심 메시지', output: '이번 결과물', outputsTitle: `이틀 동안 만드는 결과물 ${course.outputsLabel || '다섯 가지'}`, outputsCol: '결과물', outputsNote: '앞 교시의 결과물이 다음 교시의 재료가 됩니다. 결과물을 못 만들었으면 강사 예시 자료로 다음 단계를 진행합니다.', ...course.labels };
 const dayOf = d => course.days[d - 1];                // { label, full, theme }
 function visible(b) { if (!b.tr) return true; if (state.showAll || !state.info.track) return true; return b.tr === state.info.track; }
@@ -296,7 +298,7 @@ const todayDay = course.days.findIndex(d => d.date === todayKST) + 1;
 function shortSidebar(route) {
   const names = data.navTitles || {}, cur = sessions.find(s => s.id === route)?.day || notes.find(n => n.id === route)?.day || 0;
   const link = (id, label, on = route === id) => `<a class="nav-link${on ? ' active' : ''}" href="#${id}"><span class="nt">${esc(label)}</span></a>`;
-  const day = d => sessions.filter(s => s.day === d).map(s => `<a class="nav-link${route === s.id ? ' active' : ''}" href="#${s.id}" title="${esc(s.title)}"><span class="pn">${s.period}</span><span class="nt">${esc(names[s.id] || s.title)}</span>${state.done[s.id] ? '<span class="ok" title="완료">✓</span>' : ''}</a>`).join('');
+  const day = d => sessions.filter(s => s.day === d).map(s => `<a class="nav-link${route === s.id ? ' active' : ''}" href="#${s.id}" title="${esc(s.title)}"><span class="pn">${s.name ? '+' : s.period}</span><span class="nt">${esc(names[s.id] || s.title)}</span>${state.done[s.id] ? '<span class="ok" title="완료">✓</span>' : ''}</a>`).join('');
   $('#sidebar').innerHTML = `<button class="icon-btn mobile-only close" data-act="menu" aria-label="목차 닫기">×</button>
     <a class="brand" href="#home"><span>${esc(course.school)}<br><b>${esc(course.shortTitle)}</b></span></a>
     ${link('home', '시작하기')}${prep ? link('prep', prep.title) : ''}
@@ -308,7 +310,7 @@ function sidebar(route) {
   const link = (id, label, no = '') => `<a class="nav-link${route === id ? ' active' : ''}" href="#${id}">${no ? `<span class="pn">${no}</span>` : ''}<span class="nt">${esc(label)}</span></a>`;
   const day = d => sessions.filter(s => s.day === d).map(s => {
     const f = filled(s);
-    return `<a class="nav-link${route === s.id ? ' active' : ''}" href="#${s.id}"><span class="pn">${s.period}</span><span class="nt">${esc(s.title)}</span>${state.done[s.id] ? '<span class="ok" title="완료">✓</span>' : f.n ? `<span class="cnt">${f.n}</span>` : ''}</a>`;
+    return `<a class="nav-link${route === s.id ? ' active' : ''}" href="#${s.id}"><span class="pn">${s.name ? '+' : s.period}</span><span class="nt">${esc(s.title)}</span>${state.done[s.id] ? '<span class="ok" title="완료">✓</span>' : f.n ? `<span class="cnt">${f.n}</span>` : ''}</a>`;
   }).join('');
   $('#sidebar').innerHTML = `<button class="icon-btn mobile-only close" data-act="menu" aria-label="목차 닫기">×</button>
     <a class="brand" href="#home"><span>${esc(course.school)}<br><b>${esc(course.shortTitle)}</b></span></a>
@@ -337,9 +339,9 @@ function home() {
     <div class="actions">${prep ? `<a class="btn primary" href="#prep">${esc(prep.title)} 확인 →</a>` : ''}<a class="btn${prep ? '' : ' primary'}" href="#d1p1">1일차 1교시부터 시작 →</a><a class="btn" href="#docs">⇩ 자료실에서 슬라이드·워크북 받기</a></div></section>
   ${intro ? `<section class="card"><h3>${esc(intro.title)}</h3><div class="tw"><table class="ro-table"><tr>${intro.cols.map(c => `<th>${esc(c)}</th>`).join('')}</tr>${intro.rows.map(r => `<tr>${r.map((c, i) => `<td>${i ? esc(c) : `<b>${esc(c)}</b>`}</td>`).join('')}</tr>`).join('')}</table></div></section>` : ''}
   <section class="card"><h3>${esc(L.outputsTitle)}</h3><div class="tw"><table class="ro-table"><tr><th>번호</th><th>${esc(L.outputsCol)}</th>${keys.map(k => `<th>${esc(TRACKS ? trackName[k] : '내용')}</th>`).join('')}<th>교시</th></tr>
-    ${outputs.map(o => { const s = sessions.find(x => x.id === o.at); return `<tr><td>${o.no}</td><td><b>${esc(o.name)}</b></td>${keys.map(k => `<td>${esc(outputCell(o, k))}</td>`).join('')}<td><a href="#${o.at}">${s.day}일차 ${s.period}교시</a></td></tr>`; }).join('')}</table></div>
+    ${outputs.map(o => { const s = sessions.find(x => x.id === o.at); return `<tr><td>${o.no}</td><td><b>${esc(o.name)}</b></td>${keys.map(k => `<td>${esc(outputCell(o, k))}</td>`).join('')}<td><a href="#${o.at}">${s.day}일차 ${pname(s)}</a></td></tr>`; }).join('')}</table></div>
     <p class="note">${esc(L.outputsNote)}</p></section>
-  <section class="card"><h3>시간표 · 교시마다 50분 수업, 10분 휴식 · 점심 12:00~13:00</h3><div class="sched">${course.days.map((d, i) => `<div><h4>${i + 1}일차 · ${esc(d.full)}</h4><ol>${sessions.filter(s => s.day === i + 1).map(s => `<li><a href="#${s.id}"><span class="tm">${s.time.split('~')[0]}</span>${esc(s.title)}</a></li>`).join('')}</ol></div>`).join('')}</div></section>
+  <section class="card"><h3>시간표 · 교시마다 50분 수업, 10분 휴식 · 점심 12:00~13:00</h3><div class="sched">${course.days.map((d, i) => `<div><h4>${i + 1}일차 · ${esc(d.full)}</h4><ol>${sessions.filter(s => s.day === i + 1).map(s => `<li><a href="#${s.id}"><span class="tm">${s.name || s.time.split('~')[0]}</span>${esc(s.title)}</a></li>`).join('')}</ol></div>`).join('')}</div></section>
   <section class="card"><h3>실습 규칙</h3><ul class="rules">${rules.map(r => `<li>${esc(r)}</li>`).join('')}</ul></section>
   <section class="card"><h3>이 웹 워크북 사용 방법</h3><ul class="rules">
     <li>쓰는 내용은 서버로 보내지 않고 <b>이 브라우저에만</b> 자동 저장됩니다. 다른 컴퓨터로 옮길 때는 위의 「저장 · 관리」에서 백업 파일을 내려받아 불러옵니다.</li>
@@ -356,10 +358,13 @@ function sessionPage(s, print = false) {
   const wb = s.wb.map(n => `<a href="files/${course.wbFiles?.[s.day] || `${course.slug}-workbook.pdf`}#page=${n + course.wbOffset}" target="_blank" rel="noopener">워크북 ${n}쪽</a>`).join(' · ');
   const note = notes.find(n => n.sections.some(x => x.id === s.id));
   const memos = notes.filter(n => !n.day).flatMap(n => n.sections.filter(x => x.at?.includes(s.id)).map(x => `<a href="#${n.id}/${x.id}">${esc(x.h.replace(/^\d+\. /, ''))}</a>`));
-  const head = `<header class="ph"><div class="eyebrow">${s.day}일차 · ${s.period}교시 · ${esc(s.time)}</div><h1>${esc(s.title)}</h1>
+  const head = `<header class="ph"><div class="eyebrow">${s.day}일차 · ${pname(s)}${s.time ? ` · ${esc(s.time)}` : ''}</div><h1>${esc(s.title)}</h1>
     ${print ? '' : `<div class="ph-links">${wb} · <a href="files/${course.slideFiles?.[s.day] || `${course.slug}-slides-day${s.day}.pdf`}#page=${s.slide}" target="_blank" rel="noopener">슬라이드 ${s.slide}쪽부터</a>${note ? ` · <a href="#${note.id}/${s.id}">수업 노트</a>` : ''}${videosOf(s.id).length ? ` · <a href="#refs/${s.id}">참고 영상 ${videosOf(s.id).length}편</a>` : ''}${memos.length && !short ? `<br>강사 메모: ${memos.join(' · ')}` : ''}</div>
     <div class="gmo"><div><span>목표</span>${esc(s.goal)}</div><div><span>${esc(L.message)}</span>${esc(s.message)}</div><div><span>${esc(L.output)}</span>${esc(s.output)}</div></div>`}</header>`;
-  const body = s.blocks.map(b => blockHTML(b, s.id, print)).join('');
+  // 블록에 fold(제목)가 있으면 그 블록부터 접어 둡니다. 이미 적은 칸이 있으면 펼쳐서 보여 줍니다.
+  const html = l => l.map(b => blockHTML(b, s.id, print)).join(''), at = print ? -1 : s.blocks.findIndex(b => b.fold), rest = at < 0 ? [] : s.blocks.slice(at);
+  const written = rest.some(b => b.id && Object.keys(state.v).some(k => k.startsWith(`${b.id}.`) && state.v[k] && state.v[k] !== b.defaults?.[k.slice(b.id.length + 1)]));
+  const body = at < 0 ? html(s.blocks) : `${html(s.blocks.slice(0, at))}<details class="vmore fold"${written ? ' open' : ''}><summary>${esc(rest[0].fold)}</summary>${html(rest)}</details>`;
   if (print) return `<article class="print-session">${head}${body}</article>`;
   const showTog = s.blocks.some(b => b.tr) && state.info.track ? `<label class="chk tog"><input type="checkbox" data-act="showAll" ${state.showAll ? 'checked' : ''}> 다른 트랙 칸도 보기</label>` : '';
   const vids = videosOf(s.id).length ? `<section class="files vids"><h2>참고 영상</h2><p class="note">이 교시에서 배운 개념을 다시 볼 때 씁니다. 새 탭에서 열립니다. <a href="#refs">${esc(videos.title)}</a></p>${videoGrid(s.id)}</section>` : '';
@@ -367,7 +372,7 @@ function sessionPage(s, print = false) {
   const refs = more.length ? `<section class="files more"><h2>참고자료</h2><ul class="rules">${more.map(x => `<li>${x}</li>`).join('')}</ul></section>` : '';
   return `${head}${showTog}<div class="blocks">${body}</div>${refs}${vids}
     <div class="page-bottom"><button class="btn${state.done[s.id] ? ' done' : ''}" data-act="done" data-sid="${s.id}">${state.done[s.id] ? '✓ 이 교시 완료 · 취소' : '이 교시 완료 표시'}</button>
-    <div class="pager">${prev ? `<a class="btn" href="#${prev.id}">← ${prev.day}일차 ${prev.period}교시</a>` : '<a class="btn" href="#home">← 시작하기</a>'}${next ? `<a class="btn primary" href="#${next.id}">${next.day}일차 ${next.period}교시 →</a>` : '<a class="btn primary" href="#all">내 기록 전체 →</a>'}</div></div>`;
+    <div class="pager">${prev ? `<a class="btn" href="#${prev.id}">← ${prev.day}일차 ${pname(prev)}</a>` : '<a class="btn" href="#home">← 시작하기</a>'}${next ? `<a class="btn primary" href="#${next.id}">${next.day}일차 ${pname(next)} →</a>` : '<a class="btn primary" href="#all">내 기록 전체 →</a>'}</div></div>`;
 }
 
 function allPage() {
@@ -375,7 +380,7 @@ function allPage() {
   return `<header class="ph"><div class="eyebrow">모아 보기</div><h1>내 기록 전체</h1><p>${who}</p>
     <div class="actions no-print"><button class="btn primary" data-act="print">PDF로 저장 · 인쇄</button><button class="btn" data-act="word">Word 파일로 받기</button><button class="btn" data-act="tools">백업 · 불러오기</button></div>
     <p class="hint no-print">PDF로 저장: 인쇄 창에서 대상을 「PDF로 저장」으로 고릅니다. 머리글·바닥글을 끄면 깔끔합니다.</p></header>
-    <div class="progress no-print">${sessions.map(s => { const f = filled(s); return `<a href="#${s.id}" class="pg${state.done[s.id] ? ' ok' : ''}"><span>${s.day}-${s.period}</span><i style="width:${f.total ? Math.round(f.n / f.total * 100) : 0}%"></i></a>`; }).join('')}</div>
+    <div class="progress no-print">${sessions.map(s => { const f = filled(s); return `<a href="#${s.id}" class="pg${state.done[s.id] ? ' ok' : ''}"><span>${s.day}-${s.name ? '+' : s.period}</span><i style="width:${f.total ? Math.round(f.n / f.total * 100) : 0}%"></i></a>`; }).join('')}</div>
     <div id="printArea">${printDoc()}</div>`;
 }
 function printDoc() {
@@ -403,7 +408,7 @@ function refsPage() {
   return `<header class="ph"><div class="eyebrow">참고 영상</div><h1>${esc(videos.title)}</h1><p>${esc(videos.lead)}</p><p class="hint">${esc(videos.note)}</p></header>
   <nav class="tabs" aria-label="참고 영상 나누어 보기">${tabs.map(([k, t, h]) => `<a class="pill${k === tab ? ' on' : ''}" href="#refs/${h}"${k === tab ? ' aria-current="true"' : ''}>${t}</a>`).join('')}</nav>
   ${tab === 'lists' ? `<section class="files"><h2>주제별로 이어 보기</h2><div class="fgrid">${videos.lists.map(l => `<a class="fcard link" href="https://www.youtube.com/playlist?list=${esc(l.id)}" target="_blank" rel="noopener"><span class="fmeta">재생목록</span><b>${esc(l.title)}</b><span>${esc(l.desc)}</span></a>`).join('')}</div></section>`
-    : sessions.filter(s => s.day === tab && videosOf(s.id).length).map(s => `<section class="files vids" id="n-${s.id}"><h2>${s.period}교시 · <a href="#${s.id}">${esc((data.navTitles || {})[s.id] || s.title)}</a></h2>${videoGrid(s.id)}</section>`).join('')}`;
+    : sessions.filter(s => s.day === tab && videosOf(s.id).length).map(s => `<section class="files vids" id="n-${s.id}"><h2>${pname(s)} · <a href="#${s.id}">${esc((data.navTitles || {})[s.id] || s.title)}</a></h2>${videoGrid(s.id)}</section>`).join('')}`;
 }
 
 // 자료실: 같은 화면에서 보기 + 개별 받기 + 전체 묶음 + 공식 사이트. 예전 주소 #files 도 이 화면을 엽니다.
@@ -476,7 +481,7 @@ function render() {
   const pages = { all: allPage, files: docsPage, docs: docsPage, tools: toolsPage, ...(prep ? { prep: prepPage } : {}), ...(videos ? { refs: refsPage } : {}), ...(gemini ? { gemini: geminiPage } : {}) };
   $('#main').innerHTML = s ? sessionPage(s) : n ? notePage(n) : (pages[r] || home)();
   $('#trackBadge').textContent = !TRACKS ? '' : state.info.track ? `· ${trackName[state.info.track]}` : '· 트랙 미선택';
-  document.title = `${s ? `${s.day}일차 ${s.period}교시 · ` : n ? `${n.title} · ` : pages[r] === docsPage ? '자료실 · ' : r === 'prep' && prep ? `${prep.title} · ` : r === 'gemini' ? `${gemini.title} · ` : r === 'refs' && videos ? `${videos.title} · ` : ''}${course.shortTitle} · ${course.school}`;
+  document.title = `${s ? `${s.day}일차 ${pname(s)} · ` : n ? `${n.title} · ` : pages[r] === docsPage ? '자료실 · ' : r === 'prep' && prep ? `${prep.title} · ` : r === 'gemini' ? `${gemini.title} · ` : r === 'refs' && videos ? `${videos.title} · ` : ''}${course.shortTitle} · ${course.school}`;
   refreshDyn();
   $$('table.in textarea').forEach(grow);
 }
@@ -563,4 +568,4 @@ if (!storageOK) setStatus('이 브라우저는 자동 저장이 막혀 있습니
 else setStatus(state.savedAt ? '이 브라우저에 저장됨' : '입력하면 자동 저장', false);
 render();
 if (anchor()) toAnchor();
-if (data.qna) import('./qna.js?v=20261231a').catch(() => {});      // 수업 자료 Q&A 챗봇(선택)
+if (data.qna) import('./qna.js?v=20261231b').catch(() => {});      // 수업 자료 Q&A 챗봇(선택)
