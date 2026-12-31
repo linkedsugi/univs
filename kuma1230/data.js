@@ -513,6 +513,7 @@ export const files = [
   { group: '수업 노트', items: [
     { href: 'files/kuma1230-notes-day1.pdf', title: '1일차 수업 노트', desc: '교시별 핵심 설명, 결과 예시, 막힐 때 할 일', meta: 'PDF 8쪽', page: '#notes1' },
     { href: 'files/kuma1230-notes-day2.pdf', title: '2일차 수업 노트', desc: '작업 지시서, 검수표, 스킬, 학생 규칙과 활용 수준의 핵심 설명과 예시', meta: 'PDF 7쪽', page: '#notes2' },
+    { href: 'files/kuma1230-class-notes-1230.pdf', title: '12/30~31 수업 메모 정리', desc: '이번 수업의 강사 메모: 프롬프트 원문, 에이전트로 음악과 영상 만들기, 앱 정의서와 앱 개발, 로그인과 배포, 평가와 MD', meta: 'PDF 15쪽', page: '#memo1230' },
     { href: 'files/kuma1230-class-memo.pdf', title: '강사 수업 메모 정리', desc: '최근 교육에서 받은 질문과 답, 강의계획서·평가, 영상·음악 지시문, 웹앱 확장, 에이전트와 스킬', meta: 'PDF 7쪽', page: '#memo' },
     { href: 'files/kuma1230-class-notes.pdf', title: '12월 말 교원 수업 메모 정리', desc: '음악, 모델 비교, 노트북, 기획서와 앱, API, Skill과 Plug-in, 평가, MD, 윤리와 보안', meta: 'PDF 12쪽', page: '#classmemo' }
   ] },
@@ -533,8 +534,8 @@ export const files = [
 ];
 
 export const bundle = [
-  { href: 'files/kuma1230-all-docs.pdf', title: '전체 문서 PDF 한 파일', meta: 'PDF 228쪽' },
-  { href: 'files/kuma1230-all-docs.zip', title: '전체 문서 묶음', meta: 'ZIP · 파일 19개' }
+  { href: 'files/kuma1230-all-docs.pdf', title: '전체 문서 PDF 한 파일', meta: 'PDF 392쪽' },
+  { href: 'files/kuma1230-all-docs.zip', title: '전체 문서 묶음', meta: 'ZIP · 파일 31개' }
 ];
 
 export const links = [
