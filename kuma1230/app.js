@@ -1,10 +1,10 @@
 // 대학 교육 웹 워크북 공용 엔진
 // 학교마다 다른 값은 data.js · notes.js · gemini.js 에만 씁니다. 이 파일은 tools/workbook-site/engine/ 에서 고치고 sync.mjs 로 각 사이트에 복사합니다.
-import { APP_ID, VERSION, STORAGE_KEY, course, outputs, rules, sessions, submitRows, chain, glossary, tools, toolNotes, files, bundle, links } from './data.js?v=20261231c';
-import * as data from './data.js?v=20261231c';                // 없어도 되는 값(intro)은 여기서 읽습니다
-import { notes } from './notes.js?v=20261231c';
-import { gemini } from './gemini.js?v=20261231c';
-import { noteHTML, videoCard } from './notes-render.js?v=20261231c';
+import { APP_ID, VERSION, STORAGE_KEY, course, outputs, rules, sessions, submitRows, chain, glossary, tools, toolNotes, files, bundle, links } from './data.js?v=20261231d';
+import * as data from './data.js?v=20261231d';                // 없어도 되는 값(intro)은 여기서 읽습니다
+import { notes } from './notes.js?v=20261231d';
+import { gemini } from './gemini.js?v=20261231d';
+import { noteHTML, videoCard } from './notes-render.js?v=20261231d';
 
 const $ = s => document.querySelector(s);
 const $$ = s => [...document.querySelectorAll(s)];
@@ -563,4 +563,4 @@ if (!storageOK) setStatus('이 브라우저는 자동 저장이 막혀 있습니
 else setStatus(state.savedAt ? '이 브라우저에 저장됨' : '입력하면 자동 저장', false);
 render();
 if (anchor()) toAnchor();
-if (data.qna) import('./qna.js?v=20261231c').catch(() => {});      // 수업 자료 Q&A 챗봇(선택)
+if (data.qna) import('./qna.js?v=20261231d').catch(() => {});      // 수업 자료 Q&A 챗봇(선택)

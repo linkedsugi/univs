@@ -4400,7 +4400,7 @@ export const sessions = [
    },
    {
     "k": "note",
-    "text": "A는 반려, B는 등록, C는 등록하기 어렵습니다. 사람이 창작한 부분이 있는지로 판단합니다. 사람의 창작이 없는데 있다고 등록하면 처벌받을 수 있습니다(저작권법 제136조 제2항 제2호). 수업 자료이며 법률 자문이 아닙니다."
+    "text": "A는 반려, B는 등록, C는 등록하기 어렵습니다. 사람이 창작한 부분이 있는지로 판단합니다. 사람의 창작이 없는데 있다고 등록하면 처벌받을 수 있습니다(저작권법 제136조 제3항 제2호). 수업 자료이며 법률 자문이 아닙니다."
    },
    {
     "k": "note",
@@ -4440,6 +4440,12 @@ export const sessions = [
     "k": "refs",
     "title": "참고 자료",
     "items": [
+     {
+      "href": "files/kuma1230video-copyright.pdf",
+      "title": "AI 영상 제작과 저작권 안내",
+      "desc": "권리, 이용 조건, 과제 안내문",
+      "meta": "PDF"
+     },
      {
       "href": "https://www.etnews.com/20260617000142",
       "title": "전자신문 2026. 6. 17.",
@@ -4644,7 +4650,7 @@ export const sessions = [
     "k": "list",
     "title": "알아 둘 내용",
     "items": [
-     "사람의 창작이 없는데 있다고 등록하면 처벌받을 수 있습니다(저작권법 제136조 제2항 제2호).",
+     "사람의 창작이 없는데 있다고 등록하면 처벌받을 수 있습니다(저작권법 제136조 제3항 제2호).",
      "AI 표시 의무(인공지능기본법)는 AI사업자가 대상입니다. 광고와 선거 영상 등에는 다른 법의 표시 규정이 적용될 수 있습니다."
     ]
    },
@@ -4946,6 +4952,7 @@ export const files = [
     { href: 'files/kuma1230video-prep.docx', title: '교육 전 사전준비 안내 (Word)', desc: '내용을 고쳐 쓸 때', meta: 'Word' }
   ] },
   { group: '2일차(12. 31.) 수업 자료', items: [
+    { href: 'files/kuma1230video-copyright.pdf', title: 'AI 영상 제작과 저작권 안내', desc: 'AI로 만든 결과물의 권리, 다른 사람의 작품과 얼굴·목소리, 도구별 상업 이용 조건, AI 표시, 학생 과제 안내문. 2026. 12. 31. 확인', meta: 'PDF 5쪽', page: '#copyright' },
     { href: 'files/kuma1230video-day2-1231-slides.pdf', title: '2일차 교육 슬라이드: Skill, 앱, 에이전트를 활용한 영상 작업', desc: '1교시 Skill, 2~3교시 앱 만들기, 4~5교시 에이전트, 6교시 수업 적용과 평가. 2026. 12. 31. 버전', meta: 'PDF 88쪽' },
     { href: 'files/kuma1230video-day2-1231-slides.pptx', title: '2일차 교육 슬라이드 (PowerPoint)', desc: '수업에 맞게 고쳐 쓸 때', meta: 'PPTX' },
     { href: 'files/kuma1230video-day2-1231-workbook.pdf', title: '2일차 워크북 (인쇄용)', desc: '2일차 교시별 실습 양식, 기술 설명, 용어 정리. 2026. 12. 31. 버전', meta: 'PDF 22쪽' },
@@ -4990,8 +4997,8 @@ export const files = [
   ] }
 ];
 export const bundle = [
-  { href: 'files/kuma1230video-all-docs.pdf', title: '전체 문서 PDF 한 파일', meta: 'PDF 495쪽' },
-  { href: 'files/kuma1230video-all-docs.zip', title: '전체 자료 묶음', meta: 'ZIP · 파일 35개' }
+  { href: 'files/kuma1230video-all-docs.pdf', title: '전체 문서 PDF 한 파일', meta: 'PDF 500쪽' },
+  { href: 'files/kuma1230video-all-docs.zip', title: '전체 자료 묶음', meta: 'ZIP · 파일 36개' }
 ];
 export const links = [
   {"href": "https://flow.google.com", "title": "Google Flow", "desc": "영상과 이미지 생성 · 1일차 1~4교시, 2일차 4~5교시"},

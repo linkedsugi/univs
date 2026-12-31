@@ -490,6 +490,7 @@ export const toolNotes = [
 // 자료 목록. 쪽수(meta)는 build_pdfs.mjs 를 돌린 뒤 실제 쪽수와 맞춥니다(check.mjs 가 대조).
 export const files = [
   { group: '2일차(12. 31.) 수업 자료', items: [
+    { href: 'files/kuma1230-copyright.pdf', title: 'AI 영상 제작과 저작권 안내', desc: 'AI로 만든 결과물의 권리, 다른 사람의 작품과 얼굴·목소리, 도구별 상업 이용 조건, AI 표시, 학생 과제 안내문. 2026. 12. 31. 확인', meta: 'PDF 5쪽' },
     { href: 'files/kuma1230-day2-1231-slides.pdf', title: '2일차 교육 슬라이드: Skill, 앱, 에이전트를 활용한 영상 작업', desc: '1교시 Skill, 2~3교시 앱 만들기, 4~5교시 에이전트, 6교시 수업 적용과 평가. 2026. 12. 31. 버전', meta: 'PDF 88쪽' },
     { href: 'files/kuma1230-day2-1231-slides.pptx', title: '2일차 교육 슬라이드 (PowerPoint)', desc: '수업에 맞게 고쳐 쓸 때', meta: 'PPTX' },
     { href: 'files/kuma1230-day2-1231-workbook.pdf', title: '2일차 워크북 (인쇄용)', desc: '2일차 교시별 실습 양식, 기술 설명, 용어 정리. 2026. 12. 31. 버전', meta: 'PDF 22쪽' },
