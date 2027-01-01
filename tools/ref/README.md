@@ -36,3 +36,11 @@ python3 tools/ref/add_ref.py 원본.mp4 --topic 1 --title "제목" --desc "한 �
 2. 다른 작업도 이 저장소를 고치므로 `git fetch` 후 `rebase`하고 push
 3. Actions 배포가 「artifact」 오류로 실패하면 재실행하지 말고 workflow_dispatch로 새로 돌림
 4. 실제 주소에서 모든 파일이 열리는지 확인(브라우저 콘솔에서 `REF.items`의 url·thumb를 HEAD로 확인)
+
+## YouTube 강의 시리즈 (2027-01-01 추가)
+
+- 사이트의 「YouTube 강의 시리즈」 칸은 `ref/series.js`(window.SERIES)에서 그린다. data.js와 따로 둔다(add_ref.py는 이 파일을 건드리지 않음).
+- 새 편이 **전체 공개**된 뒤에만 넣는다. 비공개·일부 공개 영상은 넣지 않는다.
+- 한 줄 형식: `['y<시리즈><부>-<편>', 'YouTube 영상 ID', '제목(부·편 표기 없이)', '한 줄 설명', 길이(초)]`. 예: `['y12-02', 'xxxxxxxxxxx', '…', '…', 170]`
+- 주소 `#y12-02`로 그 편이 바로 열린다. 재생은 youtube-nocookie 임베드.
+- 고친 뒤 index.html의 `?v=` 캐시 값을 모두 같은 새 값으로 바꾼다.

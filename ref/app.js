@@ -104,6 +104,31 @@
     </button>`).join('');
   $('#reel').addEventListener('click', e => { const b = e.target.closest('.vcard'); if (b) open(b.dataset.id); });
 
+  /* ---------- YouTube series ---------- */
+  const SERIES = window.SERIES || [];
+  const EPS = [];
+  SERIES.forEach(sr => sr.parts.forEach(p => p.eps.forEach((e, k) =>
+    EPS.push({ id: e[0], yt: e[1], title: e[2], desc: e[3], duration: e[4], no: k + 1, series: sr, part: p }))));
+  const ytThumb = y => `https://i.ytimg.com/vi/${y}/hqdefault.jpg`;
+  const ycard = e => `
+    <button class="vcard ycard" data-id="${e.id}">
+      <div class="vthumb"><img src="${ytThumb(e.yt)}" alt="" loading="lazy"><div class="play"><span></span></div><span class="dur">${fmtDur(e.duration)}</span></div>
+      <h4><em>${e.no}편</em>${esc(e.title)}</h4><p>${esc(e.desc)}</p>
+    </button>`;
+  if ($('#seriesList')) {
+    $('#seriesList').innerHTML = SERIES.map(sr => `<div class="series">
+      <div class="series-head">
+        <div><span class="yt-badge">YouTube 재생목록</span><h3>${esc(sr.title)}</h3><p>${esc(sr.desc)}</p></div>
+        <a class="btn" href="https://www.youtube.com/playlist?list=${sr.playlist}" target="_blank" rel="noopener">YouTube에서 재생목록 보기</a>
+      </div>
+      ${sr.parts.map(p => `<div class="part">
+        <h4>${esc(p.name)}<small>${p.eps.length < p.total ? `전체 ${p.total}편 중 ${p.eps.length}편 공개` : `${p.total}편`}</small></h4>
+        <div class="ytrow">${p.eps.map(e => ycard(EPS.find(x => x.id === e[0]))).join('')}</div>
+      </div>`).join('')}
+    </div>`).join('');
+    $('#seriesList').addEventListener('click', e => { const b = e.target.closest('.ycard'); if (b) open(b.dataset.id); });
+  }
+
   /* ---------- results ---------- */
   let visible = [];
   const hl = (s, q) => {
@@ -163,7 +188,35 @@
     link: '<svg viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>'
   };
   let cur = null, lastFocus = null;
+  function openYt(e, push) {
+    cur = e; lastFocus = lastFocus || document.activeElement;
+    const stage = $('#vStage');
+    stage.className = 'viewer-stage video';
+    stage.innerHTML = `<div class="vwrap yt"><iframe src="https://www.youtube-nocookie.com/embed/${e.yt}?autoplay=1&rel=0&playsinline=1" title="${esc(e.title)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>`;
+    $('.viewer-side').style.setProperty('--c', '#e62117');
+    $('#vTopic').textContent = `YouTube · ${e.series.title}`;
+    $('#vTitle').textContent = e.title;
+    $('#vDesc').textContent = e.desc;
+    $('#vMeta').innerHTML = [['순서', `${e.part.name.split(' · ')[0]} ${e.no}편`], ['길이', fmtDur(e.duration)], ['공개', 'YouTube 전체 공개']]
+      .map(([a, b]) => `<dt>${a}</dt><dd>${esc(b)}</dd>`).join('');
+    const yurl = `https://www.youtube.com/watch?v=${e.yt}&list=${e.series.playlist}`;
+    $('#vActions').innerHTML =
+      `<a class="btn primary" href="${yurl}" target="_blank" rel="noopener">${IC.open}YouTube에서 보기</a>
+       <a class="btn" href="https://www.youtube.com/playlist?list=${e.series.playlist}" target="_blank" rel="noopener">${IC.open}재생목록 전체</a>
+       <button class="btn" id="vCopy">${IC.link}링크 복사</button>`;
+    $('#vCopy').onclick = () => {
+      const u = location.href.split('#')[0] + '#' + e.id;
+      (navigator.clipboard ? navigator.clipboard.writeText(u) : Promise.reject()).then(
+        () => { $('#vCopy').innerHTML = IC.link + '복사했습니다'; },
+        () => { prompt('링크', u); });
+    };
+    $('#viewer').hidden = false;
+    document.body.style.overflow = 'hidden';
+    $('.viewer-side .x').focus({ preventScroll: true });
+    if (push && location.hash !== '#' + e.id) history.pushState(null, '', '#' + e.id);
+  }
   function open(id, push = true) {
+    const ep = EPS.find(x => x.id === id); if (ep) return openYt(ep, push);
     const i = items.find(x => x.id === id); if (!i) return;
     cur = i; lastFocus = lastFocus || document.activeElement;
     const v = i.type === 'video';
@@ -202,7 +255,7 @@
     if (push && location.hash !== '#' + i.id) history.pushState(null, '', '#' + i.id);
   }
   function step(d) {
-    const list = visible.length ? visible : items;
+    const list = cur.yt ? EPS : (visible.length ? visible : items);
     let k = list.findIndex(x => x.id === cur.id);
     if (k < 0) k = 0;
     open(list[(k + d + list.length) % list.length].id, false);
@@ -213,7 +266,7 @@
     $('#vStage').innerHTML = '';
     $('#viewer').hidden = true;
     document.body.style.overflow = '';
-    if (!fromPop && /^#t\d-\d\d$/.test(location.hash)) history.pushState(null, '', location.pathname + location.search);
+    if (!fromPop && /^#(t\d-\d\d|y\d+-\d\d)$/.test(location.hash)) history.pushState(null, '', location.pathname + location.search);
     lastFocus && lastFocus.focus && lastFocus.focus({ preventScroll: true }); lastFocus = null; cur = null;
   }
   $('#viewer').addEventListener('click', e => { if (e.target.closest('[data-close]')) close(); });
@@ -221,7 +274,7 @@
   $('#vNext').onclick = () => step(1);
   function route() {
     const h = decodeURIComponent(location.hash.slice(1));
-    if (/^t\d-\d\d$/.test(h)) open(h, false);
+    if (/^(t\d-\d\d|y\d+-\d\d)$/.test(h)) open(h, false);
     else close(true);
   }
   window.addEventListener('popstate', route);

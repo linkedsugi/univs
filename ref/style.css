@@ -207,3 +207,25 @@ mark{background:color-mix(in srgb,var(--c4) 35%,transparent);color:inherit;borde
 .vwrap{position:relative;width:100%;height:100%;display:grid;place-items:center}
 .vmark{position:absolute;right:14px;top:12px;display:flex;align-items:center;gap:6px;padding:5px 10px;border-radius:999px;background:rgba(0,0,0,.45);color:#fff;font-size:12px;font-weight:600;pointer-events:none}
 .vmark img{height:14px}
+/* YouTube 강의 시리즈 */
+.series-sec{padding:64px 24px 20px}
+.series{max-width:1240px;margin:0 auto;background:var(--card,#fff);border:1px solid rgba(35,52,85,.1);border-radius:22px;padding:28px 28px 20px;box-shadow:0 14px 40px rgba(35,52,85,.07)}
+.series-head{display:flex;justify-content:space-between;align-items:flex-start;gap:20px;flex-wrap:wrap;margin-bottom:8px}
+.series-head h3{margin:8px 0 6px;font-size:22px;letter-spacing:-.02em}
+.series-head p{margin:0;color:var(--sub);max-width:640px;font-size:14.5px}
+.yt-badge{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;color:#c4302b;background:#fdecea;padding:4px 10px;border-radius:999px}
+.yt-badge::before{content:"";border-left:7px solid #c4302b;border-top:4.5px solid transparent;border-bottom:4.5px solid transparent}
+.part{margin-top:22px}
+.part>h4{margin:0 0 14px;font-size:16px;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.part>h4 small{font-size:12.5px;font-weight:500;color:var(--sub)}
+.ytrow{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(240px,1fr);gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px}
+@media(min-width:1100px){.ytrow{grid-auto-flow:row;grid-template-columns:repeat(4,1fr);overflow:visible}}
+.series .vcard{color:var(--text)}
+.series .vcard h4{font-size:15px}
+.series .vcard h4 em{font-style:normal;color:#c4302b;margin-right:6px;font-size:13px}
+.series .vcard p{color:var(--sub)}
+.series .vthumb{box-shadow:0 8px 22px rgba(35,52,85,.18)}
+.vwrap.yt{width:100%;height:auto;aspect-ratio:16/9;max-height:100%;max-width:calc((100vh - 120px)*16/9)}
+.vwrap.yt iframe{width:100%;height:100%;border:0;display:block}
+@media(max-width:640px){.series{padding:20px 16px 12px;border-radius:16px}.series-sec{padding:44px 14px 10px}}
+.ytrow{align-items:start}.series .dur{color:#fff}.series .vcard h4 em{display:block;margin:0 0 3px}
