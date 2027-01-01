@@ -303,7 +303,7 @@ export const notes = [
   {
     id: 'memo1230', day: 0, nav: "12/30~31 수업 메모", title: "12/30~31 수업 메모 정리",
     lead: "2026. 12. 30.(수)~31.(목) 한국영상대학교 교원심화 1차 수업에서 강사가 화면에 적은 메모를 주제별로 정리한 자료입니다. 수업에서 사용한 프롬프트와 앱을 만드는 순서, 이어서 볼 자료를 함께 넣었습니다.",
-    basis: "「메모」는 수업 중 강사가 적은 내용이고, 「보강」은 정리하면서 확인하거나 추가한 내용입니다. 메모의 프롬프트는 원문의 뜻을 유지하고 오탈자와 줄임말을 고쳤습니다. 대괄호 [ ] 안은 내 내용으로 바꿉니다. (예시)와 (가상)은 설명용입니다. 도구의 기능과 이용 조건은 2026. 12. 31.에 확인했으며, 사용하기 전에 공식 안내를 다시 확인합니다.",
+    basis: "「메모」는 수업 중 강사가 적은 내용이고, 「보강」은 정리하면서 확인하거나 추가한 내용입니다. 메모의 프롬프트는 원문의 뜻을 유지하고 오탈자와 줄임말을 고쳤습니다. 대괄호 [ ] 안은 내 내용으로 바꿉니다. (예시)와 (가상)은 설명용입니다. 도구의 기능과 이용 조건은 2026. 12. 31.에 확인했으며(AI Studio의 무료 게시 앱 수는 2027. 1. 1. 확인), 사용하기 전에 공식 안내를 다시 확인합니다.",
     pdf: { href: 'files/kuma1230-class-notes-1230.pdf', title: '12/30~31 수업 메모 정리', sub: '교원심화 1차 수업의 강사 메모: 프롬프트 원문, 에이전트로 영상 만들기, 앱 정의서와 앱 개발, 평가와 학과목 융합', meta: 'PDF 15쪽' },
     sections: [
       { id: "k1", h: "1. 이틀 수업의 목표와 이 자료의 구성", b: [
@@ -446,7 +446,7 @@ export const notes = [
         ["p","배포는 다른 사람이나 여러 기기에서 앱을 사용할 수 있게 하는 일입니다."],
         ["t",["종류","사용자가 하는 일"],[["모바일 앱","앱스토어나 구글플레이에서 내려받아 설치"],["PC 앱","설치 파일을 내려받아 설치"],["웹앱","설치하지 않고 주소(URL)로 실행. 기기 종류와 관계없이 사용"]]],
         ["h","AI Studio에서 사용하는 주소","메모"],
-        ["t",["주소","방법","확인한 조건 (보강)"],[["[앱 이름].ai.studio","Publish에서 앱 이름을 정함","결제 등록 없이 사용. 무료 등급에서는 앱을 2개까지 게시"],["내 도메인: AI Studio에서 구매","Publish 화면의 Custom domains에서 검색하고 구매","유료 Google Cloud 프로젝트가 필요. 1년에 12달러부터이며 도메인 종류에 따라 다름. 등록 뒤에는 환불되지 않음"],["내 도메인: 가비아, 후이즈 등에서 구매","AI Studio 화면에서 바로 연결할 수 없음","Google Cloud의 Cloud Run에서 도메인을 연결하고, 구매한 곳에서 DNS 값을 바꿈. 결제 등록이 필요"]]],
+        ["t",["주소","방법","확인한 조건 (보강)"],[["[앱 이름].ai.studio","Publish에서 앱 이름을 정함","결제 등록 없이 사용. 조건에 맞는 개인 계정은 앱을 10개까지 무료로 게시(2026. 12. 15. 발표). 학교(Workspace) 계정과 결제 이력이 있는 계정은 제외될 수 있음"],["내 도메인: AI Studio에서 구매","Publish 화면의 Custom domains에서 검색하고 구매","유료 Google Cloud 프로젝트가 필요. 1년에 12달러부터이며 도메인 종류에 따라 다름. 등록 뒤에는 환불되지 않음"],["내 도메인: 가비아, 후이즈 등에서 구매","AI Studio 화면에서 바로 연결할 수 없음","Google Cloud의 Cloud Run에서 도메인을 연결하고, 구매한 곳에서 DNS 값을 바꿈. 결제 등록이 필요"]]],
         ["p","가비아나 후이즈에서는 도메인 이름을 구매합니다. AI Studio로 만든 앱은 Google의 서버에서 실행되므로 그곳의 웹호스팅 상품은 따로 필요하지 않습니다. 수업에서는 무료 주소로 충분합니다."]
       ] },
       { id: "k12", h: "12. 바이브 코딩 2부: Claude Code로 하나씩 설정하기", at: ["d2p5"], b: [
@@ -503,6 +503,7 @@ export const notes = [
       {"title":"Seedance 2.6 API 공개(2026. 12. 21.) · TechNode","href":"https://technode.com/2026/12/21/bytedance-opens-seedance-2-6-api-to-developers-drops-low-resolution-draft-mode/"},
       {"title":"Seedance 2.6과 Kling 4.5 비교 · EvoLink 블로그","href":"https://evolink.ai/blog/seedance-2-6-vs-kling-4-5"},
       {"title":"AI Studio 앱 배포 · Gemini API 문서","href":"https://ai.google.dev/gemini-api/docs/aistudio-deploying"},
+      {"title":"AI Studio 무료 게시 앱 수 확대(2026. 12. 15.) · Google Developers Blog","href":"https://developers.googleblog.com/publish-more-apps-google-ai-studio/"},
       {"title":"AI Studio의 도메인 구매(2026. 11.) · FourWeekMBA","href":"https://fourweekmba.com/ai-studio-build-now-sells-domains-from-14-40-a-year/"},
       {"title":"다른 곳에서 산 도메인 연결에 관한 답변 · Google AI 개발자 포럼","href":"https://discuss.ai.google.dev/t/ai-studio-publishing-costs-godaddy-domain-connection-and-free-app-limits/203470"},
       {"title":"Add Firebase to your Google AI Studio app(2026. 12. 18.) · Firebase 문서","href":"https://firebase.google.com/docs/ai-assistance/ai-studio-integration"}
